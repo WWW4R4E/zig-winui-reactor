@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- makepri config for the app's i18n resources.pri (kanzo #75).
+     Source of truth for translations is Strings/<locale>/Resources.resw; this
+     file only controls how makepri indexes them. `zig build mrt-pri` runs
+     makepri new with /pr=<repo root>, /cf=this file, /of=<cache output>. root="Strings" keeps the index limited to the resw tree (no source files). convertDotsToSlashes="false" keeps keys like "App.Title" addressable by
+     Windows.ApplicationModel.Resources.ResourceLoader.GetString("App.Title").
+     No <packaging> section: one flat resources.pri, no split language packs. -->
+<resources targetOsVersion="10.0.0" majorVersion="1">
+	<index root="\" startIndexAt="Strings">
+		<default>
+			<qualifier name="Language" value="en-US"/>
+			<qualifier name="Contrast" value="standard"/>
+			<qualifier name="Scale" value="100"/>
+			<qualifier name="HomeRegion" value="001"/>
+			<qualifier name="TargetSize" value="256"/>
+			<qualifier name="LayoutDirection" value="LTR"/>
+			<qualifier name="Theme" value="dark"/>
+			<qualifier name="AlternateForm" value=""/>
+			<qualifier name="DXFeatureLevel" value="DX9"/>
+			<qualifier name="Configuration" value=""/>
+			<qualifier name="DeviceFamily" value="Universal"/>
+			<qualifier name="Custom" value=""/>
+		</default>
+		<indexer-config type="folder" foldernameAsQualifier="true" filenameAsQualifier="true" qualifierDelimiter="."/>
+		<indexer-config type="resw" convertDotsToSlashes="false" initialPath=""/>
+	</index>
+</resources>

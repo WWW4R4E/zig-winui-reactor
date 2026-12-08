@@ -1,0 +1,7 @@
+# Standalone zw build artifacts — keep out of git.
+.zig-cache/
+zig-cache/
+zig-out/
+*.exe
+*.pdb
+*.dll

@@ -1,0 +1,514 @@
+children AnimatedIcon none
+manual-value AnimatedIcon 0 text source
+manual-value AnimatedIcon 1 text fallback_icon_source
+
+children AnnotatedScrollBar none
+
+children AppBarButton single_content
+slot AppBarButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+slot AppBarButton 1 flyout Microsoft.UI.Xaml.Controls.IButton:put_Flyout
+slot AppBarButton 2 icon Microsoft.UI.Xaml.Controls.IAppBarButton:put_Icon
+default_style AppBarButton
+event AppBarButton on_click click action
+
+children AppBarSeparator none
+default_style AppBarSeparator
+
+children ToggleButton named_slots
+slot ToggleButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+default_style ToggleButton
+manual-value ToggleButton 1 opt_bool is_checked
+event ToggleButton on_click click action
+
+children AppBarToggleButton named_slots
+slot AppBarToggleButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+default_style AppBarToggleButton
+manual-value AppBarToggleButton 5 opt_bool is_checked
+
+children AutoSuggestBox items_host
+items AutoSuggestBox 12
+default_style AutoSuggestBox
+manual-value AutoSuggestBox 9 text query_icon_glyph
+manual-value AutoSuggestBox 13 flag keyboard_accelerator_placement_mode
+payload AutoSuggestBox 12 items_str suggestions
+required AutoSuggestBox text
+order AutoSuggestBox text placeholder_text header is_suggestion_list_open update_text_on_select text_member_path max_suggestion_list_height auto_maximize_suggestion_area light_dismiss_overlay_mode query_icon_glyph description suggestions keyboard_accelerator_placement_mode
+event AutoSuggestBox on_text_changed text_changed click
+event AutoSuggestBox on_suggestion_chosen asb_suggestion_chosen click
+event AutoSuggestBox on_query_submitted asb_query_submitted click
+
+children BitmapIcon none
+manual-value BitmapIcon 0 text uri_source
+
+children BitmapIconSource none
+manual-value BitmapIconSource 0 text uri_source
+
+children Border single_content
+slot Border 0 child Microsoft.UI.Xaml.Controls.IBorder:put_Child
+style Border no_foreground
+
+children BreadcrumbBar none
+items BreadcrumbBar 0
+payload BreadcrumbBar 0 items_str items
+event BreadcrumbBar on_item_clicked breadcrumb_bar_item_clicked action
+
+children CalendarDatePicker none
+
+children CalendarView none
+default_style CalendarView
+
+children Canvas panel
+
+children ColorPicker none
+default_style ColorPicker
+manual-value ColorPicker 18 text color
+order ColorPicker color is_alpha_enabled is_color_spectrum_visible is_color_preview_visible is_color_slider_visible is_alpha_slider_visible is_more_button_visible is_color_channel_text_input_visible is_alpha_text_input_visible is_hex_input_visible min_hue max_hue min_saturation max_saturation min_value max_value color_spectrum_shape color_spectrum_components orientation
+event ColorPicker on_color_changed color_picker_color_changed click
+
+children ComboBox items_host
+items ComboBox 0
+default_style ComboBox
+manual-control ComboBox
+
+children CommandBar native_items
+items CommandBar 3
+default_style CommandBar
+payload CommandBar 3 menu_items items
+
+children CommandBarFlyout native_items
+items CommandBarFlyout 1
+payload CommandBarFlyout 1 menu_items items
+
+children ContentDialog single_content
+slot ContentDialog 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+
+children ContentPresenter single_content
+slot ContentPresenter 0 content Microsoft.UI.Xaml.Controls.IContentPresenter:put_Content
+
+children DatePicker none
+manual-value DatePicker 3 datetime date
+manual-value DatePicker 10 datetime min_year
+manual-value DatePicker 11 datetime max_year
+manual-value DatePicker 14 datetime selected_date
+order DatePicker header calendar_identifier date min_year max_year selected_date day_visible month_visible year_visible day_format month_format year_format orientation light_dismiss_overlay_mode language
+event DatePicker on_date_changed date_changed click
+
+children DropDownButton named_slots
+slot DropDownButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+slot DropDownButton 1 flyout Microsoft.UI.Xaml.Controls.IButton:put_Flyout
+default_style DropDownButton
+
+children Expander named_slots
+slot Expander 0 header Microsoft.UI.Xaml.Controls.IExpander:put_Header
+slot Expander 1 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+
+children FlipView items_host
+items FlipView 1
+manual-value FlipView 3 text items_panel
+payload FlipView 1 items_str items
+payload FlipView 2 cell_builder item_template
+order FlipView use_touch_animations_for_all_navigation item_template items items_panel
+
+children Flyout single_content
+slot Flyout 0 content Microsoft.UI.Xaml.Controls.IFlyout:put_Content
+
+children FontIcon none
+style FontIcon no_four
+
+children FontIconSource none
+
+children Frame single_content
+slot Frame 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+
+children Grid panel
+manual-control Grid
+
+children GridView items_host
+items GridView 1
+manual-value GridView 0 enum selection_mode
+manual-value GridView 3 opt_bool is_item_click_enabled
+manual-value GridView 4 opt_bool can_drag_items
+manual-value GridView 5 opt_bool can_reorder_items
+manual-value GridView 6 container_margin item_container_style
+payload GridView 2 cell_builder item_template
+payload GridView 1 items_str items
+required GridView selection_mode
+order GridView selection_mode item_template items is_item_click_enabled on_selection_changed can_drag_items can_reorder_items item_container_style on_drag_items_starting on_drag_enter on_drag_over on_drop
+event GridView on_item_click item_click action
+event GridView on_selection_changed grid_view_selection_changed action
+event GridView on_drag_items_starting drag_items_starting action
+event GridView on_drag_enter drag_enter action
+event GridView on_drag_over drag_over action
+event GridView on_drop drop action
+
+children GridViewPanel panel
+manual-value GridViewPanel 0 flag maximum_rows_or_columns
+manual-value GridViewPanel 3 opt_bool is_item_click_enabled
+manual-value GridViewPanel 4 opt_bool can_drag_items
+manual-value GridViewPanel 5 opt_bool can_reorder_items
+manual-value GridViewPanel 6 container_margin item_container_style
+manual-value GridViewPanel 1 text items_panel
+order GridViewPanel maximum_rows_or_columns is_item_click_enabled items_panel on_selection_changed can_drag_items can_reorder_items item_container_style on_drag_items_starting on_drag_enter on_drag_over on_drop
+event GridViewPanel on_item_click item_click action
+event GridViewPanel on_selection_changed grid_view_selection_changed action
+event GridViewPanel on_drag_items_starting drag_items_starting action
+event GridViewPanel on_drag_enter drag_enter action
+event GridViewPanel on_drag_over drag_over action
+event GridViewPanel on_drop drop action
+
+children HyperlinkButton named_slots
+slot HyperlinkButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+default_style HyperlinkButton
+manual-value HyperlinkButton 0 text uri
+
+children ImageIcon none
+manual-value ImageIcon 0 text source
+
+children ImageIconSource none
+manual-value ImageIconSource 0 text image_source
+
+children InfoBadge none
+children InfoBadge single_content
+slot InfoBadge 0 content Microsoft.UI.Xaml.Controls.IInfoBadge:put_IconSource
+default_style InfoBadge
+
+children InfoBar none
+children InfoBar named_slots
+slot InfoBar 0 content Microsoft.UI.Xaml.Controls.IInfoBar:put_Content
+slot InfoBar 1 action_button Microsoft.UI.Xaml.Controls.IInfoBar:put_ActionButton
+slot InfoBar 2 icon_source Microsoft.UI.Xaml.Controls.IInfoBar:put_IconSource
+manual-control InfoBar
+
+children ItemsRepeater none
+virtualization ItemsRepeater border         stack 0 8 false
+manual-value ItemsRepeater 4 text layout
+payload ItemsRepeater 3 cell_builder item_template
+payload ItemsRepeater 2 keyed_items items selector
+required ItemsRepeater horizontal_cache_length 0
+required ItemsRepeater vertical_cache_length 0
+required ItemsRepeater layout ""
+order ItemsRepeater horizontal_cache_length vertical_cache_length layout item_template items
+
+children ItemsView none
+virtualization ItemsView    item_container  stack 0 8 true
+manual-value ItemsView 4 text layout
+payload ItemsView 3 cell_builder item_template
+payload ItemsView 2 keyed_items items selector
+required ItemsView is_item_invoked_enabled false
+required ItemsView selection_mode
+required ItemsView layout ""
+order ItemsView is_item_invoked_enabled selection_mode layout item_template items
+event ItemsView on_change items_view_selection_changed action
+event ItemsView on_item_invoked items_view_item_invoked action
+
+children MapControl none
+manual-value MapControl 2 text layers
+manual-value MapControl 4 text center
+
+children MapElementsLayer none
+manual-value MapElementsLayer 0 text map_elements
+
+children MapIcon none
+manual-value MapIcon 0 text location
+
+children MediaPlayerElement none
+manual-value MediaPlayerElement 3 text source
+manual-value MediaPlayerElement 4 opt_bool playing
+
+children MenuBar native_items
+items MenuBar 0
+default_style MenuBar
+payload MenuBar 0 items_str items
+
+children MenuBarItem none
+children MenuBarItem native_items
+items MenuBarItem 1
+payload MenuBarItem 1 menu_items items
+
+children MenuFlyout native_items
+items MenuFlyout 0
+payload MenuFlyout 0 menu_items items
+order MenuFlyout items placement
+
+children MenuFlyoutItem none
+
+children MenuFlyoutSeparator none
+
+children MenuFlyoutSubItem none
+activation MenuFlyoutSubItem instance
+
+children NavigationView named_slots
+slot NavigationView 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+slot NavigationView 1 pane_footer Microsoft.UI.Xaml.Controls.INavigationView:put_PaneFooter
+slot NavigationView 2 header Microsoft.UI.Xaml.Controls.INavigationView:put_Header
+slot NavigationView 3 pane_header Microsoft.UI.Xaml.Controls.INavigationView2:put_PaneHeader
+slot NavigationView 4 pane_custom_content Microsoft.UI.Xaml.Controls.INavigationView2:put_PaneCustomContent
+slot NavigationView 5 auto_suggest_box Microsoft.UI.Xaml.Controls.INavigationView:put_AutoSuggestBox
+slot NavigationView 6 content_overlay Microsoft.UI.Xaml.Controls.INavigationView2:put_ContentOverlay
+manual-control NavigationView
+
+children NavigationViewItem none
+
+children NavigationViewItemHeader none
+style NavigationViewItemHeader no_four
+
+children NumberBox none
+manual-value NumberBox 15 text number_formatter
+required NumberBox value
+field-alias NumberBox spin_button_placement_mode spin_button_placement
+field-alias NumberBox prevent_keyboard_display_on_programmatic_focus prevent_keyboard_on_focus
+order NumberBox value minimum maximum small_change large_change text header placeholder_text spin_button_placement validation_mode is_wrap_enabled accepts_expression prevent_keyboard_on_focus text_reading_order description
+event NumberBox on_value_changed number_box_value_changed click
+
+children PasswordBox none
+default_style PasswordBox
+required PasswordBox password
+field-alias PasswordBox is_password_reveal_button_enabled is_reveal_button_enabled
+field-alias PasswordBox prevent_keyboard_display_on_programmatic_focus prevent_keyboard_on_focus
+order PasswordBox password password_char max_length header placeholder_text is_reveal_button_enabled password_reveal_mode prevent_keyboard_on_focus text_reading_order description
+event PasswordBox on_password_changed password_changed click
+
+children PathIcon none
+manual-value PathIcon 0 text data
+
+children PersonPicture none
+manual-value PersonPicture 9 text profile_picture
+key-field PersonPicture key
+order PersonPicture badge_number badge_glyph badge_text is_group display_name initials prefer_small_image profile_picture
+
+children PipsPager none
+manual-value PipsPager 7 pip_style normal_pip_style
+manual-value PipsPager 8 pip_style selected_pip_style
+manual-value PipsPager 9 pip_style previous_button_style
+manual-value PipsPager 10 pip_style next_button_style
+event PipsPager on_selected_index_changed pips_pager_selected_index_changed action
+
+children Pivot native_items
+items Pivot 3
+default_style Pivot
+payload Pivot 3 items_str items
+event Pivot on_change pivot_selection_changed action
+
+children Popup single_content
+slot Popup 0 child Microsoft.UI.Xaml.Controls.Primitives.IPopup:put_Child
+event Popup on_closed popup_closed click
+
+children RepeatButton named_slots
+slot RepeatButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+activation RepeatButton instance
+default_style RepeatButton
+
+children ScrollBar none
+activation ScrollBar instance
+
+children ProgressBar none
+default_style ProgressBar
+
+children ProgressRing none
+
+children RadioButtons items_host
+items RadioButtons 0
+default_style RadioButtons
+payload RadioButtons 0 items_str items
+required RadioButtons selected_index -1
+order RadioButtons items selected_index max_columns header
+event RadioButtons on_change radio_buttons_selection_changed action
+
+children RadioMenuFlyoutItem none
+
+children RatingControl none
+required RatingControl value 0
+order RatingControl value placeholder_value caption initial_set_value is_clear_enabled is_read_only max_rating
+event RatingControl on_change rating_value_changed action
+
+children RelativePanel panel
+
+children RichEditBox none
+default_style RichEditBox
+manual-value RichEditBox 21 text document_text
+manual-value RichEditBox 22 text selection_text
+manual-value RichEditBox 23 color selection_foreground_color
+manual-value RichEditBox 24 flag paragraph_list_type
+manual-value RichEditBox 25 flag math_mode
+manual-value RichEditBox 26 text math
+field-alias RichEditBox prevent_keyboard_display_on_programmatic_focus prevent_keyboard_on_focus
+order RichEditBox document_text selection_text selection_foreground_color paragraph_list_type is_read_only accepts_return text_alignment text_wrapping is_spell_check_enabled is_text_prediction_enabled header placeholder_text prevent_keyboard_on_focus is_color_font_enabled max_length horizontal_text_alignment character_casing disabled_formatting_accelerators description text_reading_order
+event RichEditBox on_text_changed rich_edit_text_changed click
+
+children RichTextBlock none
+style RichTextBlock selection_highlight
+manual-value RichTextBlock 1 text font_family
+
+children RichTextBlockOverflow none
+activation RichTextBlockOverflow instance
+
+children ScrollView single_content
+slot ScrollView 0 content Microsoft.UI.Xaml.Controls.IScrollView:put_Content
+
+children SelectorBar native_items
+items SelectorBar 0
+default_style SelectorBar
+payload SelectorBar 0 items_str items
+event SelectorBar on_change selector_bar_selection_changed action
+
+children SelectorBarItem none
+children SelectorBarItem named_slots
+slot SelectorBarItem 0 icon Microsoft.UI.Xaml.Controls.ISelectorBarItem:put_Icon
+style SelectorBarItem no_four
+
+children SemanticZoom named_slots
+slot SemanticZoom 0 zoomed_in_view Microsoft.UI.Xaml.Controls.ISemanticZoom:put_ZoomedInView
+slot SemanticZoom 1 zoomed_out_view Microsoft.UI.Xaml.Controls.ISemanticZoom:put_ZoomedOutView
+manual-control SemanticZoom
+event SemanticZoom on_view_change_started semantic_zoom_view_change_started action
+event SemanticZoom on_view_change_completed semantic_zoom_view_change_completed action
+
+children SplitButton named_slots
+slot SplitButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+slot SplitButton 1 flyout Microsoft.UI.Xaml.Controls.ISplitButton:put_Flyout
+
+children SplitMenuFlyoutItem none
+
+children SplitView named_slots
+slot SplitView 0 pane Microsoft.UI.Xaml.Controls.ISplitView:put_Pane
+slot SplitView 1 content Microsoft.UI.Xaml.Controls.ISplitView:put_Content
+default_style SplitView
+style SplitView no_four
+
+children StackPanel panel
+activation StackPanel instance
+style StackPanel no_foreground
+
+children SwipeControl single_content
+slot SwipeControl 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+default_style SwipeControl
+
+children SwipeItem none
+
+children SwipeItems none
+
+children SymbolIcon none
+
+children SystemBackdropElement none
+manual-value SystemBackdropElement 0 text system_backdrop
+manual-value SystemBackdropElement 1 text corner_radius
+
+children TabView native_items
+items TabView 7
+default_style TabView
+manual-value TabView 10 text resources
+payload TabView 7 items_str items
+event TabView on_change tab_view_selection_changed action
+event TabView on_add_tab_button_click tab_view_add_tab_button_click action
+event TabView on_tab_close_requested tab_view_tab_close_requested action
+event TabView on_tab_tear_out_requested tab_view_tab_tear_out_requested action
+event TabView on_tab_tear_out_window_requested tab_view_tab_tear_out_window_requested action
+event TabView on_external_torn_out_tabs_dropping tab_view_external_torn_out_tabs_dropping action
+event TabView on_external_torn_out_tabs_dropped tab_view_external_torn_out_tabs_dropped action
+event TabView on_tab_dropped_outside tab_view_tab_dropped_outside action
+
+children TeachingTip named_slots
+slot TeachingTip 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+slot TeachingTip 1 hero_content Microsoft.UI.Xaml.Controls.ITeachingTip:put_HeroContent
+event TeachingTip open_on_loaded loaded action
+
+children TimePicker none
+manual-value TimePicker 4 timespan time
+manual-value TimePicker 6 timespan selected_time
+order TimePicker header clock_identifier minute_increment time selected_time light_dismiss_overlay_mode language
+
+children TitleBar named_slots
+slot TitleBar 0 content Microsoft.UI.Xaml.Controls.ITitleBar:put_Content
+slot TitleBar 1 left_header Microsoft.UI.Xaml.Controls.ITitleBar:put_LeftHeader
+slot TitleBar 2 right_header Microsoft.UI.Xaml.Controls.ITitleBar:put_RightHeader
+slot TitleBar 3 icon_source Microsoft.UI.Xaml.Controls.ITitleBar:put_IconSource
+default_style TitleBar
+manual-control TitleBar
+
+children ToggleMenuFlyoutItem none
+
+children ToggleSplitButton named_slots
+slot ToggleSplitButton 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+slot ToggleSplitButton 1 flyout Microsoft.UI.Xaml.Controls.ISplitButton:put_Flyout
+
+children ToolTip single_content
+slot ToolTip 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
+default_style ToolTip
+manual-control ToolTip
+
+children TreeView none
+payload TreeView 3 items_str items
+payload TreeView 4 cell_builder item_template
+payload TreeView 6 tree_nodes nodes
+payload TreeView 7 text selected_key
+order TreeView selection_mode can_drag_items can_reorder_items item_template nodes selected_key items
+event TreeView on_item_invoked tree_view_item_invoked action
+event TreeView on_expanding tree_view_expanding action
+
+children VariableSizedWrapGrid panel
+
+children Viewbox single_content
+slot Viewbox 0 child Microsoft.UI.Xaml.Controls.IViewbox:put_Child
+
+children WebView2 none
+manual-value WebView2 0 text source
+
+children KeyboardAccelerator none
+
+children XamlUICommand none
+
+children StandardUICommand none
+
+children AcrylicBrush none
+manual-value AcrylicBrush 0 text tint_color
+
+children GeometryGroup none
+style GeometryGroup shape
+
+children Ellipse none
+style Ellipse shape
+
+children Line none
+style Line shape
+
+children Path none
+style Path shape
+manual-value Path 0 text data
+
+children Polygon none
+style Polygon shape
+manual-value Polygon 1 text points
+
+children Polyline none
+style Polyline shape
+manual-value Polyline 1 text points
+
+children Rectangle none
+style Rectangle shape
+
+# full-fields Text key value font_size font_weight font_style font_stretch character_spacing foreground text_alignment text_wrapping max_lines line_height text_trimming is_text_selection_enabled h_align v_align margin padding opacity on_is_text_trimmed_changed
+# full-key Text key
+# full-fields Button key on_click background foreground border_brush font_size font_weight padding margin corner_radius border_thickness h_align v_align is_enabled opacity
+# full-child Button content
+# full-key Button key
+# full-fields TextBox key value on_text_changed accepts_return text_wrapping max_length placeholder_text is_read_only font_size font_weight foreground background padding margin h_align v_align is_enabled header
+# full-key TextBox key
+# full-fields CheckBox key on_checked on_unchecked on_indeterminate font_size font_weight foreground margin padding h_align v_align is_enabled
+# full-child CheckBox content
+# full-key CheckBox key
+# full-fields ToggleSwitch key on_toggled header on_content off_content is_on font_size foreground margin padding h_align v_align is_enabled
+# full-key ToggleSwitch key
+# full-fields RadioButton key on_checked on_unchecked font_size foreground margin h_align v_align is_enabled
+# full-child RadioButton content
+# full-key RadioButton key
+# full-fields Slider key on_value_changed value minimum maximum tick_frequency step_frequency small_change snaps_to slider_orientation tick_placement font_size margin h_align is_enabled is_direction_reversed header
+# full-key Slider key
+# full-fields ScrollViewer key scroll_horizontal_bar scroll_vertical_bar is_vertical_scroll_chaining_enabled background border_brush padding margin h_align v_align opacity
+# full-child ScrollViewer child
+# full-key ScrollViewer key
+# full-fields Image key source image_source image_stretch width height margin padding opacity h_align v_align nine_grid decode_pixel_height auto_play
+# full-key Image key
+# full-fields ListView key background border_brush padding margin h_align v_align is_enabled items_panel can_drag_items can_reorder_items group_items group_header_builder sticky_group_headers items_updating_scroll_mode item_container_style
+# full-key ListView key
+# full-fields Grid key background border_brush padding margin h_align v_align
+# full-key Grid key

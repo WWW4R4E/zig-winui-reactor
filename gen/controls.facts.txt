@@ -1,0 +1,2300 @@
+# GENERATED fact layer of the control manifest — DO NOT EDIT.
+# Regenerate with: zig build gen-manifest-facts
+# Source of truth: WinMD graph + zig-winui full projection + gen/controls.txt
+# (DSL decisions) + gen/controls.overrides.txt (slot order / shape / manual).
+# Directive grammar is a subset of controls.txt: control / prop / manual.
+control Microsoft.UI.Xaml.Controls.AnimatedIcon AnimatedIcon AnimatedIcon
+prop AnimatedIcon 0 Microsoft.UI.Xaml.Controls.IAnimatedIcon.Source text
+manual AnimatedIcon 0
+prop AnimatedIcon 1 Microsoft.UI.Xaml.Controls.IAnimatedIcon.FallbackIconSource text
+manual AnimatedIcon 1
+prop AnimatedIcon 2 Microsoft.UI.Xaml.Controls.IAnimatedIcon.MirroredWhenRightToLeft bool
+prop AnimatedIcon 3 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop AnimatedIcon 4 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop AnimatedIcon 5 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop AnimatedIcon 6 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual AnimatedIcon 6
+control Microsoft.UI.Xaml.Controls.AnnotatedScrollBar AnnotatedScrollBar AnnotatedScrollBar
+prop AnnotatedScrollBar 1 Microsoft.UI.Xaml.Controls.IAnnotatedScrollBar.Labels content
+manual AnnotatedScrollBar 1
+prop AnnotatedScrollBar 2 Microsoft.UI.Xaml.Controls.IAnnotatedScrollBar.LabelTemplate content
+manual AnnotatedScrollBar 2
+prop AnnotatedScrollBar 0 Microsoft.UI.Xaml.Controls.IAnnotatedScrollBar.SmallChange number
+prop AnnotatedScrollBar 3 Microsoft.UI.Xaml.Controls.IAnnotatedScrollBar.DetailLabelTemplate template
+manual AnnotatedScrollBar 3
+prop AnnotatedScrollBar 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop AnnotatedScrollBar 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop AnnotatedScrollBar 6 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop AnnotatedScrollBar 7 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop AnnotatedScrollBar 8 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop AnnotatedScrollBar 9 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop AnnotatedScrollBar 10 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual AnnotatedScrollBar 10
+prop AnnotatedScrollBar 11 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual AnnotatedScrollBar 11
+prop AnnotatedScrollBar 12 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual AnnotatedScrollBar 12
+control Microsoft.UI.Xaml.Controls.AppBarButton AppBarButton AppBarButton
+prop AppBarButton 0 Microsoft.UI.Xaml.Controls.IAppBarButton.Label text
+prop AppBarButton 1 Microsoft.UI.Xaml.Controls.IAppBarButton.LabelPosition enum
+prop AppBarButton 2 Microsoft.UI.Xaml.Controls.IAppBarButton.KeyboardAcceleratorTextOverride text
+prop AppBarButton 4 Microsoft.UI.Xaml.Controls.ICommandBarElement.DynamicOverflowOrder flag
+prop AppBarButton 5 Microsoft.UI.Xaml.Controls.ICommandBarElement.IsCompact bool
+prop AppBarButton 6 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop AppBarButton 7 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual AppBarButton 7
+prop AppBarButton 8 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual AppBarButton 8
+prop AppBarButton 9 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop AppBarButton 10 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop AppBarButton 11 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop AppBarButton 12 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.ClickMode enum
+prop AppBarButton 13 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.CommandParameter content
+prop AppBarButton 14 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop AppBarButton 15 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop AppBarButton 16 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop AppBarButton 17 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual AppBarButton 17
+prop AppBarButton 18 Microsoft.UI.Xaml.Controls.IAppBarButton.Icon icon
+manual AppBarButton 18
+prop AppBarButton 19 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual AppBarButton 19
+prop AppBarButton 20 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual AppBarButton 20
+prop AppBarButton 21 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.Command command
+manual AppBarButton 21
+control Microsoft.UI.Xaml.Controls.AppBarSeparator AppBarSeparator AppBarSeparator
+prop AppBarSeparator 1 Microsoft.UI.Xaml.Controls.ICommandBarElement.DynamicOverflowOrder flag
+prop AppBarSeparator 2 Microsoft.UI.Xaml.Controls.ICommandBarElement.IsCompact bool
+prop AppBarSeparator 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop AppBarSeparator 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop AppBarSeparator 5 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop AppBarSeparator 6 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop AppBarSeparator 7 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop AppBarSeparator 8 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop AppBarSeparator 9 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual AppBarSeparator 9
+prop AppBarSeparator 10 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual AppBarSeparator 10
+prop AppBarSeparator 11 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual AppBarSeparator 11
+control Microsoft.UI.Xaml.Controls.Primitives.ToggleButton ToggleButton ToggleButton
+prop ToggleButton 1 Microsoft.UI.Xaml.Controls.Primitives.IToggleButton.IsChecked flag
+manual ToggleButton 1
+prop ToggleButton 2 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop ToggleButton 3 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual ToggleButton 3
+prop ToggleButton 4 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual ToggleButton 4
+prop ToggleButton 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ToggleButton 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ToggleButton 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ToggleButton 8 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.ClickMode enum
+prop ToggleButton 9 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.CommandParameter content
+prop ToggleButton 10 Microsoft.UI.Xaml.Controls.Primitives.IToggleButton.IsThreeState bool
+prop ToggleButton 11 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ToggleButton 12 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ToggleButton 13 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ToggleButton 14 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ToggleButton 14
+prop ToggleButton 15 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ToggleButton 15
+prop ToggleButton 16 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ToggleButton 16
+prop ToggleButton 17 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.Command command
+manual ToggleButton 17
+control Microsoft.UI.Xaml.Controls.AppBarToggleButton AppBarToggleButton AppBarToggleButton
+prop AppBarToggleButton 0 Microsoft.UI.Xaml.Controls.IAppBarToggleButton.Label text
+prop AppBarToggleButton 1 Microsoft.UI.Xaml.Controls.IAppBarToggleButton.LabelPosition enum
+prop AppBarToggleButton 2 Microsoft.UI.Xaml.Controls.IAppBarToggleButton.KeyboardAcceleratorTextOverride text
+prop AppBarToggleButton 5 Microsoft.UI.Xaml.Controls.Primitives.IToggleButton.IsChecked flag
+manual AppBarToggleButton 5
+prop AppBarToggleButton 6 Microsoft.UI.Xaml.Controls.ICommandBarElement.DynamicOverflowOrder flag
+prop AppBarToggleButton 7 Microsoft.UI.Xaml.Controls.ICommandBarElement.IsCompact bool
+prop AppBarToggleButton 8 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop AppBarToggleButton 9 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual AppBarToggleButton 9
+prop AppBarToggleButton 10 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual AppBarToggleButton 10
+prop AppBarToggleButton 11 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop AppBarToggleButton 12 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop AppBarToggleButton 13 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop AppBarToggleButton 14 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.ClickMode enum
+prop AppBarToggleButton 15 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.CommandParameter content
+prop AppBarToggleButton 16 Microsoft.UI.Xaml.Controls.Primitives.IToggleButton.IsThreeState bool
+prop AppBarToggleButton 17 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop AppBarToggleButton 18 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop AppBarToggleButton 19 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop AppBarToggleButton 20 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual AppBarToggleButton 20
+prop AppBarToggleButton 21 Microsoft.UI.Xaml.Controls.IAppBarToggleButton.Icon icon
+manual AppBarToggleButton 21
+prop AppBarToggleButton 22 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual AppBarToggleButton 22
+prop AppBarToggleButton 23 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual AppBarToggleButton 23
+prop AppBarToggleButton 24 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.Command command
+manual AppBarToggleButton 24
+control Microsoft.UI.Xaml.Controls.AutoSuggestBox AutoSuggestBox AutoSuggestBox
+prop AutoSuggestBox 0 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.Text text
+prop AutoSuggestBox 1 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.PlaceholderText text
+prop AutoSuggestBox 2 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.Header content
+prop AutoSuggestBox 3 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.IsSuggestionListOpen bool
+prop AutoSuggestBox 4 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.UpdateTextOnSelect bool
+prop AutoSuggestBox 5 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.TextMemberPath text
+prop AutoSuggestBox 6 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.MaxSuggestionListHeight number
+prop AutoSuggestBox 7 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.AutoMaximizeSuggestionArea bool
+prop AutoSuggestBox 8 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.LightDismissOverlayMode enum
+prop AutoSuggestBox 9 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.QueryIcon text
+manual AutoSuggestBox 9
+prop AutoSuggestBox 10 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.TextBoxStyle text
+manual AutoSuggestBox 10
+prop AutoSuggestBox 11 Microsoft.UI.Xaml.Controls.IAutoSuggestBox.Description content
+prop AutoSuggestBox 12 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsSource content
+manual AutoSuggestBox 12
+prop AutoSuggestBox 13 Microsoft.UI.Xaml.IUIElement.KeyboardAcceleratorPlacementMode enum
+prop AutoSuggestBox 14 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop AutoSuggestBox 15 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop AutoSuggestBox 16 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop AutoSuggestBox 17 Microsoft.UI.Xaml.Controls.IItemsControl.DisplayMemberPath text
+prop AutoSuggestBox 18 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsPanel template
+manual AutoSuggestBox 18
+prop AutoSuggestBox 19 Microsoft.UI.Xaml.Controls.IItemsControl.ItemTemplate template
+manual AutoSuggestBox 19
+prop AutoSuggestBox 20 Microsoft.UI.Xaml.Controls.IItemsControl.ItemContainerTransitions template
+manual AutoSuggestBox 20
+prop AutoSuggestBox 21 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop AutoSuggestBox 22 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop AutoSuggestBox 23 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop AutoSuggestBox 24 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual AutoSuggestBox 24
+prop AutoSuggestBox 25 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual AutoSuggestBox 25
+prop AutoSuggestBox 26 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual AutoSuggestBox 26
+control Microsoft.UI.Xaml.Controls.BitmapIcon BitmapIcon BitmapIcon
+prop BitmapIcon 0 Microsoft.UI.Xaml.Controls.IBitmapIcon.UriSource text
+manual BitmapIcon 0
+prop BitmapIcon 1 Microsoft.UI.Xaml.Controls.IBitmapIcon.ShowAsMonochrome bool
+prop BitmapIcon 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop BitmapIcon 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop BitmapIcon 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop BitmapIcon 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual BitmapIcon 5
+control Microsoft.UI.Xaml.Controls.BitmapIconSource BitmapIconSource BitmapIconSource
+prop BitmapIconSource 0 Microsoft.UI.Xaml.Controls.IBitmapIconSource.UriSource text
+manual BitmapIconSource 0
+prop BitmapIconSource 1 Microsoft.UI.Xaml.Controls.IBitmapIconSource.ShowAsMonochrome bool
+control Microsoft.UI.Xaml.Controls.Border Border Border
+prop Border 0 Microsoft.UI.Xaml.Controls.IBorder.BackgroundTransition template
+manual Border 0
+prop Border 1 Microsoft.UI.Xaml.Controls.IBorder.ChildTransitions template
+manual Border 1
+prop Border 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Border 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Border 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Border 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Border 5
+control Microsoft.UI.Xaml.Controls.BreadcrumbBar BreadcrumbBar BreadcrumbBar
+prop BreadcrumbBar 0 Microsoft.UI.Xaml.Controls.IBreadcrumbBar.ItemsSource content
+manual BreadcrumbBar 0
+prop BreadcrumbBar 1 Microsoft.UI.Xaml.Controls.IBreadcrumbBar.ItemTemplate template
+manual BreadcrumbBar 1
+prop BreadcrumbBar 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop BreadcrumbBar 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop BreadcrumbBar 4 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop BreadcrumbBar 5 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop BreadcrumbBar 6 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop BreadcrumbBar 7 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop BreadcrumbBar 8 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual BreadcrumbBar 8
+prop BreadcrumbBar 9 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual BreadcrumbBar 9
+prop BreadcrumbBar 10 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual BreadcrumbBar 10
+control Microsoft.UI.Xaml.Controls.CalendarDatePicker CalendarDatePicker CalendarDatePicker
+prop CalendarDatePicker 0 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.Date text
+manual CalendarDatePicker 0
+prop CalendarDatePicker 1 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.IsCalendarOpen bool
+prop CalendarDatePicker 2 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.DateFormat text
+prop CalendarDatePicker 3 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.PlaceholderText text
+prop CalendarDatePicker 4 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.Header content
+prop CalendarDatePicker 5 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.HeaderTemplate template
+manual CalendarDatePicker 5
+prop CalendarDatePicker 6 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.CalendarViewStyle text
+manual CalendarDatePicker 6
+prop CalendarDatePicker 7 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.LightDismissOverlayMode enum
+prop CalendarDatePicker 8 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.Description content
+prop CalendarDatePicker 9 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.MinDate text
+manual CalendarDatePicker 9
+prop CalendarDatePicker 10 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.MaxDate text
+manual CalendarDatePicker 10
+prop CalendarDatePicker 11 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.IsTodayHighlighted bool
+prop CalendarDatePicker 12 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.DisplayMode enum
+prop CalendarDatePicker 13 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.FirstDayOfWeek enum
+prop CalendarDatePicker 14 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.DayOfWeekFormat text
+prop CalendarDatePicker 15 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.CalendarIdentifier text
+prop CalendarDatePicker 16 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.IsOutOfScopeEnabled bool
+prop CalendarDatePicker 17 Microsoft.UI.Xaml.Controls.ICalendarDatePicker.IsGroupLabelVisible bool
+prop CalendarDatePicker 18 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop CalendarDatePicker 19 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop CalendarDatePicker 20 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop CalendarDatePicker 21 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop CalendarDatePicker 22 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop CalendarDatePicker 23 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop CalendarDatePicker 24 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual CalendarDatePicker 24
+prop CalendarDatePicker 25 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual CalendarDatePicker 25
+prop CalendarDatePicker 26 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual CalendarDatePicker 26
+control Microsoft.UI.Xaml.Controls.CalendarView CalendarView CalendarView
+prop CalendarView 0 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarIdentifier text
+prop CalendarView 1 Microsoft.UI.Xaml.Controls.ICalendarView.DayOfWeekFormat text
+prop CalendarView 2 Microsoft.UI.Xaml.Controls.ICalendarView.IsGroupLabelVisible bool
+prop CalendarView 3 Microsoft.UI.Xaml.Controls.ICalendarView.DisplayMode enum
+prop CalendarView 4 Microsoft.UI.Xaml.Controls.ICalendarView.FirstDayOfWeek enum
+prop CalendarView 5 Microsoft.UI.Xaml.Controls.ICalendarView.IsOutOfScopeEnabled bool
+prop CalendarView 6 Microsoft.UI.Xaml.Controls.ICalendarView.IsTodayHighlighted bool
+prop CalendarView 7 Microsoft.UI.Xaml.Controls.ICalendarView.NumberOfWeeksInView flag
+prop CalendarView 8 Microsoft.UI.Xaml.Controls.ICalendarView.SelectionMode enum
+prop CalendarView 9 Microsoft.UI.Xaml.Controls.ICalendarView.MaxDate text
+manual CalendarView 9
+prop CalendarView 10 Microsoft.UI.Xaml.Controls.ICalendarView.MinDate text
+manual CalendarView 10
+prop CalendarView 12 Microsoft.UI.Xaml.Controls.ICalendarView.DayItemFontSize number
+prop CalendarView 13 Microsoft.UI.Xaml.Controls.ICalendarView.DayItemFontStyle enum
+prop CalendarView 14 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfMonthLabelFontSize number
+prop CalendarView 15 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfMonthLabelFontStyle enum
+prop CalendarView 16 Microsoft.UI.Xaml.Controls.ICalendarView.MonthYearItemFontSize number
+prop CalendarView 17 Microsoft.UI.Xaml.Controls.ICalendarView.MonthYearItemFontStyle enum
+prop CalendarView 18 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfYearDecadeLabelFontSize number
+prop CalendarView 19 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfYearDecadeLabelFontStyle enum
+prop CalendarView 20 Microsoft.UI.Xaml.Controls.ICalendarView.HorizontalDayItemAlignment enum
+prop CalendarView 21 Microsoft.UI.Xaml.Controls.ICalendarView.VerticalDayItemAlignment enum
+prop CalendarView 22 Microsoft.UI.Xaml.Controls.ICalendarView.HorizontalFirstOfMonthLabelAlignment enum
+prop CalendarView 23 Microsoft.UI.Xaml.Controls.ICalendarView.VerticalFirstOfMonthLabelAlignment enum
+prop CalendarView 24 Microsoft.UI.Xaml.Controls.ICalendarView.BlackoutBackground brush
+manual CalendarView 24
+prop CalendarView 25 Microsoft.UI.Xaml.Controls.ICalendarView.BlackoutForeground brush
+manual CalendarView 25
+prop CalendarView 26 Microsoft.UI.Xaml.Controls.ICalendarView.BlackoutStrikethroughBrush brush
+manual CalendarView 26
+prop CalendarView 27 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemBackground brush
+manual CalendarView 27
+prop CalendarView 28 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemBorderBrush brush
+manual CalendarView 28
+prop CalendarView 29 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemDisabledBackground brush
+manual CalendarView 29
+prop CalendarView 30 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemForeground brush
+manual CalendarView 30
+prop CalendarView 31 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemHoverBackground brush
+manual CalendarView 31
+prop CalendarView 32 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemPressedBackground brush
+manual CalendarView 32
+prop CalendarView 33 Microsoft.UI.Xaml.Controls.ICalendarView.DisabledForeground brush
+manual CalendarView 33
+prop CalendarView 34 Microsoft.UI.Xaml.Controls.ICalendarView.FocusBorderBrush brush
+manual CalendarView 34
+prop CalendarView 35 Microsoft.UI.Xaml.Controls.ICalendarView.HoverBorderBrush brush
+manual CalendarView 35
+prop CalendarView 36 Microsoft.UI.Xaml.Controls.ICalendarView.OutOfScopeBackground brush
+manual CalendarView 36
+prop CalendarView 37 Microsoft.UI.Xaml.Controls.ICalendarView.OutOfScopeForeground brush
+manual CalendarView 37
+prop CalendarView 38 Microsoft.UI.Xaml.Controls.ICalendarView.OutOfScopeHoverForeground brush
+manual CalendarView 38
+prop CalendarView 39 Microsoft.UI.Xaml.Controls.ICalendarView.OutOfScopePressedForeground brush
+manual CalendarView 39
+prop CalendarView 40 Microsoft.UI.Xaml.Controls.ICalendarView.PressedBorderBrush brush
+manual CalendarView 40
+prop CalendarView 41 Microsoft.UI.Xaml.Controls.ICalendarView.PressedForeground brush
+manual CalendarView 41
+prop CalendarView 42 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedBorderBrush brush
+manual CalendarView 42
+prop CalendarView 43 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedDisabledBorderBrush brush
+manual CalendarView 43
+prop CalendarView 44 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedDisabledForeground brush
+manual CalendarView 44
+prop CalendarView 45 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedForeground brush
+manual CalendarView 45
+prop CalendarView 46 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedHoverBorderBrush brush
+manual CalendarView 46
+prop CalendarView 47 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedHoverForeground brush
+manual CalendarView 47
+prop CalendarView 48 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedPressedBorderBrush brush
+manual CalendarView 48
+prop CalendarView 49 Microsoft.UI.Xaml.Controls.ICalendarView.SelectedPressedForeground brush
+manual CalendarView 49
+prop CalendarView 50 Microsoft.UI.Xaml.Controls.ICalendarView.TodayBackground brush
+manual CalendarView 50
+prop CalendarView 51 Microsoft.UI.Xaml.Controls.ICalendarView.TodayBlackoutBackground brush
+manual CalendarView 51
+prop CalendarView 52 Microsoft.UI.Xaml.Controls.ICalendarView.TodayBlackoutForeground brush
+manual CalendarView 52
+prop CalendarView 53 Microsoft.UI.Xaml.Controls.ICalendarView.TodayDisabledBackground brush
+manual CalendarView 53
+prop CalendarView 54 Microsoft.UI.Xaml.Controls.ICalendarView.TodayForeground brush
+manual CalendarView 54
+prop CalendarView 55 Microsoft.UI.Xaml.Controls.ICalendarView.TodayHoverBackground brush
+manual CalendarView 55
+prop CalendarView 56 Microsoft.UI.Xaml.Controls.ICalendarView.TodayPressedBackground brush
+manual CalendarView 56
+prop CalendarView 57 Microsoft.UI.Xaml.Controls.ICalendarView.TodaySelectedInnerBorderBrush brush
+manual CalendarView 57
+prop CalendarView 58 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemBorderThickness struct thickness
+manual CalendarView 58
+prop CalendarView 59 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarItemCornerRadius struct corner_radius
+manual CalendarView 59
+prop CalendarView 60 Microsoft.UI.Xaml.Controls.ICalendarView.DayItemFontWeight struct font_weight
+manual CalendarView 60
+prop CalendarView 61 Microsoft.UI.Xaml.Controls.ICalendarView.DayItemMargin struct thickness
+manual CalendarView 61
+prop CalendarView 62 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfMonthLabelFontWeight struct font_weight
+manual CalendarView 62
+prop CalendarView 63 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfMonthLabelMargin struct thickness
+manual CalendarView 63
+prop CalendarView 64 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfYearDecadeLabelFontWeight struct font_weight
+manual CalendarView 64
+prop CalendarView 65 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfYearDecadeLabelMargin struct thickness
+manual CalendarView 65
+prop CalendarView 66 Microsoft.UI.Xaml.Controls.ICalendarView.MonthYearItemFontWeight struct font_weight
+manual CalendarView 66
+prop CalendarView 67 Microsoft.UI.Xaml.Controls.ICalendarView.MonthYearItemMargin struct thickness
+manual CalendarView 67
+prop CalendarView 68 Microsoft.UI.Xaml.Controls.ICalendarView.TodayFontWeight struct font_weight
+manual CalendarView 68
+prop CalendarView 69 Microsoft.UI.Xaml.Controls.ICalendarView.CalendarViewDayItemStyle template
+manual CalendarView 69
+prop CalendarView 70 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop CalendarView 71 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop CalendarView 72 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop CalendarView 73 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop CalendarView 74 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop CalendarView 75 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop CalendarView 76 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual CalendarView 76
+prop CalendarView 77 Microsoft.UI.Xaml.Controls.ICalendarView.DayItemFontFamily font_family
+manual CalendarView 77
+prop CalendarView 78 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfMonthLabelFontFamily font_family
+manual CalendarView 78
+prop CalendarView 79 Microsoft.UI.Xaml.Controls.ICalendarView.FirstOfYearDecadeLabelFontFamily font_family
+manual CalendarView 79
+prop CalendarView 80 Microsoft.UI.Xaml.Controls.ICalendarView.MonthYearItemFontFamily font_family
+manual CalendarView 80
+prop CalendarView 81 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual CalendarView 81
+prop CalendarView 82 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual CalendarView 82
+control Microsoft.UI.Xaml.Controls.Canvas Canvas Canvas
+prop Canvas 0 Microsoft.UI.Xaml.Controls.IPanel.BackgroundTransition template
+manual Canvas 0
+prop Canvas 1 Microsoft.UI.Xaml.Controls.IPanel.ChildrenTransitions template
+manual Canvas 1
+prop Canvas 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Canvas 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Canvas 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Canvas 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Canvas 5
+control Microsoft.UI.Xaml.Controls.ColorPicker ColorPicker ColorPicker
+prop ColorPicker 0 Microsoft.UI.Xaml.Controls.IColorPicker.IsAlphaEnabled bool
+prop ColorPicker 1 Microsoft.UI.Xaml.Controls.IColorPicker.IsColorSpectrumVisible bool
+prop ColorPicker 2 Microsoft.UI.Xaml.Controls.IColorPicker.IsColorPreviewVisible bool
+prop ColorPicker 3 Microsoft.UI.Xaml.Controls.IColorPicker.IsColorSliderVisible bool
+prop ColorPicker 4 Microsoft.UI.Xaml.Controls.IColorPicker.IsAlphaSliderVisible bool
+prop ColorPicker 5 Microsoft.UI.Xaml.Controls.IColorPicker.IsMoreButtonVisible bool
+prop ColorPicker 6 Microsoft.UI.Xaml.Controls.IColorPicker.IsColorChannelTextInputVisible bool
+prop ColorPicker 7 Microsoft.UI.Xaml.Controls.IColorPicker.IsAlphaTextInputVisible bool
+prop ColorPicker 8 Microsoft.UI.Xaml.Controls.IColorPicker.IsHexInputVisible bool
+prop ColorPicker 9 Microsoft.UI.Xaml.Controls.IColorPicker.MinHue flag
+prop ColorPicker 10 Microsoft.UI.Xaml.Controls.IColorPicker.MaxHue flag
+prop ColorPicker 11 Microsoft.UI.Xaml.Controls.IColorPicker.MinSaturation flag
+prop ColorPicker 12 Microsoft.UI.Xaml.Controls.IColorPicker.MaxSaturation flag
+prop ColorPicker 13 Microsoft.UI.Xaml.Controls.IColorPicker.MinValue flag
+prop ColorPicker 14 Microsoft.UI.Xaml.Controls.IColorPicker.MaxValue flag
+prop ColorPicker 15 Microsoft.UI.Xaml.Controls.IColorPicker.ColorSpectrumShape enum
+prop ColorPicker 16 Microsoft.UI.Xaml.Controls.IColorPicker.ColorSpectrumComponents enum
+prop ColorPicker 17 Microsoft.UI.Xaml.Controls.IColorPicker2.Orientation enum
+prop ColorPicker 18 Microsoft.UI.Xaml.Controls.IColorPicker.Color text
+manual ColorPicker 18
+prop ColorPicker 19 Microsoft.UI.Xaml.Controls.IColorPicker.PreviousColor text
+manual ColorPicker 19
+prop ColorPicker 20 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ColorPicker 21 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ColorPicker 22 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ColorPicker 23 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ColorPicker 24 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ColorPicker 25 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ColorPicker 26 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ColorPicker 26
+prop ColorPicker 27 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ColorPicker 27
+prop ColorPicker 28 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ColorPicker 28
+control Microsoft.UI.Xaml.Controls.ComboBox ComboBox ComboBox
+prop ComboBox 0 Microsoft.UI.Xaml.Controls.IComboBox.IsDropDownOpen bool
+prop ComboBox 1 Microsoft.UI.Xaml.Controls.IComboBox.IsEditable bool
+prop ComboBox 2 Microsoft.UI.Xaml.Controls.IComboBox.IsTextSearchEnabled bool
+prop ComboBox 3 Microsoft.UI.Xaml.Controls.IComboBox.LightDismissOverlayMode enum
+prop ComboBox 4 Microsoft.UI.Xaml.Controls.IComboBox.MaxDropDownHeight number
+prop ComboBox 5 Microsoft.UI.Xaml.Controls.IComboBox.SelectionChangedTrigger enum
+prop ComboBox 6 Microsoft.UI.Xaml.Controls.IComboBox.Text text
+prop ComboBox 7 Microsoft.UI.Xaml.Controls.IComboBox.Description content
+prop ComboBox 8 Microsoft.UI.Xaml.Controls.IComboBox.PlaceholderForeground brush
+manual ComboBox 8
+prop ComboBox 9 Microsoft.UI.Xaml.Controls.IComboBox.HeaderTemplate template
+manual ComboBox 9
+prop ComboBox 10 Microsoft.UI.Xaml.Controls.IComboBox.TextBoxStyle template
+manual ComboBox 10
+prop ComboBox 11 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ComboBox 12 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ComboBox 13 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ComboBox 14 Microsoft.UI.Xaml.Controls.IItemsControl.DisplayMemberPath text
+prop ComboBox 15 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsPanel template
+manual ComboBox 15
+prop ComboBox 16 Microsoft.UI.Xaml.Controls.IItemsControl.ItemTemplate template
+manual ComboBox 16
+prop ComboBox 17 Microsoft.UI.Xaml.Controls.IItemsControl.ItemContainerTransitions template
+manual ComboBox 17
+prop ComboBox 18 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValuePath text
+prop ComboBox 19 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValue content
+prop ComboBox 20 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedItem content
+prop ComboBox 21 Microsoft.UI.Xaml.Controls.Primitives.ISelector.IsSynchronizedWithCurrentItem iref_bool
+manual ComboBox 21
+prop ComboBox 22 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ComboBox 23 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ComboBox 24 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ComboBox 25 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ComboBox 25
+prop ComboBox 26 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ComboBox 26
+prop ComboBox 27 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ComboBox 27
+control Microsoft.UI.Xaml.Controls.CommandBar CommandBar CommandBar
+prop CommandBar 0 Microsoft.UI.Xaml.Controls.ICommandBar.DefaultLabelPosition enum
+prop CommandBar 1 Microsoft.UI.Xaml.Controls.ICommandBar.IsDynamicOverflowEnabled bool
+prop CommandBar 2 Microsoft.UI.Xaml.Controls.ICommandBar.OverflowButtonVisibility enum
+prop CommandBar 3 Microsoft.UI.Xaml.Controls.IAppBar.ClosedDisplayMode enum
+prop CommandBar 4 Microsoft.UI.Xaml.Controls.IAppBar.IsOpen bool
+prop CommandBar 5 Microsoft.UI.Xaml.Controls.IAppBar.IsSticky bool
+prop CommandBar 6 Microsoft.UI.Xaml.Controls.IAppBar.LightDismissOverlayMode enum
+prop CommandBar 7 Microsoft.UI.Xaml.Controls.ICommandBar.CommandBarOverflowPresenterStyle template
+manual CommandBar 7
+prop CommandBar 8 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop CommandBar 9 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual CommandBar 9
+prop CommandBar 10 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual CommandBar 10
+prop CommandBar 11 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop CommandBar 12 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop CommandBar 13 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop CommandBar 14 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop CommandBar 15 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop CommandBar 16 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop CommandBar 17 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual CommandBar 17
+prop CommandBar 18 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual CommandBar 18
+prop CommandBar 19 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual CommandBar 19
+control Microsoft.UI.Xaml.Controls.CommandBarFlyout CommandBarFlyout CommandBarFlyout
+prop CommandBarFlyout 3 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.ShowMode enum
+prop CommandBarFlyout 0 Microsoft.UI.Xaml.Controls.ICommandBarFlyout2.AlwaysExpanded bool
+prop CommandBarFlyout 4 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.AreOpenCloseAnimationsEnabled bool
+prop CommandBarFlyout 5 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.LightDismissOverlayMode enum
+prop CommandBarFlyout 6 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.ShouldConstrainToRootBounds bool
+prop CommandBarFlyout 7 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.Placement enum
+prop CommandBarFlyout 8 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.XamlRoot element_ref
+manual CommandBarFlyout 8
+prop CommandBarFlyout 9 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.OverlayInputPassThroughElement element_ref
+manual CommandBarFlyout 9
+control Microsoft.UI.Xaml.Controls.ContentDialog ContentDialog ContentDialog
+prop ContentDialog 0 Microsoft.UI.Xaml.Controls.IContentDialog.Title content
+prop ContentDialog 1 Microsoft.UI.Xaml.Controls.IContentDialog.TitleTemplate template
+manual ContentDialog 1
+prop ContentDialog 2 Microsoft.UI.Xaml.Controls.IContentDialog.FullSizeDesired bool
+prop ContentDialog 3 Microsoft.UI.Xaml.Controls.IContentDialog.PrimaryButtonText text
+prop ContentDialog 4 Microsoft.UI.Xaml.Controls.IContentDialog.SecondaryButtonText text
+prop ContentDialog 5 Microsoft.UI.Xaml.Controls.IContentDialog.CloseButtonText text
+prop ContentDialog 6 Microsoft.UI.Xaml.Controls.IContentDialog.PrimaryButtonCommand text
+manual ContentDialog 6
+prop ContentDialog 7 Microsoft.UI.Xaml.Controls.IContentDialog.SecondaryButtonCommand text
+manual ContentDialog 7
+prop ContentDialog 8 Microsoft.UI.Xaml.Controls.IContentDialog.CloseButtonCommand text
+manual ContentDialog 8
+prop ContentDialog 9 Microsoft.UI.Xaml.Controls.IContentDialog.IsPrimaryButtonEnabled bool
+prop ContentDialog 10 Microsoft.UI.Xaml.Controls.IContentDialog.IsSecondaryButtonEnabled bool
+prop ContentDialog 11 Microsoft.UI.Xaml.Controls.IContentDialog.PrimaryButtonStyle text
+manual ContentDialog 11
+prop ContentDialog 12 Microsoft.UI.Xaml.Controls.IContentDialog.SecondaryButtonStyle text
+manual ContentDialog 12
+prop ContentDialog 13 Microsoft.UI.Xaml.Controls.IContentDialog.CloseButtonStyle text
+manual ContentDialog 13
+prop ContentDialog 14 Microsoft.UI.Xaml.Controls.IContentDialog.DefaultButton enum
+prop ContentDialog 15 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop ContentDialog 16 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual ContentDialog 16
+prop ContentDialog 17 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual ContentDialog 17
+prop ContentDialog 18 Microsoft.UI.Xaml.Controls.IContentDialog.SecondaryButtonCommandParameter content
+prop ContentDialog 19 Microsoft.UI.Xaml.Controls.IContentDialog.PrimaryButtonCommandParameter content
+prop ContentDialog 20 Microsoft.UI.Xaml.Controls.IContentDialog.CloseButtonCommandParameter content
+prop ContentDialog 21 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ContentDialog 22 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ContentDialog 23 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ContentDialog 24 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ContentDialog 25 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ContentDialog 26 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ContentDialog 27 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ContentDialog 27
+prop ContentDialog 28 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ContentDialog 28
+prop ContentDialog 29 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ContentDialog 29
+control Microsoft.UI.Xaml.Controls.ContentPresenter ContentPresenter ContentPresenter
+prop ContentPresenter 0 Microsoft.UI.Xaml.Controls.IContentPresenter.VerticalContentAlignment enum
+prop ContentPresenter 1 Microsoft.UI.Xaml.Controls.IContentPresenter.TextWrapping enum
+prop ContentPresenter 2 Microsoft.UI.Xaml.Controls.IContentPresenter.TextLineBounds enum
+prop ContentPresenter 3 Microsoft.UI.Xaml.Controls.IContentPresenter.Padding text
+manual ContentPresenter 3
+prop ContentPresenter 4 Microsoft.UI.Xaml.Controls.IContentPresenter.OpticalMarginAlignment enum
+prop ContentPresenter 5 Microsoft.UI.Xaml.Controls.IContentPresenter.MaxLines flag
+prop ContentPresenter 6 Microsoft.UI.Xaml.Controls.IContentPresenter.LineStackingStrategy enum
+prop ContentPresenter 7 Microsoft.UI.Xaml.Controls.IContentPresenter.LineHeight number
+prop ContentPresenter 8 Microsoft.UI.Xaml.Controls.IContentPresenter.IsTextScaleFactorEnabled bool
+prop ContentPresenter 9 Microsoft.UI.Xaml.Controls.IContentPresenter.HorizontalContentAlignment enum
+prop ContentPresenter 10 Microsoft.UI.Xaml.Controls.IContentPresenter.Foreground text
+manual ContentPresenter 10
+prop ContentPresenter 11 Microsoft.UI.Xaml.Controls.IContentPresenter.FontWeight text
+manual ContentPresenter 11
+prop ContentPresenter 12 Microsoft.UI.Xaml.Controls.IContentPresenter.FontStyle enum
+prop ContentPresenter 13 Microsoft.UI.Xaml.Controls.IContentPresenter.FontStretch enum
+prop ContentPresenter 14 Microsoft.UI.Xaml.Controls.IContentPresenter.FontSize number
+prop ContentPresenter 15 Microsoft.UI.Xaml.Controls.IContentPresenter.FontFamily text
+manual ContentPresenter 15
+prop ContentPresenter 16 Microsoft.UI.Xaml.Controls.IContentPresenter.CornerRadius text
+manual ContentPresenter 16
+prop ContentPresenter 17 Microsoft.UI.Xaml.Controls.IContentPresenter.ContentTransitions text
+manual ContentPresenter 17
+prop ContentPresenter 18 Microsoft.UI.Xaml.Controls.IContentPresenter.ContentTemplateSelector text
+manual ContentPresenter 18
+prop ContentPresenter 19 Microsoft.UI.Xaml.Controls.IContentPresenter.ContentTemplate text
+manual ContentPresenter 19
+prop ContentPresenter 20 Microsoft.UI.Xaml.Controls.IContentPresenter.Content content
+prop ContentPresenter 21 Microsoft.UI.Xaml.Controls.IContentPresenter.CharacterSpacing flag
+prop ContentPresenter 22 Microsoft.UI.Xaml.Controls.IContentPresenter.BorderThickness text
+manual ContentPresenter 22
+prop ContentPresenter 23 Microsoft.UI.Xaml.Controls.IContentPresenter.BorderBrush text
+manual ContentPresenter 23
+prop ContentPresenter 24 Microsoft.UI.Xaml.Controls.IContentPresenter.BackgroundTransition text
+manual ContentPresenter 24
+prop ContentPresenter 25 Microsoft.UI.Xaml.Controls.IContentPresenter.BackgroundSizing enum
+prop ContentPresenter 26 Microsoft.UI.Xaml.Controls.IContentPresenter.Background text
+manual ContentPresenter 26
+prop ContentPresenter 27 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ContentPresenter 28 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ContentPresenter 29 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ContentPresenter 30 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ContentPresenter 30
+control Microsoft.UI.Xaml.Controls.DatePicker DatePicker DatePicker
+prop DatePicker 0 Microsoft.UI.Xaml.Controls.IDatePicker.Header content
+prop DatePicker 1 Microsoft.UI.Xaml.Controls.IDatePicker.HeaderTemplate template
+manual DatePicker 1
+prop DatePicker 2 Microsoft.UI.Xaml.Controls.IDatePicker.CalendarIdentifier text
+prop DatePicker 3 Microsoft.UI.Xaml.Controls.IDatePicker.Date text
+manual DatePicker 3
+prop DatePicker 4 Microsoft.UI.Xaml.Controls.IDatePicker.DayVisible bool
+prop DatePicker 5 Microsoft.UI.Xaml.Controls.IDatePicker.MonthVisible bool
+prop DatePicker 6 Microsoft.UI.Xaml.Controls.IDatePicker.YearVisible bool
+prop DatePicker 7 Microsoft.UI.Xaml.Controls.IDatePicker.DayFormat text
+prop DatePicker 8 Microsoft.UI.Xaml.Controls.IDatePicker.MonthFormat text
+prop DatePicker 9 Microsoft.UI.Xaml.Controls.IDatePicker.YearFormat text
+prop DatePicker 10 Microsoft.UI.Xaml.Controls.IDatePicker.MinYear text
+manual DatePicker 10
+prop DatePicker 11 Microsoft.UI.Xaml.Controls.IDatePicker.MaxYear text
+manual DatePicker 11
+prop DatePicker 12 Microsoft.UI.Xaml.Controls.IDatePicker.Orientation enum
+prop DatePicker 13 Microsoft.UI.Xaml.Controls.IDatePicker.LightDismissOverlayMode enum
+prop DatePicker 14 Microsoft.UI.Xaml.Controls.IDatePicker.SelectedDate text
+manual DatePicker 14
+prop DatePicker 15 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop DatePicker 16 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop DatePicker 17 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop DatePicker 18 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop DatePicker 19 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop DatePicker 20 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop DatePicker 21 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual DatePicker 21
+prop DatePicker 22 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual DatePicker 22
+prop DatePicker 23 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual DatePicker 23
+control Microsoft.UI.Xaml.Controls.DropDownButton DropDownButton DropDownButton
+prop DropDownButton 0 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop DropDownButton 1 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual DropDownButton 1
+prop DropDownButton 2 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual DropDownButton 2
+prop DropDownButton 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop DropDownButton 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop DropDownButton 5 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop DropDownButton 6 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.ClickMode enum
+prop DropDownButton 7 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.CommandParameter content
+prop DropDownButton 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop DropDownButton 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop DropDownButton 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop DropDownButton 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual DropDownButton 11
+prop DropDownButton 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual DropDownButton 12
+prop DropDownButton 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual DropDownButton 13
+prop DropDownButton 14 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.Command command
+manual DropDownButton 14
+control Microsoft.UI.Xaml.Controls.Expander Expander Expander
+prop Expander 0 Microsoft.UI.Xaml.Controls.IExpander.IsExpanded bool
+prop Expander 1 Microsoft.UI.Xaml.Controls.IExpander.ExpandDirection enum
+prop Expander 2 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop Expander 3 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual Expander 3
+prop Expander 4 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual Expander 4
+prop Expander 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop Expander 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop Expander 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop Expander 8 Microsoft.UI.Xaml.Controls.IExpander.HeaderTemplate template
+manual Expander 8
+prop Expander 9 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Expander 10 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Expander 11 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Expander 12 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Expander 12
+prop Expander 13 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual Expander 13
+prop Expander 14 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual Expander 14
+control Microsoft.UI.Xaml.Controls.FlipView FlipView FlipView
+prop FlipView 0 Microsoft.UI.Xaml.Controls.IFlipView.UseTouchAnimationsForAllNavigation bool
+prop FlipView 2 Microsoft.UI.Xaml.Controls.IItemsControl.ItemTemplate text
+manual FlipView 2
+prop FlipView 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop FlipView 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop FlipView 5 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop FlipView 6 Microsoft.UI.Xaml.Controls.IItemsControl.DisplayMemberPath text
+prop FlipView 7 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsPanel template
+manual FlipView 7
+prop FlipView 8 Microsoft.UI.Xaml.Controls.IItemsControl.ItemContainerTransitions template
+manual FlipView 8
+prop FlipView 9 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValuePath text
+prop FlipView 10 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValue content
+prop FlipView 11 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedItem content
+prop FlipView 12 Microsoft.UI.Xaml.Controls.Primitives.ISelector.IsSynchronizedWithCurrentItem iref_bool
+manual FlipView 12
+prop FlipView 13 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop FlipView 14 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop FlipView 15 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop FlipView 16 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual FlipView 16
+prop FlipView 17 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual FlipView 17
+prop FlipView 18 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual FlipView 18
+control Microsoft.UI.Xaml.Controls.Flyout Flyout Flyout
+prop Flyout 1 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.AllowFocusOnInteraction bool
+prop Flyout 2 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.LightDismissOverlayMode enum
+prop Flyout 3 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.AllowFocusWhenDisabled bool
+prop Flyout 4 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.ShowMode enum
+prop Flyout 5 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.AreOpenCloseAnimationsEnabled bool
+prop Flyout 6 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.ShouldConstrainToRootBounds bool
+prop Flyout 7 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.ElementSoundMode enum
+prop Flyout 8 Microsoft.UI.Xaml.Controls.IFlyout.FlyoutPresenterStyle text
+manual Flyout 8
+prop Flyout 9 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.Placement enum
+prop Flyout 10 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.XamlRoot element_ref
+manual Flyout 10
+prop Flyout 11 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.OverlayInputPassThroughElement element_ref
+manual Flyout 11
+control Microsoft.UI.Xaml.Controls.FontIcon FontIcon FontIcon
+prop FontIcon 0 Microsoft.UI.Xaml.Controls.IFontIcon.Glyph text
+prop FontIcon 1 Microsoft.UI.Xaml.Controls.IFontIcon.FontSize number
+prop FontIcon 2 Microsoft.UI.Xaml.Controls.IFontIcon.MirroredWhenRightToLeft bool
+prop FontIcon 3 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop FontIcon 4 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop FontIcon 5 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop FontIcon 6 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual FontIcon 6
+control Microsoft.UI.Xaml.Controls.FontIconSource FontIconSource FontIconSource
+prop FontIconSource 0 Microsoft.UI.Xaml.Controls.IFontIconSource.Glyph text
+prop FontIconSource 1 Microsoft.UI.Xaml.Controls.IFontIconSource.FontSize number
+prop FontIconSource 2 Microsoft.UI.Xaml.Controls.IFontIconSource.FontFamily text
+manual FontIconSource 2
+prop FontIconSource 3 Microsoft.UI.Xaml.Controls.IFontIconSource.FontWeight text
+manual FontIconSource 3
+prop FontIconSource 4 Microsoft.UI.Xaml.Controls.IFontIconSource.FontStyle enum
+prop FontIconSource 5 Microsoft.UI.Xaml.Controls.IFontIconSource.IsTextScaleFactorEnabled bool
+prop FontIconSource 6 Microsoft.UI.Xaml.Controls.IFontIconSource.MirroredWhenRightToLeft bool
+control Microsoft.UI.Xaml.Controls.Frame Frame Frame
+prop Frame 0 Microsoft.UI.Xaml.Controls.IFrame.SourcePageType text
+manual Frame 0
+prop Frame 1 Microsoft.UI.Xaml.Controls.IFrame.IsNavigationStackEnabled bool
+prop Frame 2 Microsoft.UI.Xaml.Controls.IFrame.CacheSize flag
+prop Frame 3 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop Frame 4 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual Frame 4
+prop Frame 5 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual Frame 5
+prop Frame 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop Frame 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop Frame 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop Frame 9 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Frame 10 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Frame 11 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Frame 12 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Frame 12
+prop Frame 13 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual Frame 13
+prop Frame 14 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual Frame 14
+control Microsoft.UI.Xaml.Controls.Grid Grid Grid
+prop Grid 0 Microsoft.UI.Xaml.Controls.IGrid.RowSpacing number
+prop Grid 1 Microsoft.UI.Xaml.Controls.IGrid.Padding text
+manual Grid 1
+prop Grid 2 Microsoft.UI.Xaml.Controls.IGrid.CornerRadius text
+manual Grid 2
+prop Grid 3 Microsoft.UI.Xaml.Controls.IGrid.ColumnSpacing number
+prop Grid 4 Microsoft.UI.Xaml.Controls.IGrid.BorderThickness text
+manual Grid 4
+prop Grid 5 Microsoft.UI.Xaml.Controls.IGrid.BorderBrush text
+manual Grid 5
+prop Grid 6 Microsoft.UI.Xaml.Controls.IGrid.BackgroundSizing enum
+prop Grid 7 Microsoft.UI.Xaml.Controls.IPanel.BackgroundTransition template
+manual Grid 7
+prop Grid 8 Microsoft.UI.Xaml.Controls.IPanel.ChildrenTransitions template
+manual Grid 8
+prop Grid 9 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Grid 10 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Grid 11 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Grid 12 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Grid 12
+control Microsoft.UI.Xaml.Controls.GridView GridView GridView
+prop GridView 3 Microsoft.UI.Xaml.Controls.IListViewBase.IsItemClickEnabled bool
+manual GridView 3
+prop GridView 4 Microsoft.UI.Xaml.Controls.IListViewBase.CanDragItems bool
+manual GridView 4
+prop GridView 5 Microsoft.UI.Xaml.Controls.IListViewBase.CanReorderItems bool
+manual GridView 5
+prop GridView 0 Microsoft.UI.Xaml.Controls.IListViewBase.SelectionMode enum
+manual GridView 0
+prop GridView 2 Microsoft.UI.Xaml.Controls.IItemsControl.ItemTemplate text
+manual GridView 2
+prop GridView 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop GridView 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop GridView 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop GridView 9 Microsoft.UI.Xaml.Controls.IItemsControl.DisplayMemberPath text
+prop GridView 10 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsPanel template
+manual GridView 10
+prop GridView 11 Microsoft.UI.Xaml.Controls.IItemsControl.ItemContainerTransitions template
+manual GridView 11
+prop GridView 12 Microsoft.UI.Xaml.Controls.IListViewBase.DataFetchSize number
+prop GridView 13 Microsoft.UI.Xaml.Controls.IListViewBase.IncrementalLoadingThreshold number
+prop GridView 14 Microsoft.UI.Xaml.Controls.IListViewBase.IncrementalLoadingTrigger enum
+prop GridView 15 Microsoft.UI.Xaml.Controls.IListViewBase.IsMultiSelectCheckBoxEnabled bool
+prop GridView 16 Microsoft.UI.Xaml.Controls.IListViewBase.IsSwipeEnabled bool
+prop GridView 17 Microsoft.UI.Xaml.Controls.IListViewBase.ReorderMode enum
+prop GridView 18 Microsoft.UI.Xaml.Controls.IListViewBase.ShowsScrollingPlaceholders bool
+prop GridView 19 Microsoft.UI.Xaml.Controls.IListViewBase.SingleSelectionFollowsFocus bool
+prop GridView 20 Microsoft.UI.Xaml.Controls.IListViewBase.Footer content
+prop GridView 21 Microsoft.UI.Xaml.Controls.IListViewBase.FooterTemplate template
+manual GridView 21
+prop GridView 22 Microsoft.UI.Xaml.Controls.IListViewBase.HeaderTemplate template
+manual GridView 22
+prop GridView 23 Microsoft.UI.Xaml.Controls.IListViewBase.HeaderTransitions template
+manual GridView 23
+prop GridView 24 Microsoft.UI.Xaml.Controls.IListViewBase.FooterTransitions template
+manual GridView 24
+prop GridView 25 Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.IsActiveView bool
+prop GridView 26 Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.IsZoomedInView bool
+prop GridView 27 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValuePath text
+prop GridView 28 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValue content
+prop GridView 29 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedItem content
+prop GridView 30 Microsoft.UI.Xaml.Controls.Primitives.ISelector.IsSynchronizedWithCurrentItem iref_bool
+manual GridView 30
+prop GridView 31 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop GridView 32 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop GridView 33 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop GridView 34 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual GridView 34
+prop GridView 35 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual GridView 35
+prop GridView 36 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual GridView 36
+prop GridView 37 Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.SemanticZoomOwner element_ref
+manual GridView 37
+control Microsoft.UI.Xaml.Controls.GridView GridViewPanel GridView
+prop GridViewPanel 3 Microsoft.UI.Xaml.Controls.IListViewBase.IsItemClickEnabled bool
+manual GridViewPanel 3
+prop GridViewPanel 4 Microsoft.UI.Xaml.Controls.IListViewBase.CanDragItems bool
+manual GridViewPanel 4
+prop GridViewPanel 5 Microsoft.UI.Xaml.Controls.IListViewBase.CanReorderItems bool
+manual GridViewPanel 5
+prop GridViewPanel 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop GridViewPanel 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop GridViewPanel 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop GridViewPanel 9 Microsoft.UI.Xaml.Controls.IItemsControl.DisplayMemberPath text
+prop GridViewPanel 10 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsPanel template
+manual GridViewPanel 10
+prop GridViewPanel 11 Microsoft.UI.Xaml.Controls.IItemsControl.ItemTemplate template
+manual GridViewPanel 11
+prop GridViewPanel 12 Microsoft.UI.Xaml.Controls.IItemsControl.ItemContainerTransitions template
+manual GridViewPanel 12
+prop GridViewPanel 13 Microsoft.UI.Xaml.Controls.IListViewBase.DataFetchSize number
+prop GridViewPanel 14 Microsoft.UI.Xaml.Controls.IListViewBase.IncrementalLoadingThreshold number
+prop GridViewPanel 15 Microsoft.UI.Xaml.Controls.IListViewBase.IncrementalLoadingTrigger enum
+prop GridViewPanel 16 Microsoft.UI.Xaml.Controls.IListViewBase.IsMultiSelectCheckBoxEnabled bool
+prop GridViewPanel 17 Microsoft.UI.Xaml.Controls.IListViewBase.IsSwipeEnabled bool
+prop GridViewPanel 18 Microsoft.UI.Xaml.Controls.IListViewBase.ReorderMode enum
+prop GridViewPanel 19 Microsoft.UI.Xaml.Controls.IListViewBase.SelectionMode enum
+prop GridViewPanel 20 Microsoft.UI.Xaml.Controls.IListViewBase.ShowsScrollingPlaceholders bool
+prop GridViewPanel 21 Microsoft.UI.Xaml.Controls.IListViewBase.SingleSelectionFollowsFocus bool
+prop GridViewPanel 22 Microsoft.UI.Xaml.Controls.IListViewBase.Footer content
+prop GridViewPanel 23 Microsoft.UI.Xaml.Controls.IListViewBase.FooterTemplate template
+manual GridViewPanel 23
+prop GridViewPanel 24 Microsoft.UI.Xaml.Controls.IListViewBase.HeaderTemplate template
+manual GridViewPanel 24
+prop GridViewPanel 25 Microsoft.UI.Xaml.Controls.IListViewBase.HeaderTransitions template
+manual GridViewPanel 25
+prop GridViewPanel 26 Microsoft.UI.Xaml.Controls.IListViewBase.FooterTransitions template
+manual GridViewPanel 26
+prop GridViewPanel 27 Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.IsActiveView bool
+prop GridViewPanel 28 Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.IsZoomedInView bool
+prop GridViewPanel 29 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValuePath text
+prop GridViewPanel 30 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedValue content
+prop GridViewPanel 31 Microsoft.UI.Xaml.Controls.Primitives.ISelector.SelectedItem content
+prop GridViewPanel 32 Microsoft.UI.Xaml.Controls.Primitives.ISelector.IsSynchronizedWithCurrentItem iref_bool
+manual GridViewPanel 32
+prop GridViewPanel 33 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop GridViewPanel 34 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop GridViewPanel 35 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop GridViewPanel 36 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual GridViewPanel 36
+prop GridViewPanel 37 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual GridViewPanel 37
+prop GridViewPanel 38 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual GridViewPanel 38
+prop GridViewPanel 39 Microsoft.UI.Xaml.Controls.ISemanticZoomInformation.SemanticZoomOwner element_ref
+manual GridViewPanel 39
+control Microsoft.UI.Xaml.Controls.HyperlinkButton HyperlinkButton HyperlinkButton
+prop HyperlinkButton 0 Microsoft.UI.Xaml.Controls.IHyperlinkButton.NavigateUri text
+manual HyperlinkButton 0
+prop HyperlinkButton 1 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop HyperlinkButton 2 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual HyperlinkButton 2
+prop HyperlinkButton 3 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual HyperlinkButton 3
+prop HyperlinkButton 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop HyperlinkButton 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop HyperlinkButton 6 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop HyperlinkButton 7 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.ClickMode enum
+prop HyperlinkButton 8 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.CommandParameter content
+prop HyperlinkButton 9 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop HyperlinkButton 10 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop HyperlinkButton 11 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop HyperlinkButton 12 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual HyperlinkButton 12
+prop HyperlinkButton 13 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual HyperlinkButton 13
+prop HyperlinkButton 14 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual HyperlinkButton 14
+prop HyperlinkButton 15 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.Command command
+manual HyperlinkButton 15
+control Microsoft.UI.Xaml.Controls.ImageIcon ImageIcon ImageIcon
+prop ImageIcon 0 Microsoft.UI.Xaml.Controls.IImageIcon.Source text
+manual ImageIcon 0
+prop ImageIcon 1 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ImageIcon 2 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ImageIcon 3 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ImageIcon 4 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ImageIcon 4
+control Microsoft.UI.Xaml.Controls.ImageIconSource ImageIconSource ImageIconSource
+prop ImageIconSource 0 Microsoft.UI.Xaml.Controls.IImageIconSource.ImageSource text
+manual ImageIconSource 0
+control Microsoft.UI.Xaml.Controls.InfoBadge InfoBadge InfoBadge
+prop InfoBadge 0 Microsoft.UI.Xaml.Controls.IInfoBadge.Value flag
+prop InfoBadge 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop InfoBadge 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop InfoBadge 3 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop InfoBadge 4 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop InfoBadge 5 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop InfoBadge 6 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop InfoBadge 7 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual InfoBadge 7
+prop InfoBadge 8 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual InfoBadge 8
+prop InfoBadge 9 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual InfoBadge 9
+prop InfoBadge 10 Microsoft.UI.Xaml.Controls.IInfoBadge.IconSource icon_source
+manual InfoBadge 10
+control Microsoft.UI.Xaml.Controls.InfoBar InfoBar InfoBar
+prop InfoBar 0 Microsoft.UI.Xaml.Controls.IInfoBar.Title text
+prop InfoBar 1 Microsoft.UI.Xaml.Controls.IInfoBar.Message text
+prop InfoBar 2 Microsoft.UI.Xaml.Controls.IInfoBar.Severity enum
+prop InfoBar 3 Microsoft.UI.Xaml.Controls.IInfoBar.IsOpen bool
+prop InfoBar 4 Microsoft.UI.Xaml.Controls.IInfoBar.IsClosable bool
+prop InfoBar 5 Microsoft.UI.Xaml.Controls.IInfoBar.IsIconVisible bool
+prop InfoBar 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop InfoBar 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop InfoBar 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop InfoBar 9 Microsoft.UI.Xaml.Controls.IInfoBar.Content content
+prop InfoBar 10 Microsoft.UI.Xaml.Controls.IInfoBar.CloseButtonCommandParameter content
+prop InfoBar 11 Microsoft.UI.Xaml.Controls.IInfoBar.ContentTemplate template
+manual InfoBar 11
+prop InfoBar 12 Microsoft.UI.Xaml.Controls.IInfoBar.CloseButtonStyle template
+manual InfoBar 12
+prop InfoBar 13 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop InfoBar 14 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop InfoBar 15 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop InfoBar 16 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual InfoBar 16
+prop InfoBar 17 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual InfoBar 17
+prop InfoBar 18 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual InfoBar 18
+prop InfoBar 19 Microsoft.UI.Xaml.Controls.IInfoBar.CloseButtonCommand command
+manual InfoBar 19
+prop InfoBar 20 Microsoft.UI.Xaml.Controls.IInfoBar.IconSource icon_source
+manual InfoBar 20
+control Microsoft.UI.Xaml.Controls.ItemsRepeater ItemsRepeater ItemsRepeater
+prop ItemsRepeater 0 Microsoft.UI.Xaml.Controls.IItemsRepeater.HorizontalCacheLength number
+prop ItemsRepeater 1 Microsoft.UI.Xaml.Controls.IItemsRepeater.VerticalCacheLength number
+prop ItemsRepeater 2 Microsoft.UI.Xaml.Controls.IItemsRepeater.ItemsSource content
+manual ItemsRepeater 2
+prop ItemsRepeater 3 Microsoft.UI.Xaml.Controls.IItemsRepeater.ItemTemplate text
+manual ItemsRepeater 3
+prop ItemsRepeater 4 Microsoft.UI.Xaml.Controls.IItemsRepeater.Layout text
+manual ItemsRepeater 4
+prop ItemsRepeater 5 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ItemsRepeater 6 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ItemsRepeater 7 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ItemsRepeater 8 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ItemsRepeater 8
+prop ItemsRepeater 9 Microsoft.UI.Xaml.Controls.IItemsRepeater2.ItemTransitionProvider element_ref
+manual ItemsRepeater 9
+control Microsoft.UI.Xaml.Controls.ItemsView ItemsView ItemsView
+prop ItemsView 0 Microsoft.UI.Xaml.Controls.IItemsView.IsItemInvokedEnabled bool
+prop ItemsView 1 Microsoft.UI.Xaml.Controls.IItemsView.SelectionMode enum
+prop ItemsView 2 Microsoft.UI.Xaml.Controls.IItemsView.ItemsSource content
+manual ItemsView 2
+prop ItemsView 3 Microsoft.UI.Xaml.Controls.IItemsView.ItemTemplate text
+manual ItemsView 3
+prop ItemsView 4 Microsoft.UI.Xaml.Controls.IItemsView.Layout text
+manual ItemsView 4
+prop ItemsView 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ItemsView 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ItemsView 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ItemsView 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ItemsView 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ItemsView 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ItemsView 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ItemsView 11
+prop ItemsView 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ItemsView 12
+prop ItemsView 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ItemsView 13
+prop ItemsView 14 Microsoft.UI.Xaml.Controls.IItemsView.ItemTransitionProvider element_ref
+manual ItemsView 14
+prop ItemsView 15 Microsoft.UI.Xaml.Controls.IItemsView.VerticalScrollController element_ref
+manual ItemsView 15
+control Microsoft.UI.Xaml.Controls.MapControl MapControl MapControl
+prop MapControl 0 Microsoft.UI.Xaml.Controls.IMapControl.ZoomLevel number
+prop MapControl 1 Microsoft.UI.Xaml.Controls.IMapControl.MapServiceToken text
+prop MapControl 2 Microsoft.UI.Xaml.Controls.IMapControl.Layers text
+manual MapControl 2
+prop MapControl 3 Microsoft.UI.Xaml.Controls.IMapControl.InteractiveControlsVisible bool
+prop MapControl 4 Microsoft.UI.Xaml.Controls.IMapControl.Center text
+manual MapControl 4
+prop MapControl 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop MapControl 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop MapControl 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop MapControl 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop MapControl 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop MapControl 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop MapControl 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual MapControl 11
+prop MapControl 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual MapControl 12
+prop MapControl 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual MapControl 13
+control Microsoft.UI.Xaml.Controls.MapElementsLayer MapElementsLayer MapElementsLayer
+prop MapElementsLayer 0 Microsoft.UI.Xaml.Controls.IMapElementsLayer.MapElements text
+manual MapElementsLayer 0
+control Microsoft.UI.Xaml.Controls.MapIcon MapIcon MapIcon
+prop MapIcon 0 Microsoft.UI.Xaml.Controls.IMapIcon.Location text
+manual MapIcon 0
+control Microsoft.UI.Xaml.Controls.MediaPlayerElement MediaPlayerElement MediaPlayerElement
+prop MediaPlayerElement 0 Microsoft.UI.Xaml.Controls.IMediaPlayerElement.AreTransportControlsEnabled bool
+prop MediaPlayerElement 1 Microsoft.UI.Xaml.Controls.IMediaPlayerElement.AutoPlay bool
+prop MediaPlayerElement 2 Microsoft.UI.Xaml.Controls.IMediaPlayerElement.Stretch enum
+prop MediaPlayerElement 3 Microsoft.UI.Xaml.Controls.IMediaPlayerElement.Source text
+manual MediaPlayerElement 3
+prop MediaPlayerElement 4 Microsoft.UI.Xaml.Controls.IMediaPlayerElement.IsFullWindow text
+manual MediaPlayerElement 4
+prop MediaPlayerElement 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop MediaPlayerElement 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop MediaPlayerElement 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop MediaPlayerElement 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop MediaPlayerElement 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop MediaPlayerElement 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop MediaPlayerElement 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual MediaPlayerElement 11
+prop MediaPlayerElement 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual MediaPlayerElement 12
+prop MediaPlayerElement 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual MediaPlayerElement 13
+prop MediaPlayerElement 14 Microsoft.UI.Xaml.Controls.IMediaPlayerElement.PosterSource element_ref
+manual MediaPlayerElement 14
+prop MediaPlayerElement 15 Microsoft.UI.Xaml.Controls.IMediaPlayerElement.TransportControls element_ref
+manual MediaPlayerElement 15
+control Microsoft.UI.Xaml.Controls.MenuBar MenuBar MenuBar
+prop MenuBar 0 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop MenuBar 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop MenuBar 2 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop MenuBar 3 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop MenuBar 4 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop MenuBar 5 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop MenuBar 6 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual MenuBar 6
+prop MenuBar 7 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual MenuBar 7
+prop MenuBar 8 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual MenuBar 8
+control Microsoft.UI.Xaml.Controls.MenuBarItem MenuBarItem MenuBarItem
+prop MenuBarItem 0 Microsoft.UI.Xaml.Controls.IMenuBarItem.Title text
+prop MenuBarItem 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop MenuBarItem 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop MenuBarItem 3 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop MenuBarItem 4 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop MenuBarItem 5 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop MenuBarItem 6 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop MenuBarItem 7 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual MenuBarItem 7
+prop MenuBarItem 8 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual MenuBarItem 8
+prop MenuBarItem 9 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual MenuBarItem 9
+control Microsoft.UI.Xaml.Controls.MenuFlyout MenuFlyout MenuFlyout
+prop MenuFlyout 0 Microsoft.UI.Xaml.Controls.IMenuFlyout.MenuFlyoutPresenterStyle template
+manual MenuFlyout 0
+prop MenuFlyout 1 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.AreOpenCloseAnimationsEnabled bool
+prop MenuFlyout 2 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.LightDismissOverlayMode enum
+prop MenuFlyout 3 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.ShouldConstrainToRootBounds bool
+prop MenuFlyout 4 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.ShowMode enum
+prop MenuFlyout 5 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.Placement enum
+prop MenuFlyout 6 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.XamlRoot element_ref
+manual MenuFlyout 6
+prop MenuFlyout 7 Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase.OverlayInputPassThroughElement element_ref
+manual MenuFlyout 7
+control Microsoft.UI.Xaml.Controls.MenuFlyoutItem MenuFlyoutItem MenuFlyoutItem
+prop MenuFlyoutItem 0 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Text text
+prop MenuFlyoutItem 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop MenuFlyoutItem 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop MenuFlyoutItem 3 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop MenuFlyoutItem 4 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.KeyboardAcceleratorTextOverride text
+prop MenuFlyoutItem 5 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.CommandParameter content
+prop MenuFlyoutItem 6 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop MenuFlyoutItem 7 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop MenuFlyoutItem 8 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop MenuFlyoutItem 9 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual MenuFlyoutItem 9
+prop MenuFlyoutItem 10 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual MenuFlyoutItem 10
+prop MenuFlyoutItem 11 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual MenuFlyoutItem 11
+prop MenuFlyoutItem 12 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Command command
+manual MenuFlyoutItem 12
+prop MenuFlyoutItem 13 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Icon icon
+manual MenuFlyoutItem 13
+control Microsoft.UI.Xaml.Controls.MenuFlyoutSeparator MenuFlyoutSeparator MenuFlyoutSeparator
+prop MenuFlyoutSeparator 0 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop MenuFlyoutSeparator 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop MenuFlyoutSeparator 2 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop MenuFlyoutSeparator 3 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop MenuFlyoutSeparator 4 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop MenuFlyoutSeparator 5 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop MenuFlyoutSeparator 6 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual MenuFlyoutSeparator 6
+prop MenuFlyoutSeparator 7 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual MenuFlyoutSeparator 7
+prop MenuFlyoutSeparator 8 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual MenuFlyoutSeparator 8
+control Microsoft.UI.Xaml.Controls.MenuFlyoutSubItem MenuFlyoutSubItem MenuFlyoutSubItem
+prop MenuFlyoutSubItem 0 Microsoft.UI.Xaml.Controls.IMenuFlyoutSubItem.Text text
+prop MenuFlyoutSubItem 1 Microsoft.UI.Xaml.Controls.IMenuFlyoutSubItem.Icon text
+manual MenuFlyoutSubItem 1
+prop MenuFlyoutSubItem 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop MenuFlyoutSubItem 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop MenuFlyoutSubItem 4 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop MenuFlyoutSubItem 5 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop MenuFlyoutSubItem 6 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop MenuFlyoutSubItem 7 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop MenuFlyoutSubItem 8 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual MenuFlyoutSubItem 8
+prop MenuFlyoutSubItem 9 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual MenuFlyoutSubItem 9
+prop MenuFlyoutSubItem 10 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual MenuFlyoutSubItem 10
+control Microsoft.UI.Xaml.Controls.NavigationView NavigationView NavigationView
+prop NavigationView 15 Microsoft.UI.Xaml.Controls.INavigationView.AlwaysShowHeader bool
+prop NavigationView 16 Microsoft.UI.Xaml.IUIElement.IsTabStop bool
+prop NavigationView 0 Microsoft.UI.Xaml.Controls.INavigationView.IsPaneOpen bool
+prop NavigationView 1 Microsoft.UI.Xaml.Controls.INavigationView.IsSettingsVisible bool
+prop NavigationView 2 Microsoft.UI.Xaml.Controls.INavigationView.IsPaneToggleButtonVisible bool
+prop NavigationView 3 Microsoft.UI.Xaml.Controls.INavigationView2.PaneDisplayMode enum
+prop NavigationView 4 Microsoft.UI.Xaml.Controls.INavigationView2.IsBackButtonVisible enum
+prop NavigationView 5 Microsoft.UI.Xaml.Controls.INavigationView2.IsBackEnabled bool
+prop NavigationView 6 Microsoft.UI.Xaml.Controls.INavigationView2.PaneTitle text
+prop NavigationView 7 Microsoft.UI.Xaml.Controls.INavigationView.OpenPaneLength number
+prop NavigationView 8 Microsoft.UI.Xaml.Controls.INavigationView.CompactPaneLength number
+prop NavigationView 9 Microsoft.UI.Xaml.Controls.INavigationView.CompactModeThresholdWidth number
+prop NavigationView 10 Microsoft.UI.Xaml.Controls.INavigationView.ExpandedModeThresholdWidth number
+prop NavigationView 11 Microsoft.UI.Xaml.Controls.INavigationView2.SelectionFollowsFocus enum
+prop NavigationView 12 Microsoft.UI.Xaml.Controls.INavigationView.MenuItemsSource content
+manual NavigationView 12
+prop NavigationView 13 Microsoft.UI.Xaml.Controls.INavigationView.SelectedItem content
+manual NavigationView 13
+prop NavigationView 14 Microsoft.UI.Xaml.Controls.INavigationView.FooterMenuItemsSource content
+manual NavigationView 14
+prop NavigationView 17 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop NavigationView 18 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual NavigationView 18
+prop NavigationView 19 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual NavigationView 19
+prop NavigationView 20 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop NavigationView 21 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop NavigationView 22 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop NavigationView 23 Microsoft.UI.Xaml.Controls.INavigationView.IsTitleBarAutoPaddingEnabled bool
+prop NavigationView 24 Microsoft.UI.Xaml.Controls.INavigationView.HeaderTemplate template
+manual NavigationView 24
+prop NavigationView 25 Microsoft.UI.Xaml.Controls.INavigationView.MenuItemTemplate template
+manual NavigationView 25
+prop NavigationView 26 Microsoft.UI.Xaml.Controls.INavigationView.MenuItemContainerStyle template
+manual NavigationView 26
+prop NavigationView 27 Microsoft.UI.Xaml.Controls.INavigationView.PaneToggleButtonStyle template
+manual NavigationView 27
+prop NavigationView 28 Microsoft.UI.Xaml.Controls.INavigationView2.IsPaneVisible bool
+prop NavigationView 29 Microsoft.UI.Xaml.Controls.INavigationView2.OverflowLabelMode enum
+prop NavigationView 30 Microsoft.UI.Xaml.Controls.INavigationView2.ShoulderNavigationEnabled enum
+prop NavigationView 31 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop NavigationView 32 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop NavigationView 33 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop NavigationView 34 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual NavigationView 34
+prop NavigationView 35 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual NavigationView 35
+prop NavigationView 36 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual NavigationView 36
+control Microsoft.UI.Xaml.Controls.NavigationViewItem NavigationViewItem NavigationViewItem
+prop NavigationViewItem 2 Microsoft.UI.Xaml.Controls.INavigationViewItem2.MenuItemsSource content
+manual NavigationViewItem 2
+prop NavigationViewItem 0 Microsoft.UI.Xaml.Controls.INavigationViewItem.Icon text
+manual NavigationViewItem 0
+prop NavigationViewItem 1 Microsoft.UI.Xaml.Controls.INavigationViewItem2.SelectsOnInvoked bool
+prop NavigationViewItem 3 Microsoft.UI.Xaml.Controls.INavigationViewItem2.IsExpanded bool
+prop NavigationViewItem 4 Microsoft.UI.Xaml.Controls.INavigationViewItem2.IsChildSelected bool
+prop NavigationViewItem 5 Microsoft.UI.Xaml.Controls.INavigationViewItem2.HasUnrealizedChildren bool
+prop NavigationViewItem 6 Microsoft.UI.Xaml.Controls.INavigationViewItem3.InfoBadge text
+manual NavigationViewItem 6
+prop NavigationViewItem 7 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop NavigationViewItem 8 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual NavigationViewItem 8
+prop NavigationViewItem 9 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual NavigationViewItem 9
+prop NavigationViewItem 10 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop NavigationViewItem 11 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop NavigationViewItem 12 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop NavigationViewItem 13 Microsoft.UI.Xaml.Controls.INavigationViewItemBase2.IsSelected bool
+prop NavigationViewItem 14 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop NavigationViewItem 15 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop NavigationViewItem 16 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop NavigationViewItem 17 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual NavigationViewItem 17
+prop NavigationViewItem 18 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual NavigationViewItem 18
+prop NavigationViewItem 19 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual NavigationViewItem 19
+control Microsoft.UI.Xaml.Controls.NavigationViewItemHeader NavigationViewItemHeader NavigationViewItemHeader
+prop NavigationViewItemHeader 0 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop NavigationViewItemHeader 1 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual NavigationViewItemHeader 1
+prop NavigationViewItemHeader 2 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual NavigationViewItemHeader 2
+prop NavigationViewItemHeader 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop NavigationViewItemHeader 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop NavigationViewItemHeader 5 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop NavigationViewItemHeader 6 Microsoft.UI.Xaml.Controls.INavigationViewItemBase2.IsSelected bool
+prop NavigationViewItemHeader 7 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop NavigationViewItemHeader 8 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop NavigationViewItemHeader 9 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop NavigationViewItemHeader 10 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual NavigationViewItemHeader 10
+prop NavigationViewItemHeader 11 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual NavigationViewItemHeader 11
+prop NavigationViewItemHeader 12 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual NavigationViewItemHeader 12
+control Microsoft.UI.Xaml.Controls.NumberBox NumberBox NumberBox
+prop NumberBox 0 Microsoft.UI.Xaml.Controls.INumberBox.Value number
+prop NumberBox 1 Microsoft.UI.Xaml.Controls.INumberBox.Minimum number
+prop NumberBox 2 Microsoft.UI.Xaml.Controls.INumberBox.Maximum number
+prop NumberBox 3 Microsoft.UI.Xaml.Controls.INumberBox.SmallChange number
+prop NumberBox 4 Microsoft.UI.Xaml.Controls.INumberBox.LargeChange number
+prop NumberBox 5 Microsoft.UI.Xaml.Controls.INumberBox.Text text
+prop NumberBox 6 Microsoft.UI.Xaml.Controls.INumberBox.Header content
+prop NumberBox 7 Microsoft.UI.Xaml.Controls.INumberBox.PlaceholderText text
+prop NumberBox 8 Microsoft.UI.Xaml.Controls.INumberBox.SpinButtonPlacementMode enum
+prop NumberBox 9 Microsoft.UI.Xaml.Controls.INumberBox.ValidationMode enum
+prop NumberBox 10 Microsoft.UI.Xaml.Controls.INumberBox.IsWrapEnabled bool
+prop NumberBox 11 Microsoft.UI.Xaml.Controls.INumberBox.AcceptsExpression bool
+prop NumberBox 12 Microsoft.UI.Xaml.Controls.INumberBox.PreventKeyboardDisplayOnProgrammaticFocus bool
+prop NumberBox 13 Microsoft.UI.Xaml.Controls.INumberBox.TextReadingOrder enum
+prop NumberBox 14 Microsoft.UI.Xaml.Controls.INumberBox.Description content
+prop NumberBox 15 Microsoft.UI.Xaml.Controls.INumberBox.NumberFormatter text
+manual NumberBox 15
+prop NumberBox 16 Microsoft.UI.Xaml.Controls.INumberBox.HeaderTemplate template
+manual NumberBox 16
+prop NumberBox 17 Microsoft.UI.Xaml.Controls.INumberBox.SelectionFlyout text
+manual NumberBox 17
+prop NumberBox 18 Microsoft.UI.Xaml.Controls.INumberBox.SelectionHighlightColor text
+manual NumberBox 18
+prop NumberBox 19 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop NumberBox 20 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop NumberBox 21 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop NumberBox 22 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop NumberBox 23 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop NumberBox 24 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop NumberBox 25 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual NumberBox 25
+prop NumberBox 26 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual NumberBox 26
+prop NumberBox 27 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual NumberBox 27
+control Microsoft.UI.Xaml.Controls.PasswordBox PasswordBox PasswordBox
+prop PasswordBox 0 Microsoft.UI.Xaml.Controls.IPasswordBox.Password text
+prop PasswordBox 1 Microsoft.UI.Xaml.Controls.IPasswordBox.PasswordChar text
+prop PasswordBox 2 Microsoft.UI.Xaml.Controls.IPasswordBox.MaxLength flag
+prop PasswordBox 3 Microsoft.UI.Xaml.Controls.IPasswordBox.Header content
+prop PasswordBox 4 Microsoft.UI.Xaml.Controls.IPasswordBox.PlaceholderText text
+prop PasswordBox 5 Microsoft.UI.Xaml.Controls.IPasswordBox.IsPasswordRevealButtonEnabled bool
+prop PasswordBox 6 Microsoft.UI.Xaml.Controls.IPasswordBox.PasswordRevealMode enum
+prop PasswordBox 7 Microsoft.UI.Xaml.Controls.IPasswordBox.PreventKeyboardDisplayOnProgrammaticFocus bool
+prop PasswordBox 8 Microsoft.UI.Xaml.Controls.IPasswordBox.TextReadingOrder enum
+prop PasswordBox 9 Microsoft.UI.Xaml.Controls.IPasswordBox.Description content
+prop PasswordBox 10 Microsoft.UI.Xaml.Controls.IPasswordBox.HeaderTemplate template
+manual PasswordBox 10
+prop PasswordBox 11 Microsoft.UI.Xaml.Controls.IPasswordBox.SelectionHighlightColor text
+manual PasswordBox 11
+prop PasswordBox 12 Microsoft.UI.Xaml.Controls.IPasswordBox.InputScope text
+manual PasswordBox 12
+prop PasswordBox 13 Microsoft.UI.Xaml.Controls.IPasswordBox.SelectionFlyout text
+manual PasswordBox 13
+prop PasswordBox 14 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop PasswordBox 15 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop PasswordBox 16 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop PasswordBox 17 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop PasswordBox 18 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop PasswordBox 19 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop PasswordBox 20 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual PasswordBox 20
+prop PasswordBox 21 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual PasswordBox 21
+prop PasswordBox 22 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual PasswordBox 22
+control Microsoft.UI.Xaml.Controls.PathIcon PathIcon PathIcon
+prop PathIcon 0 Microsoft.UI.Xaml.Controls.IPathIcon.Data text
+manual PathIcon 0
+prop PathIcon 1 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop PathIcon 2 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop PathIcon 3 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop PathIcon 4 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual PathIcon 4
+control Microsoft.UI.Xaml.Controls.PersonPicture PersonPicture PersonPicture
+prop PersonPicture 0 Microsoft.UI.Xaml.Controls.IPersonPicture.BadgeNumber flag
+prop PersonPicture 1 Microsoft.UI.Xaml.Controls.IPersonPicture.BadgeGlyph text
+prop PersonPicture 2 Microsoft.UI.Xaml.Controls.IPersonPicture.BadgeImageSource text
+manual PersonPicture 2
+prop PersonPicture 3 Microsoft.UI.Xaml.Controls.IPersonPicture.BadgeText text
+prop PersonPicture 4 Microsoft.UI.Xaml.Controls.IPersonPicture.IsGroup bool
+prop PersonPicture 5 Microsoft.UI.Xaml.Controls.IPersonPicture.Contact text
+manual PersonPicture 5
+prop PersonPicture 6 Microsoft.UI.Xaml.Controls.IPersonPicture.DisplayName text
+prop PersonPicture 7 Microsoft.UI.Xaml.Controls.IPersonPicture.Initials text
+prop PersonPicture 8 Microsoft.UI.Xaml.Controls.IPersonPicture.PreferSmallImage bool
+prop PersonPicture 9 Microsoft.UI.Xaml.Controls.IPersonPicture.ProfilePicture text
+manual PersonPicture 9
+prop PersonPicture 10 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop PersonPicture 11 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop PersonPicture 12 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop PersonPicture 13 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop PersonPicture 14 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop PersonPicture 15 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop PersonPicture 16 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual PersonPicture 16
+prop PersonPicture 17 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual PersonPicture 17
+prop PersonPicture 18 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual PersonPicture 18
+control Microsoft.UI.Xaml.Controls.PipsPager PipsPager PipsPager
+prop PipsPager 7 Microsoft.UI.Xaml.Controls.IPipsPager.NormalPipStyle text
+manual PipsPager 7
+prop PipsPager 8 Microsoft.UI.Xaml.Controls.IPipsPager.SelectedPipStyle text
+manual PipsPager 8
+prop PipsPager 9 Microsoft.UI.Xaml.Controls.IPipsPager.PreviousButtonStyle text
+manual PipsPager 9
+prop PipsPager 10 Microsoft.UI.Xaml.Controls.IPipsPager.NextButtonStyle text
+manual PipsPager 10
+prop PipsPager 0 Microsoft.UI.Xaml.Controls.IPipsPager.NumberOfPages flag
+prop PipsPager 1 Microsoft.UI.Xaml.Controls.IPipsPager.SelectedPageIndex flag
+prop PipsPager 2 Microsoft.UI.Xaml.Controls.IPipsPager.MaxVisiblePips flag
+prop PipsPager 3 Microsoft.UI.Xaml.Controls.IPipsPager.Orientation enum
+prop PipsPager 4 Microsoft.UI.Xaml.Controls.IPipsPager.PreviousButtonVisibility enum
+prop PipsPager 5 Microsoft.UI.Xaml.Controls.IPipsPager.NextButtonVisibility enum
+prop PipsPager 6 Microsoft.UI.Xaml.Controls.IPipsPager2.WrapMode enum
+prop PipsPager 11 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop PipsPager 12 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop PipsPager 13 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop PipsPager 14 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop PipsPager 15 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop PipsPager 16 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop PipsPager 17 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual PipsPager 17
+prop PipsPager 18 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual PipsPager 18
+prop PipsPager 19 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual PipsPager 19
+control Microsoft.UI.Xaml.Controls.Pivot Pivot Pivot
+prop Pivot 0 Microsoft.UI.Xaml.Controls.IPivot.SelectedIndex flag
+prop Pivot 1 Microsoft.UI.Xaml.Controls.IPivot.IsLocked bool
+prop Pivot 2 Microsoft.UI.Xaml.Controls.IPivot.Title content
+prop Pivot 15 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsSource items_source
+manual Pivot 15
+prop Pivot 16 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop Pivot 17 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop Pivot 18 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop Pivot 19 Microsoft.UI.Xaml.Controls.IItemsControl.DisplayMemberPath text
+prop Pivot 20 Microsoft.UI.Xaml.Controls.IItemsControl.ItemsPanel template
+manual Pivot 20
+prop Pivot 21 Microsoft.UI.Xaml.Controls.IItemsControl.ItemTemplate template
+manual Pivot 21
+prop Pivot 22 Microsoft.UI.Xaml.Controls.IItemsControl.ItemContainerTransitions template
+manual Pivot 22
+prop Pivot 23 Microsoft.UI.Xaml.Controls.IPivot.HeaderFocusVisualPlacement enum
+prop Pivot 24 Microsoft.UI.Xaml.Controls.IPivot.IsHeaderItemsCarouselEnabled bool
+prop Pivot 25 Microsoft.UI.Xaml.Controls.IPivot.RightHeader content
+prop Pivot 26 Microsoft.UI.Xaml.Controls.IPivot.SelectedItem content
+prop Pivot 27 Microsoft.UI.Xaml.Controls.IPivot.LeftHeader content
+prop Pivot 28 Microsoft.UI.Xaml.Controls.IPivot.HeaderTemplate template
+manual Pivot 28
+prop Pivot 29 Microsoft.UI.Xaml.Controls.IPivot.LeftHeaderTemplate template
+manual Pivot 29
+prop Pivot 30 Microsoft.UI.Xaml.Controls.IPivot.RightHeaderTemplate template
+manual Pivot 30
+prop Pivot 31 Microsoft.UI.Xaml.Controls.IPivot.TitleTemplate template
+manual Pivot 31
+prop Pivot 32 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Pivot 33 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Pivot 34 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Pivot 35 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Pivot 35
+prop Pivot 36 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual Pivot 36
+prop Pivot 37 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual Pivot 37
+control Microsoft.UI.Xaml.Controls.Primitives.Popup Popup Popup
+prop Popup 0 Microsoft.UI.Xaml.Controls.Primitives.IPopup.IsOpen bool
+prop Popup 1 Microsoft.UI.Xaml.Controls.Primitives.IPopup.HorizontalOffset number
+prop Popup 2 Microsoft.UI.Xaml.Controls.Primitives.IPopup.VerticalOffset number
+prop Popup 3 Microsoft.UI.Xaml.Controls.Primitives.IPopup.IsLightDismissEnabled bool
+prop Popup 4 Microsoft.UI.Xaml.Controls.Primitives.IPopup.LightDismissOverlayMode enum
+prop Popup 5 Microsoft.UI.Xaml.Controls.Primitives.IPopup.ShouldConstrainToRootBounds bool
+prop Popup 6 Microsoft.UI.Xaml.Controls.Primitives.IPopup2.PlacementTarget text
+manual Popup 6
+prop Popup 7 Microsoft.UI.Xaml.Controls.Primitives.IPopup2.DesiredPlacement enum
+prop Popup 8 Microsoft.UI.Xaml.Controls.Primitives.IPopup3.SystemBackdrop text
+manual Popup 8
+prop Popup 9 Microsoft.UI.Xaml.Controls.Primitives.IPopup.ChildTransitions template
+manual Popup 9
+prop Popup 10 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Popup 11 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Popup 12 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Popup 13 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Popup 13
+control Microsoft.UI.Xaml.Controls.Primitives.RepeatButton RepeatButton RepeatButton
+prop RepeatButton 0 Microsoft.UI.Xaml.Controls.Primitives.IRepeatButton.Delay flag
+prop RepeatButton 1 Microsoft.UI.Xaml.Controls.Primitives.IRepeatButton.Interval flag
+prop RepeatButton 2 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop RepeatButton 3 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual RepeatButton 3
+prop RepeatButton 4 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual RepeatButton 4
+prop RepeatButton 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop RepeatButton 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop RepeatButton 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop RepeatButton 8 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.ClickMode enum
+prop RepeatButton 9 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.CommandParameter content
+prop RepeatButton 10 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RepeatButton 11 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RepeatButton 12 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RepeatButton 13 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RepeatButton 13
+prop RepeatButton 14 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual RepeatButton 14
+prop RepeatButton 15 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual RepeatButton 15
+prop RepeatButton 16 Microsoft.UI.Xaml.Controls.Primitives.IButtonBase.Command command
+manual RepeatButton 16
+control Microsoft.UI.Xaml.Controls.Primitives.ScrollBar ScrollBar ScrollBar
+prop ScrollBar 0 Microsoft.UI.Xaml.Controls.Primitives.IScrollBar.ViewportSize number
+prop ScrollBar 1 Microsoft.UI.Xaml.Controls.Primitives.IScrollBar.Orientation enum
+prop ScrollBar 2 Microsoft.UI.Xaml.Controls.Primitives.IScrollBar.IndicatorMode enum
+prop ScrollBar 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ScrollBar 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ScrollBar 5 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ScrollBar 6 Microsoft.UI.Xaml.Controls.Primitives.IRangeBase.LargeChange number
+prop ScrollBar 7 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ScrollBar 8 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ScrollBar 9 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ScrollBar 10 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ScrollBar 10
+prop ScrollBar 11 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ScrollBar 11
+prop ScrollBar 12 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ScrollBar 12
+control Microsoft.UI.Xaml.Controls.ProgressBar ProgressBar ProgressBar
+prop ProgressBar 0 IsIndeterminate bool
+prop ProgressBar 1 ShowError bool
+prop ProgressBar 2 ShowPaused bool
+prop ProgressBar 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ProgressBar 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ProgressBar 5 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ProgressBar 6 Microsoft.UI.Xaml.Controls.Primitives.IRangeBase.LargeChange number
+prop ProgressBar 7 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ProgressBar 8 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ProgressBar 9 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ProgressBar 10 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ProgressBar 10
+prop ProgressBar 11 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ProgressBar 11
+prop ProgressBar 12 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ProgressBar 12
+control Microsoft.UI.Xaml.Controls.ProgressRing ProgressRing ProgressRing
+prop ProgressRing 0 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ProgressRing 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ProgressRing 2 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ProgressRing 3 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ProgressRing 4 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ProgressRing 5 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ProgressRing 6 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ProgressRing 6
+prop ProgressRing 7 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ProgressRing 7
+prop ProgressRing 8 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ProgressRing 8
+control Microsoft.UI.Xaml.Controls.RadioButtons RadioButtons RadioButtons
+prop RadioButtons 0 Microsoft.UI.Xaml.Controls.IRadioButtons.SelectedIndex flag
+prop RadioButtons 1 Microsoft.UI.Xaml.Controls.IRadioButtons.MaxColumns flag
+prop RadioButtons 2 Microsoft.UI.Xaml.Controls.IRadioButtons.Header content
+prop RadioButtons 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop RadioButtons 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop RadioButtons 5 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop RadioButtons 6 Microsoft.UI.Xaml.Controls.IRadioButtons.SelectedItem content
+prop RadioButtons 7 Microsoft.UI.Xaml.Controls.IRadioButtons.ItemsSource items_source
+manual RadioButtons 7
+prop RadioButtons 8 Microsoft.UI.Xaml.Controls.IRadioButtons.ItemTemplate template
+manual RadioButtons 8
+prop RadioButtons 9 Microsoft.UI.Xaml.Controls.IRadioButtons.HeaderTemplate template
+manual RadioButtons 9
+prop RadioButtons 10 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RadioButtons 11 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RadioButtons 12 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RadioButtons 13 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RadioButtons 13
+prop RadioButtons 14 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual RadioButtons 14
+prop RadioButtons 15 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual RadioButtons 15
+control Microsoft.UI.Xaml.Controls.RadioMenuFlyoutItem RadioMenuFlyoutItem RadioMenuFlyoutItem
+prop RadioMenuFlyoutItem 0 Microsoft.UI.Xaml.Controls.IRadioMenuFlyoutItem.IsChecked bool
+prop RadioMenuFlyoutItem 1 Microsoft.UI.Xaml.Controls.IRadioMenuFlyoutItem.GroupName text
+prop RadioMenuFlyoutItem 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop RadioMenuFlyoutItem 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop RadioMenuFlyoutItem 4 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop RadioMenuFlyoutItem 5 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.KeyboardAcceleratorTextOverride text
+prop RadioMenuFlyoutItem 6 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Text text
+prop RadioMenuFlyoutItem 7 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.CommandParameter content
+prop RadioMenuFlyoutItem 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RadioMenuFlyoutItem 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RadioMenuFlyoutItem 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RadioMenuFlyoutItem 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RadioMenuFlyoutItem 11
+prop RadioMenuFlyoutItem 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual RadioMenuFlyoutItem 12
+prop RadioMenuFlyoutItem 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual RadioMenuFlyoutItem 13
+prop RadioMenuFlyoutItem 14 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Command command
+manual RadioMenuFlyoutItem 14
+prop RadioMenuFlyoutItem 15 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Icon icon
+manual RadioMenuFlyoutItem 15
+control Microsoft.UI.Xaml.Controls.RatingControl RatingControl RatingControl
+prop RatingControl 0 Microsoft.UI.Xaml.Controls.IRatingControl.Caption text
+prop RatingControl 1 Microsoft.UI.Xaml.Controls.IRatingControl.InitialSetValue flag
+prop RatingControl 2 Microsoft.UI.Xaml.Controls.IRatingControl.IsClearEnabled bool
+prop RatingControl 3 Microsoft.UI.Xaml.Controls.IRatingControl.IsReadOnly bool
+prop RatingControl 4 Microsoft.UI.Xaml.Controls.IRatingControl.MaxRating flag
+prop RatingControl 5 Microsoft.UI.Xaml.Controls.IRatingControl.PlaceholderValue number
+prop RatingControl 6 Microsoft.UI.Xaml.Controls.IRatingControl.Value number
+prop RatingControl 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop RatingControl 8 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop RatingControl 9 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop RatingControl 10 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RatingControl 11 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RatingControl 12 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RatingControl 13 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RatingControl 13
+prop RatingControl 14 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual RatingControl 14
+prop RatingControl 15 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual RatingControl 15
+prop RatingControl 16 Microsoft.UI.Xaml.Controls.IRatingControl.ItemInfo element_ref
+manual RatingControl 16
+control Microsoft.UI.Xaml.Controls.RelativePanel RelativePanel RelativePanel
+prop RelativePanel 0 Microsoft.UI.Xaml.Controls.IRelativePanel.BackgroundSizing enum
+prop RelativePanel 1 Microsoft.UI.Xaml.Controls.IRelativePanel.BorderBrush text
+manual RelativePanel 1
+prop RelativePanel 2 Microsoft.UI.Xaml.Controls.IRelativePanel.BorderThickness text
+manual RelativePanel 2
+prop RelativePanel 3 Microsoft.UI.Xaml.Controls.IRelativePanel.CornerRadius text
+manual RelativePanel 3
+prop RelativePanel 4 Microsoft.UI.Xaml.Controls.IRelativePanel.Padding text
+manual RelativePanel 4
+prop RelativePanel 5 Microsoft.UI.Xaml.Controls.IPanel.BackgroundTransition template
+manual RelativePanel 5
+prop RelativePanel 6 Microsoft.UI.Xaml.Controls.IPanel.ChildrenTransitions template
+manual RelativePanel 6
+prop RelativePanel 7 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RelativePanel 8 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RelativePanel 9 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RelativePanel 10 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RelativePanel 10
+control Microsoft.UI.Xaml.Controls.RichEditBox RichEditBox RichEditBox
+prop RichEditBox 0 Microsoft.UI.Xaml.Controls.IRichEditBox.IsReadOnly bool
+prop RichEditBox 1 Microsoft.UI.Xaml.Controls.IRichEditBox.AcceptsReturn bool
+prop RichEditBox 2 Microsoft.UI.Xaml.Controls.IRichEditBox.TextAlignment enum
+prop RichEditBox 3 Microsoft.UI.Xaml.Controls.IRichEditBox.TextWrapping enum
+prop RichEditBox 4 Microsoft.UI.Xaml.Controls.IRichEditBox.IsSpellCheckEnabled bool
+prop RichEditBox 5 Microsoft.UI.Xaml.Controls.IRichEditBox.IsTextPredictionEnabled bool
+prop RichEditBox 6 Microsoft.UI.Xaml.Controls.IRichEditBox.InputScope text
+manual RichEditBox 6
+prop RichEditBox 7 Microsoft.UI.Xaml.Controls.IRichEditBox.Header content
+prop RichEditBox 8 Microsoft.UI.Xaml.Controls.IRichEditBox.HeaderTemplate template
+manual RichEditBox 8
+prop RichEditBox 9 Microsoft.UI.Xaml.Controls.IRichEditBox.PlaceholderText text
+prop RichEditBox 10 Microsoft.UI.Xaml.Controls.IRichEditBox.SelectionHighlightColor text
+manual RichEditBox 10
+prop RichEditBox 11 Microsoft.UI.Xaml.Controls.IRichEditBox.PreventKeyboardDisplayOnProgrammaticFocus bool
+prop RichEditBox 12 Microsoft.UI.Xaml.Controls.IRichEditBox.IsColorFontEnabled bool
+prop RichEditBox 13 Microsoft.UI.Xaml.Controls.IRichEditBox.SelectionHighlightColorWhenNotFocused text
+manual RichEditBox 13
+prop RichEditBox 14 Microsoft.UI.Xaml.Controls.IRichEditBox.MaxLength flag
+prop RichEditBox 15 Microsoft.UI.Xaml.Controls.IRichEditBox.HorizontalTextAlignment enum
+prop RichEditBox 16 Microsoft.UI.Xaml.Controls.IRichEditBox.CharacterCasing enum
+prop RichEditBox 17 Microsoft.UI.Xaml.Controls.IRichEditBox.DisabledFormattingAccelerators enum
+prop RichEditBox 18 Microsoft.UI.Xaml.Controls.IRichEditBox.SelectionFlyout text
+manual RichEditBox 18
+prop RichEditBox 19 Microsoft.UI.Xaml.Controls.IRichEditBox.Description content
+prop RichEditBox 20 Microsoft.UI.Xaml.Controls.IRichEditBox.TextReadingOrder enum
+prop RichEditBox 21 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop RichEditBox 22 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop RichEditBox 23 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop RichEditBox 24 Microsoft.UI.Xaml.Controls.IRichEditBox.ClipboardCopyFormat enum
+prop RichEditBox 25 Microsoft.UI.Xaml.Controls.IRichEditBox.DesiredCandidateWindowAlignment enum
+prop RichEditBox 26 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RichEditBox 27 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RichEditBox 28 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RichEditBox 29 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RichEditBox 29
+prop RichEditBox 30 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual RichEditBox 30
+prop RichEditBox 31 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual RichEditBox 31
+control Microsoft.UI.Xaml.Controls.RichTextBlock RichTextBlock RichTextBlock
+prop RichTextBlock 0 Microsoft.UI.Xaml.Controls.IRichTextBlock.FontSize number
+prop RichTextBlock 1 Microsoft.UI.Xaml.Controls.IRichTextBlock.FontFamily text
+manual RichTextBlock 1
+prop RichTextBlock 2 Microsoft.UI.Xaml.Controls.IRichTextBlock.FontWeight text
+manual RichTextBlock 2
+prop RichTextBlock 3 Microsoft.UI.Xaml.Controls.IRichTextBlock.FontStyle enum
+prop RichTextBlock 4 Microsoft.UI.Xaml.Controls.IRichTextBlock.FontStretch enum
+prop RichTextBlock 5 Microsoft.UI.Xaml.Controls.IRichTextBlock.Foreground text
+manual RichTextBlock 5
+prop RichTextBlock 6 Microsoft.UI.Xaml.Controls.IRichTextBlock.TextWrapping enum
+prop RichTextBlock 7 Microsoft.UI.Xaml.Controls.IRichTextBlock.TextTrimming enum
+prop RichTextBlock 8 Microsoft.UI.Xaml.Controls.IRichTextBlock.TextAlignment enum
+prop RichTextBlock 9 Microsoft.UI.Xaml.Controls.IRichTextBlock.Padding text
+manual RichTextBlock 9
+prop RichTextBlock 10 Microsoft.UI.Xaml.Controls.IRichTextBlock.LineHeight number
+prop RichTextBlock 11 Microsoft.UI.Xaml.Controls.IRichTextBlock.LineStackingStrategy enum
+prop RichTextBlock 12 Microsoft.UI.Xaml.Controls.IRichTextBlock.CharacterSpacing flag
+prop RichTextBlock 13 Microsoft.UI.Xaml.Controls.IRichTextBlock.IsTextSelectionEnabled bool
+prop RichTextBlock 14 Microsoft.UI.Xaml.Controls.IRichTextBlock.MaxLines flag
+prop RichTextBlock 15 Microsoft.UI.Xaml.Controls.IRichTextBlock.TextLineBounds enum
+prop RichTextBlock 16 Microsoft.UI.Xaml.Controls.IRichTextBlock.SelectionHighlightColor text
+manual RichTextBlock 16
+prop RichTextBlock 17 Microsoft.UI.Xaml.Controls.IRichTextBlock.OpticalMarginAlignment enum
+prop RichTextBlock 18 Microsoft.UI.Xaml.Controls.IRichTextBlock.IsColorFontEnabled bool
+prop RichTextBlock 19 Microsoft.UI.Xaml.Controls.IRichTextBlock.TextReadingOrder enum
+prop RichTextBlock 20 Microsoft.UI.Xaml.Controls.IRichTextBlock.IsTextScaleFactorEnabled bool
+prop RichTextBlock 21 Microsoft.UI.Xaml.Controls.IRichTextBlock.TextDecorations enum
+prop RichTextBlock 22 Microsoft.UI.Xaml.Controls.IRichTextBlock.HorizontalTextAlignment enum
+prop RichTextBlock 23 Microsoft.UI.Xaml.Controls.IRichTextBlock.TextIndent number
+prop RichTextBlock 24 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RichTextBlock 25 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RichTextBlock 26 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RichTextBlock 27 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RichTextBlock 27
+prop RichTextBlock 28 Microsoft.UI.Xaml.Controls.IRichTextBlock.OverflowContentTarget element_ref
+manual RichTextBlock 28
+prop RichTextBlock 29 Microsoft.UI.Xaml.Controls.IRichTextBlock.SelectionFlyout element_ref
+manual RichTextBlock 29
+control Microsoft.UI.Xaml.Controls.RichTextBlockOverflow RichTextBlockOverflow RichTextBlockOverflow
+prop RichTextBlockOverflow 0 Microsoft.UI.Xaml.Controls.IRichTextBlockOverflow.Padding text
+manual RichTextBlockOverflow 0
+prop RichTextBlockOverflow 1 Microsoft.UI.Xaml.Controls.IRichTextBlockOverflow.OverflowContentTarget text
+manual RichTextBlockOverflow 1
+prop RichTextBlockOverflow 2 Microsoft.UI.Xaml.Controls.IRichTextBlockOverflow.MaxLines flag
+prop RichTextBlockOverflow 3 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop RichTextBlockOverflow 4 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop RichTextBlockOverflow 5 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop RichTextBlockOverflow 6 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual RichTextBlockOverflow 6
+control Microsoft.UI.Xaml.Controls.ScrollView ScrollView ScrollView
+prop ScrollView 0 Microsoft.UI.Xaml.Controls.IScrollView.HorizontalScrollBarVisibility enum
+prop ScrollView 1 Microsoft.UI.Xaml.Controls.IScrollView.VerticalScrollBarVisibility enum
+prop ScrollView 2 Microsoft.UI.Xaml.Controls.IScrollView.ContentOrientation enum
+prop ScrollView 3 Microsoft.UI.Xaml.Controls.IScrollView.ZoomMode enum
+prop ScrollView 4 Microsoft.UI.Xaml.Controls.IScrollView.MinZoomFactor number
+prop ScrollView 5 Microsoft.UI.Xaml.Controls.IScrollView.MaxZoomFactor number
+prop ScrollView 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ScrollView 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ScrollView 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ScrollView 9 Microsoft.UI.Xaml.Controls.IScrollView.HorizontalAnchorRatio number
+prop ScrollView 10 Microsoft.UI.Xaml.Controls.IScrollView.HorizontalScrollChainMode enum
+prop ScrollView 11 Microsoft.UI.Xaml.Controls.IScrollView.HorizontalScrollMode enum
+prop ScrollView 12 Microsoft.UI.Xaml.Controls.IScrollView.HorizontalScrollRailMode enum
+prop ScrollView 13 Microsoft.UI.Xaml.Controls.IScrollView.IgnoredInputKinds enum
+prop ScrollView 14 Microsoft.UI.Xaml.Controls.IScrollView.VerticalAnchorRatio number
+prop ScrollView 15 Microsoft.UI.Xaml.Controls.IScrollView.VerticalScrollChainMode enum
+prop ScrollView 16 Microsoft.UI.Xaml.Controls.IScrollView.VerticalScrollMode enum
+prop ScrollView 17 Microsoft.UI.Xaml.Controls.IScrollView.VerticalScrollRailMode enum
+prop ScrollView 18 Microsoft.UI.Xaml.Controls.IScrollView.ZoomChainMode enum
+prop ScrollView 19 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ScrollView 20 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ScrollView 21 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ScrollView 22 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ScrollView 22
+prop ScrollView 23 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ScrollView 23
+prop ScrollView 24 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ScrollView 24
+control Microsoft.UI.Xaml.Controls.SelectorBar SelectorBar SelectorBar
+prop SelectorBar 1 Microsoft.UI.Xaml.Controls.ISelectorBar.SelectedItem content
+manual SelectorBar 1
+prop SelectorBar 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop SelectorBar 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop SelectorBar 4 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop SelectorBar 5 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SelectorBar 6 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SelectorBar 7 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SelectorBar 8 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SelectorBar 8
+prop SelectorBar 9 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual SelectorBar 9
+prop SelectorBar 10 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual SelectorBar 10
+control Microsoft.UI.Xaml.Controls.SelectorBarItem SelectorBarItem SelectorBarItem
+prop SelectorBarItem 0 Microsoft.UI.Xaml.Controls.ISelectorBarItem.Text text
+prop SelectorBarItem 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop SelectorBarItem 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop SelectorBarItem 3 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop SelectorBarItem 4 Microsoft.UI.Xaml.Controls.IItemContainer.IsSelected bool
+prop SelectorBarItem 5 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SelectorBarItem 6 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SelectorBarItem 7 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SelectorBarItem 8 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SelectorBarItem 8
+prop SelectorBarItem 9 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual SelectorBarItem 9
+prop SelectorBarItem 10 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual SelectorBarItem 10
+prop SelectorBarItem 11 Microsoft.UI.Xaml.Controls.IItemContainer.Child element_ref
+manual SelectorBarItem 11
+prop SelectorBarItem 12 Microsoft.UI.Xaml.Controls.ISelectorBarItem.Icon icon
+manual SelectorBarItem 12
+control Microsoft.UI.Xaml.Controls.SemanticZoom SemanticZoom SemanticZoom
+prop SemanticZoom 0 Microsoft.UI.Xaml.Controls.ISemanticZoom.CanChangeViews bool
+prop SemanticZoom 1 Microsoft.UI.Xaml.Controls.ISemanticZoom.IsZoomedInViewActive bool
+prop SemanticZoom 2 Microsoft.UI.Xaml.Controls.ISemanticZoom.IsZoomOutButtonEnabled bool
+prop SemanticZoom 3 Microsoft.UI.Xaml.Controls.ISemanticZoom.ZoomedInView text
+manual SemanticZoom 3
+prop SemanticZoom 4 Microsoft.UI.Xaml.Controls.ISemanticZoom.ZoomedOutView text
+manual SemanticZoom 4
+prop SemanticZoom 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop SemanticZoom 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop SemanticZoom 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop SemanticZoom 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SemanticZoom 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SemanticZoom 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SemanticZoom 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SemanticZoom 11
+prop SemanticZoom 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual SemanticZoom 12
+prop SemanticZoom 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual SemanticZoom 13
+control Microsoft.UI.Xaml.Controls.SplitButton SplitButton SplitButton
+prop SplitButton 0 Microsoft.UI.Xaml.Controls.ISplitButton.Flyout content
+manual SplitButton 0
+prop SplitButton 1 Microsoft.UI.Xaml.Controls.ISplitButton.Command content
+manual SplitButton 1
+prop SplitButton 2 Microsoft.UI.Xaml.Controls.ISplitButton.CommandParameter content
+manual SplitButton 2
+prop SplitButton 3 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop SplitButton 4 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual SplitButton 4
+prop SplitButton 5 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual SplitButton 5
+prop SplitButton 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop SplitButton 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop SplitButton 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop SplitButton 9 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SplitButton 10 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SplitButton 11 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SplitButton 12 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SplitButton 12
+prop SplitButton 13 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual SplitButton 13
+prop SplitButton 14 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual SplitButton 14
+control Microsoft.UI.Xaml.Controls.SplitMenuFlyoutItem SplitMenuFlyoutItem SplitMenuFlyoutItem
+prop SplitMenuFlyoutItem 0 Microsoft.UI.Xaml.Controls.ISplitMenuFlyoutItem.SubMenuPresenterStyle text
+manual SplitMenuFlyoutItem 0
+prop SplitMenuFlyoutItem 1 Microsoft.UI.Xaml.Controls.ISplitMenuFlyoutItem.SubMenuItemStyle text
+manual SplitMenuFlyoutItem 1
+prop SplitMenuFlyoutItem 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop SplitMenuFlyoutItem 3 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop SplitMenuFlyoutItem 4 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop SplitMenuFlyoutItem 5 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.KeyboardAcceleratorTextOverride text
+prop SplitMenuFlyoutItem 6 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Text text
+prop SplitMenuFlyoutItem 7 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.CommandParameter content
+prop SplitMenuFlyoutItem 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SplitMenuFlyoutItem 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SplitMenuFlyoutItem 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SplitMenuFlyoutItem 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SplitMenuFlyoutItem 11
+prop SplitMenuFlyoutItem 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual SplitMenuFlyoutItem 12
+prop SplitMenuFlyoutItem 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual SplitMenuFlyoutItem 13
+prop SplitMenuFlyoutItem 14 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Command command
+manual SplitMenuFlyoutItem 14
+prop SplitMenuFlyoutItem 15 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Icon icon
+manual SplitMenuFlyoutItem 15
+control Microsoft.UI.Xaml.Controls.SplitView SplitView SplitView
+prop SplitView 0 Microsoft.UI.Xaml.Controls.ISplitView.IsPaneOpen bool
+prop SplitView 1 Microsoft.UI.Xaml.Controls.ISplitView.PanePlacement enum
+prop SplitView 2 Microsoft.UI.Xaml.Controls.ISplitView.OpenPaneLength number
+prop SplitView 3 Microsoft.UI.Xaml.Controls.ISplitView.CompactPaneLength number
+prop SplitView 4 Microsoft.UI.Xaml.Controls.ISplitView.DisplayMode enum
+prop SplitView 5 Microsoft.UI.Xaml.Controls.ISplitView.LightDismissOverlayMode enum
+prop SplitView 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop SplitView 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop SplitView 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop SplitView 9 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SplitView 10 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SplitView 11 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SplitView 12 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SplitView 12
+prop SplitView 13 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual SplitView 13
+prop SplitView 14 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual SplitView 14
+control Microsoft.UI.Xaml.Controls.StackPanel StackPanel StackPanel
+prop StackPanel 0 Microsoft.UI.Xaml.Controls.IStackPanel.Spacing number
+prop StackPanel 1 Microsoft.UI.Xaml.Controls.IStackPanel.Orientation enum
+prop StackPanel 2 Microsoft.UI.Xaml.Controls.IPanel.BackgroundTransition template
+manual StackPanel 2
+prop StackPanel 3 Microsoft.UI.Xaml.Controls.IPanel.ChildrenTransitions template
+manual StackPanel 3
+prop StackPanel 4 Microsoft.UI.Xaml.Controls.IStackPanel.AreScrollSnapPointsRegular bool
+prop StackPanel 5 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop StackPanel 6 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop StackPanel 7 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop StackPanel 8 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual StackPanel 8
+control Microsoft.UI.Xaml.Controls.SwipeControl SwipeControl SwipeControl
+prop SwipeControl 0 Microsoft.UI.Xaml.Controls.ISwipeControl.LeftItems text
+manual SwipeControl 0
+prop SwipeControl 1 Microsoft.UI.Xaml.Controls.ISwipeControl.RightItems text
+manual SwipeControl 1
+prop SwipeControl 2 Microsoft.UI.Xaml.Controls.ISwipeControl.TopItems text
+manual SwipeControl 2
+prop SwipeControl 3 Microsoft.UI.Xaml.Controls.ISwipeControl.BottomItems text
+manual SwipeControl 3
+prop SwipeControl 4 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop SwipeControl 5 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual SwipeControl 5
+prop SwipeControl 6 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual SwipeControl 6
+prop SwipeControl 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop SwipeControl 8 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop SwipeControl 9 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop SwipeControl 10 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SwipeControl 11 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SwipeControl 12 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SwipeControl 13 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SwipeControl 13
+prop SwipeControl 14 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual SwipeControl 14
+prop SwipeControl 15 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual SwipeControl 15
+control Microsoft.UI.Xaml.Controls.SwipeItem SwipeItem SwipeItem
+prop SwipeItem 0 Microsoft.UI.Xaml.Controls.ISwipeItem.Text text
+prop SwipeItem 1 Microsoft.UI.Xaml.Controls.ISwipeItem.IconSource text
+manual SwipeItem 1
+prop SwipeItem 2 Microsoft.UI.Xaml.Controls.ISwipeItem.Foreground text
+manual SwipeItem 2
+prop SwipeItem 3 Microsoft.UI.Xaml.Controls.ISwipeItem.CommandParameter content
+prop SwipeItem 4 Microsoft.UI.Xaml.Controls.ISwipeItem.Command text
+manual SwipeItem 4
+prop SwipeItem 5 Microsoft.UI.Xaml.Controls.ISwipeItem.BehaviorOnInvoked enum
+prop SwipeItem 6 Microsoft.UI.Xaml.Controls.ISwipeItem.Background text
+manual SwipeItem 6
+control Microsoft.UI.Xaml.Controls.SwipeItems SwipeItems SwipeItems
+prop SwipeItems 0 Microsoft.UI.Xaml.Controls.ISwipeItems.Mode enum
+control Microsoft.UI.Xaml.Controls.SymbolIcon SymbolIcon SymbolIcon
+prop SymbolIcon 0 Microsoft.UI.Xaml.Controls.ISymbolIcon.Symbol enum
+prop SymbolIcon 1 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SymbolIcon 2 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SymbolIcon 3 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SymbolIcon 4 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SymbolIcon 4
+control Microsoft.UI.Xaml.Controls.SystemBackdropElement SystemBackdropElement SystemBackdropElement
+prop SystemBackdropElement 0 Microsoft.UI.Xaml.Controls.ISystemBackdropElement.SystemBackdrop text
+manual SystemBackdropElement 0
+prop SystemBackdropElement 1 Microsoft.UI.Xaml.Controls.ISystemBackdropElement.CornerRadius text
+manual SystemBackdropElement 1
+prop SystemBackdropElement 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop SystemBackdropElement 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop SystemBackdropElement 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop SystemBackdropElement 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual SystemBackdropElement 5
+control Microsoft.UI.Xaml.Controls.TabView TabView TabView
+prop TabView 8 Microsoft.UI.Xaml.Controls.ITabView.TabStripHeader content
+manual TabView 8
+prop TabView 9 Microsoft.UI.Xaml.Controls.ITabView.TabStripFooter content
+manual TabView 9
+prop TabView 0 Microsoft.UI.Xaml.Controls.ITabView.TabWidthMode enum
+prop TabView 1 Microsoft.UI.Xaml.Controls.ITabView.CloseButtonOverlayMode enum
+prop TabView 2 Microsoft.UI.Xaml.Controls.ITabView.IsAddTabButtonVisible bool
+prop TabView 3 Microsoft.UI.Xaml.Controls.ITabView.CanReorderTabs bool
+prop TabView 4 Microsoft.UI.Xaml.Controls.ITabView.CanDragTabs bool
+prop TabView 5 Microsoft.UI.Xaml.Controls.ITabView.SelectedIndex flag
+prop TabView 6 Microsoft.UI.Xaml.Controls.ITabView2.CanTearOutTabs bool
+prop TabView 10 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop TabView 11 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop TabView 12 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop TabView 13 Microsoft.UI.Xaml.Controls.ITabView.AllowDropTabs bool
+prop TabView 14 Microsoft.UI.Xaml.Controls.ITabView.SelectedItem content
+prop TabView 15 Microsoft.UI.Xaml.Controls.ITabView.AddTabButtonCommandParameter content
+prop TabView 16 Microsoft.UI.Xaml.Controls.ITabView.TabItemsSource items_source
+manual TabView 16
+prop TabView 17 Microsoft.UI.Xaml.Controls.ITabView.TabItemTemplate template
+manual TabView 17
+prop TabView 18 Microsoft.UI.Xaml.Controls.ITabView.TabStripFooterTemplate template
+manual TabView 18
+prop TabView 19 Microsoft.UI.Xaml.Controls.ITabView.TabStripHeaderTemplate template
+manual TabView 19
+prop TabView 20 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop TabView 21 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop TabView 22 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop TabView 23 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual TabView 23
+prop TabView 24 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual TabView 24
+prop TabView 25 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual TabView 25
+prop TabView 26 Microsoft.UI.Xaml.Controls.ITabView.AddTabButtonCommand command
+manual TabView 26
+control Microsoft.UI.Xaml.Controls.TeachingTip TeachingTip TeachingTip
+prop TeachingTip 0 Microsoft.UI.Xaml.Controls.ITeachingTip.Title text
+prop TeachingTip 1 Microsoft.UI.Xaml.Controls.ITeachingTip.Subtitle text
+prop TeachingTip 2 Microsoft.UI.Xaml.Controls.ITeachingTip.IsOpen bool
+prop TeachingTip 3 Microsoft.UI.Xaml.Controls.ITeachingTip.Target text
+manual TeachingTip 3
+prop TeachingTip 4 Microsoft.UI.Xaml.Controls.ITeachingTip.TailVisibility enum
+prop TeachingTip 5 Microsoft.UI.Xaml.Controls.ITeachingTip.ActionButtonContent content
+prop TeachingTip 6 Microsoft.UI.Xaml.Controls.ITeachingTip.ActionButtonStyle text
+manual TeachingTip 6
+prop TeachingTip 7 Microsoft.UI.Xaml.Controls.ITeachingTip.ActionButtonCommand text
+manual TeachingTip 7
+prop TeachingTip 8 Microsoft.UI.Xaml.Controls.ITeachingTip.ActionButtonCommandParameter content
+prop TeachingTip 9 Microsoft.UI.Xaml.Controls.ITeachingTip.CloseButtonContent content
+prop TeachingTip 10 Microsoft.UI.Xaml.Controls.ITeachingTip.CloseButtonStyle text
+manual TeachingTip 10
+prop TeachingTip 11 Microsoft.UI.Xaml.Controls.ITeachingTip.CloseButtonCommand text
+manual TeachingTip 11
+prop TeachingTip 12 Microsoft.UI.Xaml.Controls.ITeachingTip.CloseButtonCommandParameter content
+prop TeachingTip 13 Microsoft.UI.Xaml.Controls.ITeachingTip.PlacementMargin text
+manual TeachingTip 13
+prop TeachingTip 14 Microsoft.UI.Xaml.Controls.ITeachingTip.ShouldConstrainToRootBounds bool
+prop TeachingTip 15 Microsoft.UI.Xaml.Controls.ITeachingTip.IsLightDismissEnabled bool
+prop TeachingTip 16 Microsoft.UI.Xaml.Controls.ITeachingTip.PreferredPlacement enum
+prop TeachingTip 17 Microsoft.UI.Xaml.Controls.ITeachingTip.HeroContentPlacement enum
+prop TeachingTip 18 Microsoft.UI.Xaml.Controls.ITeachingTip.IconSource text
+manual TeachingTip 18
+prop TeachingTip 19 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop TeachingTip 20 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual TeachingTip 20
+prop TeachingTip 21 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual TeachingTip 21
+prop TeachingTip 22 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop TeachingTip 23 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop TeachingTip 24 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop TeachingTip 25 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop TeachingTip 26 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop TeachingTip 27 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop TeachingTip 28 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual TeachingTip 28
+prop TeachingTip 29 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual TeachingTip 29
+prop TeachingTip 30 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual TeachingTip 30
+control Microsoft.UI.Xaml.Controls.TimePicker TimePicker TimePicker
+prop TimePicker 0 Microsoft.UI.Xaml.Controls.ITimePicker.Header content
+prop TimePicker 1 Microsoft.UI.Xaml.Controls.ITimePicker.HeaderTemplate template
+manual TimePicker 1
+prop TimePicker 2 Microsoft.UI.Xaml.Controls.ITimePicker.ClockIdentifier text
+prop TimePicker 3 Microsoft.UI.Xaml.Controls.ITimePicker.MinuteIncrement flag
+prop TimePicker 4 Microsoft.UI.Xaml.Controls.ITimePicker.Time text
+manual TimePicker 4
+prop TimePicker 5 Microsoft.UI.Xaml.Controls.ITimePicker.LightDismissOverlayMode enum
+prop TimePicker 6 Microsoft.UI.Xaml.Controls.ITimePicker.SelectedTime text
+manual TimePicker 6
+prop TimePicker 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop TimePicker 8 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop TimePicker 9 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop TimePicker 10 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop TimePicker 11 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop TimePicker 12 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop TimePicker 13 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual TimePicker 13
+prop TimePicker 14 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual TimePicker 14
+prop TimePicker 15 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual TimePicker 15
+control Microsoft.UI.Xaml.Controls.TitleBar TitleBar TitleBar
+prop TitleBar 0 Microsoft.UI.Xaml.Controls.ITitleBar.Title text
+prop TitleBar 1 Microsoft.UI.Xaml.Controls.ITitleBar.Subtitle text
+prop TitleBar 2 Microsoft.UI.Xaml.Controls.ITitleBar.IsBackButtonVisible bool
+prop TitleBar 3 Microsoft.UI.Xaml.Controls.ITitleBar.IsBackButtonEnabled bool
+prop TitleBar 4 Microsoft.UI.Xaml.Controls.ITitleBar.IsPaneToggleButtonVisible bool
+prop TitleBar 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop TitleBar 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop TitleBar 7 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop TitleBar 8 Microsoft.UI.Xaml.Controls.ITitleBar2.AutoRefreshDragRegions bool
+prop TitleBar 9 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop TitleBar 10 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop TitleBar 11 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop TitleBar 12 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual TitleBar 12
+prop TitleBar 13 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual TitleBar 13
+prop TitleBar 14 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual TitleBar 14
+prop TitleBar 15 Microsoft.UI.Xaml.Controls.ITitleBar.IconSource icon_source
+manual TitleBar 15
+control Microsoft.UI.Xaml.Controls.ToggleMenuFlyoutItem ToggleMenuFlyoutItem ToggleMenuFlyoutItem
+prop ToggleMenuFlyoutItem 0 Microsoft.UI.Xaml.Controls.IToggleMenuFlyoutItem.IsChecked bool
+prop ToggleMenuFlyoutItem 1 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ToggleMenuFlyoutItem 2 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ToggleMenuFlyoutItem 3 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ToggleMenuFlyoutItem 4 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.KeyboardAcceleratorTextOverride text
+prop ToggleMenuFlyoutItem 5 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Text text
+prop ToggleMenuFlyoutItem 6 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.CommandParameter content
+prop ToggleMenuFlyoutItem 7 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ToggleMenuFlyoutItem 8 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ToggleMenuFlyoutItem 9 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ToggleMenuFlyoutItem 10 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ToggleMenuFlyoutItem 10
+prop ToggleMenuFlyoutItem 11 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ToggleMenuFlyoutItem 11
+prop ToggleMenuFlyoutItem 12 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ToggleMenuFlyoutItem 12
+prop ToggleMenuFlyoutItem 13 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Command command
+manual ToggleMenuFlyoutItem 13
+prop ToggleMenuFlyoutItem 14 Microsoft.UI.Xaml.Controls.IMenuFlyoutItem.Icon icon
+manual ToggleMenuFlyoutItem 14
+control Microsoft.UI.Xaml.Controls.ToggleSplitButton ToggleSplitButton ToggleSplitButton
+prop ToggleSplitButton 0 Microsoft.UI.Xaml.Controls.IToggleSplitButton.IsChecked bool
+prop ToggleSplitButton 1 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop ToggleSplitButton 2 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual ToggleSplitButton 2
+prop ToggleSplitButton 3 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual ToggleSplitButton 3
+prop ToggleSplitButton 4 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ToggleSplitButton 5 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ToggleSplitButton 6 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ToggleSplitButton 7 Microsoft.UI.Xaml.Controls.ISplitButton.CommandParameter content
+prop ToggleSplitButton 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ToggleSplitButton 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ToggleSplitButton 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ToggleSplitButton 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ToggleSplitButton 11
+prop ToggleSplitButton 12 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ToggleSplitButton 12
+prop ToggleSplitButton 13 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ToggleSplitButton 13
+prop ToggleSplitButton 14 Microsoft.UI.Xaml.Controls.ISplitButton.Command command
+manual ToggleSplitButton 14
+control Microsoft.UI.Xaml.Controls.ToolTip ToolTip ToolTip
+prop ToolTip 0 Microsoft.UI.Xaml.Controls.IToolTip.IsOpen bool
+prop ToolTip 1 Microsoft.UI.Xaml.Controls.IToolTip.Placement enum
+prop ToolTip 2 Microsoft.UI.Xaml.Controls.IToolTip.VerticalOffset number
+prop ToolTip 3 Microsoft.UI.Xaml.Controls.IToolTip.PlacementRect content
+manual ToolTip 3
+prop ToolTip 4 Microsoft.UI.Xaml.Controls.IContentControl.Content content
+prop ToolTip 5 Microsoft.UI.Xaml.Controls.IContentControl.ContentTemplate template
+manual ToolTip 5
+prop ToolTip 6 Microsoft.UI.Xaml.Controls.IContentControl.ContentTransitions template
+manual ToolTip 6
+prop ToolTip 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop ToolTip 8 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop ToolTip 9 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop ToolTip 10 Microsoft.UI.Xaml.Controls.IToolTip.HorizontalOffset number
+prop ToolTip 11 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop ToolTip 12 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop ToolTip 13 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop ToolTip 14 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual ToolTip 14
+prop ToolTip 15 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual ToolTip 15
+prop ToolTip 16 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual ToolTip 16
+prop ToolTip 17 Microsoft.UI.Xaml.Controls.IToolTip.PlacementTarget element_ref
+manual ToolTip 17
+control Microsoft.UI.Xaml.Controls.TreeView TreeView TreeView
+prop TreeView 0 Microsoft.UI.Xaml.Controls.ITreeView.SelectionMode enum
+prop TreeView 1 Microsoft.UI.Xaml.Controls.ITreeView2.CanDragItems bool
+prop TreeView 2 Microsoft.UI.Xaml.Controls.ITreeView2.CanReorderItems bool
+prop TreeView 3 Microsoft.UI.Xaml.Controls.ITreeView2.ItemsSource content
+manual TreeView 3
+prop TreeView 4 Microsoft.UI.Xaml.Controls.ITreeView2.ItemTemplate text
+manual TreeView 4
+prop TreeView 5 Microsoft.UI.Xaml.Controls.ITreeView2.SelectedNode text
+manual TreeView 5
+prop TreeView 6 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngaged bool
+prop TreeView 7 Microsoft.UI.Xaml.Controls.IControl.IsFocusEngagementEnabled bool
+prop TreeView 8 Microsoft.UI.Xaml.Controls.IControl.TabNavigation enum
+prop TreeView 9 Microsoft.UI.Xaml.Controls.ITreeView2.SelectedItem content
+prop TreeView 10 Microsoft.UI.Xaml.Controls.ITreeView2.ItemContainerTransitions template
+manual TreeView 10
+prop TreeView 11 Microsoft.UI.Xaml.Controls.ITreeView2.ItemContainerStyle template
+manual TreeView 11
+prop TreeView 12 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop TreeView 13 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop TreeView 14 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop TreeView 15 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual TreeView 15
+prop TreeView 16 Microsoft.UI.Xaml.Controls.IControl.DefaultStyleResourceUri uri
+manual TreeView 16
+prop TreeView 17 Microsoft.UI.Xaml.Controls.IControl.Template template
+manual TreeView 17
+control Microsoft.UI.Xaml.Controls.VariableSizedWrapGrid VariableSizedWrapGrid VariableSizedWrapGrid
+prop VariableSizedWrapGrid 0 Microsoft.UI.Xaml.Controls.IVariableSizedWrapGrid.ItemHeight number
+prop VariableSizedWrapGrid 1 Microsoft.UI.Xaml.Controls.IVariableSizedWrapGrid.ItemWidth number
+prop VariableSizedWrapGrid 2 Microsoft.UI.Xaml.Controls.IVariableSizedWrapGrid.Orientation enum
+prop VariableSizedWrapGrid 3 Microsoft.UI.Xaml.Controls.IVariableSizedWrapGrid.HorizontalChildrenAlignment enum
+prop VariableSizedWrapGrid 4 Microsoft.UI.Xaml.Controls.IVariableSizedWrapGrid.VerticalChildrenAlignment enum
+prop VariableSizedWrapGrid 5 Microsoft.UI.Xaml.Controls.IVariableSizedWrapGrid.MaximumRowsOrColumns flag
+prop VariableSizedWrapGrid 6 Microsoft.UI.Xaml.Controls.IPanel.BackgroundTransition template
+manual VariableSizedWrapGrid 6
+prop VariableSizedWrapGrid 7 Microsoft.UI.Xaml.Controls.IPanel.ChildrenTransitions template
+manual VariableSizedWrapGrid 7
+prop VariableSizedWrapGrid 8 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop VariableSizedWrapGrid 9 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop VariableSizedWrapGrid 10 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop VariableSizedWrapGrid 11 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual VariableSizedWrapGrid 11
+control Microsoft.UI.Xaml.Controls.Viewbox Viewbox Viewbox
+prop Viewbox 0 Microsoft.UI.Xaml.Controls.IViewbox.Stretch enum
+prop Viewbox 1 Microsoft.UI.Xaml.Controls.IViewbox.StretchDirection enum
+prop Viewbox 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Viewbox 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Viewbox 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Viewbox 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Viewbox 5
+control Microsoft.UI.Xaml.Controls.WebView2 WebView2 WebView2
+prop WebView2 0 Microsoft.UI.Xaml.Controls.IWebView2.Source text
+manual WebView2 0
+prop WebView2 1 Microsoft.UI.Xaml.Controls.IWebView2.CanGoBack bool
+prop WebView2 2 Microsoft.UI.Xaml.Controls.IWebView2.CanGoForward bool
+prop WebView2 3 Microsoft.UI.Xaml.Controls.IWebView2.DefaultBackgroundColor struct color
+manual WebView2 3
+prop WebView2 4 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop WebView2 5 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop WebView2 6 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop WebView2 7 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual WebView2 7
+control Microsoft.UI.Xaml.Input.KeyboardAccelerator KeyboardAccelerator KeyboardAccelerator
+prop KeyboardAccelerator 0 Microsoft.UI.Xaml.Input.IKeyboardAccelerator.ScopeOwner text
+manual KeyboardAccelerator 0
+prop KeyboardAccelerator 1 Microsoft.UI.Xaml.Input.IKeyboardAccelerator.Modifiers enum
+prop KeyboardAccelerator 2 Microsoft.UI.Xaml.Input.IKeyboardAccelerator.Key enum
+prop KeyboardAccelerator 3 Microsoft.UI.Xaml.Input.IKeyboardAccelerator.IsEnabled bool
+control Microsoft.UI.Xaml.Input.XamlUICommand XamlUICommand XamlUICommand
+prop XamlUICommand 0 Microsoft.UI.Xaml.Input.IXamlUICommand.Label text
+prop XamlUICommand 1 Microsoft.UI.Xaml.Input.IXamlUICommand.AccessKey text
+prop XamlUICommand 2 Microsoft.UI.Xaml.Input.IXamlUICommand.Description text
+prop XamlUICommand 3 Microsoft.UI.Xaml.Input.IXamlUICommand.IconSource text
+manual XamlUICommand 3
+prop XamlUICommand 4 Microsoft.UI.Xaml.Input.IXamlUICommand.Command text
+manual XamlUICommand 4
+control Microsoft.UI.Xaml.Input.StandardUICommand StandardUICommand StandardUICommand
+prop StandardUICommand 0 Microsoft.UI.Xaml.Input.IStandardUICommand.Kind enum
+prop StandardUICommand 1 Microsoft.UI.Xaml.Input.IXamlUICommand.Description text
+prop StandardUICommand 2 Microsoft.UI.Xaml.Input.IXamlUICommand.Label text
+prop StandardUICommand 3 Microsoft.UI.Xaml.Input.IXamlUICommand.Command command
+manual StandardUICommand 3
+prop StandardUICommand 4 Microsoft.UI.Xaml.Input.IXamlUICommand.IconSource icon_source
+manual StandardUICommand 4
+control Microsoft.UI.Xaml.Media.AcrylicBrush AcrylicBrush AcrylicBrush
+prop AcrylicBrush 0 Microsoft.UI.Xaml.Media.IAcrylicBrush.TintColor text
+manual AcrylicBrush 0
+prop AcrylicBrush 1 Microsoft.UI.Xaml.Media.IAcrylicBrush.TintOpacity number
+prop AcrylicBrush 2 Microsoft.UI.Xaml.Media.IAcrylicBrush.TintTransitionDuration text
+manual AcrylicBrush 2
+prop AcrylicBrush 3 Microsoft.UI.Xaml.Media.IAcrylicBrush.AlwaysUseFallback bool
+prop AcrylicBrush 4 Microsoft.UI.Xaml.Media.IAcrylicBrush2.TintLuminosityOpacity text
+manual AcrylicBrush 4
+prop AcrylicBrush 5 Microsoft.UI.Xaml.Media.IXamlCompositionBrushBase.FallbackColor struct color
+manual AcrylicBrush 5
+control Microsoft.UI.Xaml.Media.GeometryGroup GeometryGroup GeometryGroup
+prop GeometryGroup 0 Microsoft.UI.Xaml.Media.IGeometryGroup.FillRule enum
+prop GeometryGroup 1 Microsoft.UI.Xaml.Media.IGeometryGroup.Children text
+manual GeometryGroup 1
+control Microsoft.UI.Xaml.Shapes.Ellipse Ellipse Ellipse
+prop Ellipse 0 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Ellipse 1 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Ellipse 2 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Ellipse 3 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Ellipse 3
+prop Ellipse 4 Microsoft.UI.Xaml.Shapes.IShape.Stretch enum
+prop Ellipse 5 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashCap enum
+prop Ellipse 6 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashOffset number
+prop Ellipse 7 Microsoft.UI.Xaml.Shapes.IShape.StrokeEndLineCap enum
+prop Ellipse 8 Microsoft.UI.Xaml.Shapes.IShape.StrokeLineJoin enum
+prop Ellipse 9 Microsoft.UI.Xaml.Shapes.IShape.StrokeMiterLimit number
+prop Ellipse 10 Microsoft.UI.Xaml.Shapes.IShape.StrokeStartLineCap enum
+prop Ellipse 11 Microsoft.UI.Xaml.Shapes.IShape.StrokeThickness number
+prop Ellipse 12 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashArray template
+manual Ellipse 12
+control Microsoft.UI.Xaml.Shapes.Line Line Line
+prop Line 0 Microsoft.UI.Xaml.Shapes.ILine.X1 number
+prop Line 1 Microsoft.UI.Xaml.Shapes.ILine.Y1 number
+prop Line 2 Microsoft.UI.Xaml.Shapes.ILine.X2 number
+prop Line 3 Microsoft.UI.Xaml.Shapes.ILine.Y2 number
+prop Line 4 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Line 5 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Line 6 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Line 7 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Line 7
+prop Line 8 Microsoft.UI.Xaml.Shapes.IShape.Stretch enum
+prop Line 9 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashCap enum
+prop Line 10 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashOffset number
+prop Line 11 Microsoft.UI.Xaml.Shapes.IShape.StrokeEndLineCap enum
+prop Line 12 Microsoft.UI.Xaml.Shapes.IShape.StrokeLineJoin enum
+prop Line 13 Microsoft.UI.Xaml.Shapes.IShape.StrokeMiterLimit number
+prop Line 14 Microsoft.UI.Xaml.Shapes.IShape.StrokeStartLineCap enum
+prop Line 15 Microsoft.UI.Xaml.Shapes.IShape.StrokeThickness number
+prop Line 16 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashArray template
+manual Line 16
+control Microsoft.UI.Xaml.Shapes.Path Path Path
+prop Path 0 Microsoft.UI.Xaml.Shapes.IPath.Data text
+manual Path 0
+prop Path 1 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Path 2 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Path 3 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Path 4 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Path 4
+prop Path 5 Microsoft.UI.Xaml.Shapes.IShape.Stretch enum
+prop Path 6 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashCap enum
+prop Path 7 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashOffset number
+prop Path 8 Microsoft.UI.Xaml.Shapes.IShape.StrokeEndLineCap enum
+prop Path 9 Microsoft.UI.Xaml.Shapes.IShape.StrokeLineJoin enum
+prop Path 10 Microsoft.UI.Xaml.Shapes.IShape.StrokeMiterLimit number
+prop Path 11 Microsoft.UI.Xaml.Shapes.IShape.StrokeStartLineCap enum
+prop Path 12 Microsoft.UI.Xaml.Shapes.IShape.StrokeThickness number
+prop Path 13 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashArray template
+manual Path 13
+control Microsoft.UI.Xaml.Shapes.Polygon Polygon Polygon
+prop Polygon 0 Microsoft.UI.Xaml.Shapes.IPolygon.FillRule enum
+prop Polygon 1 Microsoft.UI.Xaml.Shapes.IPolygon.Points text
+manual Polygon 1
+prop Polygon 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Polygon 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Polygon 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Polygon 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Polygon 5
+prop Polygon 6 Microsoft.UI.Xaml.Shapes.IShape.Stretch enum
+prop Polygon 7 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashCap enum
+prop Polygon 8 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashOffset number
+prop Polygon 9 Microsoft.UI.Xaml.Shapes.IShape.StrokeEndLineCap enum
+prop Polygon 10 Microsoft.UI.Xaml.Shapes.IShape.StrokeLineJoin enum
+prop Polygon 11 Microsoft.UI.Xaml.Shapes.IShape.StrokeMiterLimit number
+prop Polygon 12 Microsoft.UI.Xaml.Shapes.IShape.StrokeStartLineCap enum
+prop Polygon 13 Microsoft.UI.Xaml.Shapes.IShape.StrokeThickness number
+prop Polygon 14 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashArray template
+manual Polygon 14
+control Microsoft.UI.Xaml.Shapes.Polyline Polyline Polyline
+prop Polyline 0 Microsoft.UI.Xaml.Shapes.IPolyline.FillRule enum
+prop Polyline 1 Microsoft.UI.Xaml.Shapes.IPolyline.Points text
+manual Polyline 1
+prop Polyline 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Polyline 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Polyline 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Polyline 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Polyline 5
+prop Polyline 6 Microsoft.UI.Xaml.Shapes.IShape.Stretch enum
+prop Polyline 7 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashCap enum
+prop Polyline 8 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashOffset number
+prop Polyline 9 Microsoft.UI.Xaml.Shapes.IShape.StrokeEndLineCap enum
+prop Polyline 10 Microsoft.UI.Xaml.Shapes.IShape.StrokeLineJoin enum
+prop Polyline 11 Microsoft.UI.Xaml.Shapes.IShape.StrokeMiterLimit number
+prop Polyline 12 Microsoft.UI.Xaml.Shapes.IShape.StrokeStartLineCap enum
+prop Polyline 13 Microsoft.UI.Xaml.Shapes.IShape.StrokeThickness number
+prop Polyline 14 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashArray template
+manual Polyline 14
+control Microsoft.UI.Xaml.Shapes.Rectangle Rectangle Rectangle
+prop Rectangle 0 Microsoft.UI.Xaml.Shapes.IRectangle.RadiusX number
+prop Rectangle 1 Microsoft.UI.Xaml.Shapes.IRectangle.RadiusY number
+prop Rectangle 2 Microsoft.UI.Xaml.IFrameworkElement.Tag content
+prop Rectangle 3 Microsoft.UI.Xaml.IFrameworkElement.DataContext content
+prop Rectangle 4 Microsoft.UI.Xaml.IFrameworkElement.Language text
+prop Rectangle 5 Microsoft.UI.Xaml.IFrameworkElement.Resources template
+manual Rectangle 5
+prop Rectangle 6 Microsoft.UI.Xaml.Shapes.IShape.Stretch enum
+prop Rectangle 7 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashCap enum
+prop Rectangle 8 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashOffset number
+prop Rectangle 9 Microsoft.UI.Xaml.Shapes.IShape.StrokeEndLineCap enum
+prop Rectangle 10 Microsoft.UI.Xaml.Shapes.IShape.StrokeLineJoin enum
+prop Rectangle 11 Microsoft.UI.Xaml.Shapes.IShape.StrokeMiterLimit number
+prop Rectangle 12 Microsoft.UI.Xaml.Shapes.IShape.StrokeStartLineCap enum
+prop Rectangle 13 Microsoft.UI.Xaml.Shapes.IShape.StrokeThickness number
+prop Rectangle 14 Microsoft.UI.Xaml.Shapes.IShape.StrokeDashArray template
+manual Rectangle 14
