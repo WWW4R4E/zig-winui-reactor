@@ -336,12 +336,12 @@ pub const AppBarButtonConfig = struct {
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
     icon: ?vm.NavIconSpec = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
     on_click: ?vm.Action = null,
     flyout: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Button [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -506,6 +506,7 @@ pub fn appBarButton_full(ctx: anytype, content: View, cfg: AppBarButtonConfig) V
             .language = cfg.language,
             .resources = cfg.resources,
             .icon = cfg.icon,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .command = cfg.command,
@@ -702,11 +703,11 @@ pub const ToggleButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
     on_click: ?vm.Action = null,
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -867,6 +868,7 @@ pub fn toggleButton_full(ctx: anytype, content: View, cfg: ToggleButtonConfig) V
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .command = cfg.command,
@@ -896,10 +898,10 @@ pub const AppBarToggleButtonConfig = struct {
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
     icon: ?vm.NavIconSpec = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -1066,6 +1068,7 @@ pub fn appBarToggleButton_full(ctx: anytype, content: View, cfg: AppBarToggleBut
             .language = cfg.language,
             .resources = cfg.resources,
             .icon = cfg.icon,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .command = cfg.command,
@@ -1094,21 +1097,21 @@ pub const AutoSuggestBoxConfig = struct {
     items_panel: ?[]const u8 = null,
     item_template: ?[]const u8 = null,
     item_container_transitions: ?[]const u8 = null,
+    item_container_style: ?[]const u8 = null,
     tag: ?[]const u8 = null,
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     on_text_changed: ?factories.Click = null,
     on_suggestion_chosen: ?factories.Click = null,
     on_query_submitted: ?factories.Click = null,
     text_box_style: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.AutoSuggestBox [manual/not expressible]
     query_icon: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.AutoSuggestBox [manual/not expressible]
     items_source: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl
-    item_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     item_container_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
-    item_container_style: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     group_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
@@ -1275,12 +1278,14 @@ pub fn autoSuggestBox_full(ctx: anytype, cfg: AutoSuggestBoxConfig) View {
             .items_panel = cfg.items_panel,
             .item_template = cfg.item_template,
             .item_container_transitions = cfg.item_container_transitions,
+            .item_container_style = cfg.item_container_style,
             .tag = cfg.tag,
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .item_template_selector = cfg.item_template_selector,
             .on_text_changed = cfg.on_text_changed,
             .on_suggestion_chosen = cfg.on_suggestion_chosen,
             .on_query_submitted = cfg.on_query_submitted,
@@ -2624,6 +2629,7 @@ pub const ComboBoxConfig = struct {
     items_panel: ?[]const u8 = null,
     item_template: ?[]const u8 = null,
     item_container_transitions: ?[]const u8 = null,
+    item_container_style: ?[]const u8 = null,
     selected_value_path: ?[]const u8 = null,
     selected_value: ?[]const u8 = null,
     selected_item: ?[]const u8 = null,
@@ -2634,13 +2640,12 @@ pub const ComboBoxConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     placeholder_text: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ComboBox
     header: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ComboBox [no Prop constant]
     selected_index: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.Selector
     items_source: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [no Prop constant]
-    item_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     item_container_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
-    item_container_style: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     group_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
@@ -2813,10 +2818,10 @@ pub const CommandBarConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     items: []const vm.MenuItemSpec = &.{},
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -2981,6 +2986,7 @@ pub fn commandBar_full(ctx: anytype, cfg: CommandBarConfig) View {
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .items = cfg.items,
@@ -2995,13 +3001,14 @@ pub const CommandBarFlyoutConfig = struct {
     light_dismiss_overlay_mode: ?gen_ctrl.LightDismissOverlayMode = null,
     should_constrain_to_root_bounds: ?bool = null,
     placement: ?gen_ctrl.FlyoutPlacementMode = null,
+    system_backdrop: ?[]const u8 = null,
     xaml_root: ?[]const u8 = null,
     overlay_input_pass_through_element: ?[]const u8 = null,
     items: []const vm.MenuItemSpec = &.{},
+    on_opening: ?vm.Action = null,
     element_sound_mode: ?gen_ctrl.ElementSoundMode = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
     allow_focus_when_disabled: ?bool = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
     allow_focus_on_interaction: ?bool = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
-    system_backdrop: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase [manual/not expressible]
 };
 
 pub fn commandBarFlyout_full(ctx: anytype, cfg: CommandBarFlyoutConfig) View {
@@ -3016,9 +3023,11 @@ pub fn commandBarFlyout_full(ctx: anytype, cfg: CommandBarFlyoutConfig) View {
             .light_dismiss_overlay_mode = cfg.light_dismiss_overlay_mode,
             .should_constrain_to_root_bounds = cfg.should_constrain_to_root_bounds,
             .placement = cfg.placement,
+            .system_backdrop = cfg.system_backdrop,
             .xaml_root = cfg.xaml_root,
             .overlay_input_pass_through_element = cfg.overlay_input_pass_through_element,
             .items = cfg.items,
+            .on_opening = cfg.on_opening,
         });
     return v.styled(style);
 }
@@ -3046,6 +3055,7 @@ pub const ContentDialogConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     secondary_button_style: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentDialog [manual/not expressible]
@@ -3054,7 +3064,6 @@ pub const ContentDialogConfig = struct {
     primary_button_command: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentDialog [manual/not expressible]
     close_button_style: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentDialog [manual/not expressible]
     close_button_command: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentDialog [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -3223,6 +3232,7 @@ pub fn contentDialog_full(ctx: anytype, content: View, cfg: ContentDialogConfig)
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
         });
@@ -3242,6 +3252,7 @@ pub const ContentPresenterConfig = struct {
     font_style: ?gen_ctrl.FontStyle = null,
     font_stretch: ?gen_ctrl.FontStretch = null,
     font_size: ?f64 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     content: ?[]const u8 = null,
     character_spacing: ?i32 = null,
     background_sizing: ?gen_ctrl.BackgroundSizing = null,
@@ -3255,7 +3266,6 @@ pub const ContentPresenterConfig = struct {
     font_family: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentPresenter [manual/not expressible]
     corner_radius: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentPresenter [manual/not expressible]
     content_transitions: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentPresenter [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentPresenter [manual/not expressible]
     content_template: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentPresenter [manual/not expressible]
     border_thickness: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ContentPresenter [manual/not expressible]
     border_brush: ?vm.Brush = null, // own via Microsoft.UI.Xaml.Controls.ContentPresenter
@@ -3388,6 +3398,7 @@ pub fn contentPresenter_full(ctx: anytype, content: View, cfg: ContentPresenterC
             .font_style = cfg.font_style,
             .font_stretch = cfg.font_stretch,
             .font_size = cfg.font_size,
+            .content_template_selector = cfg.content_template_selector,
             .content = cfg.content,
             .character_spacing = cfg.character_spacing,
             .background_sizing = cfg.background_sizing,
@@ -3613,11 +3624,11 @@ pub const DropDownButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
     flyout: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Button [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -3776,6 +3787,7 @@ pub fn dropDownButton_full(ctx: anytype, content: View, child_flyout: View, cfg:
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .command = cfg.command,
@@ -3797,11 +3809,11 @@ pub const ExpanderConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
-    header_template_selector: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.Expander [manual/not expressible]
+    header_template_selector: ?vm.SelectorSpec = null,
     header: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.Expander [no Prop constant]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -3961,8 +3973,10 @@ pub fn expander_full(ctx: anytype, header: View, content: View, cfg: ExpanderCon
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .header_template_selector = cfg.header_template_selector,
         });
     return v.styled(style);
 }
@@ -3977,6 +3991,7 @@ pub const FlipViewConfig = struct {
     tab_navigation: ?gen_ctrl.KeyboardNavigationMode = null,
     display_member_path: ?[]const u8 = null,
     item_container_transitions: ?[]const u8 = null,
+    item_container_style: ?[]const u8 = null,
     selected_value_path: ?[]const u8 = null,
     selected_value: ?[]const u8 = null,
     selected_item: ?[]const u8 = null,
@@ -3987,11 +4002,10 @@ pub const FlipViewConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     selected_index: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.Selector
     items_source: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [no Prop constant]
-    item_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     item_container_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
-    item_container_style: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     group_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
@@ -4149,6 +4163,7 @@ pub fn flipView_full(ctx: anytype, cfg: FlipViewConfig) View {
             .tab_navigation = cfg.tab_navigation,
             .display_member_path = cfg.display_member_path,
             .item_container_transitions = cfg.item_container_transitions,
+            .item_container_style = cfg.item_container_style,
             .selected_value_path = cfg.selected_value_path,
             .selected_value = cfg.selected_value,
             .selected_item = cfg.selected_item,
@@ -4159,6 +4174,7 @@ pub fn flipView_full(ctx: anytype, cfg: FlipViewConfig) View {
             .resources = cfg.resources,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .item_template_selector = cfg.item_template_selector,
         });
     return v.styled(style);
 }
@@ -4172,11 +4188,11 @@ pub const FlyoutConfig = struct {
     should_constrain_to_root_bounds: ?bool = null,
     element_sound_mode: ?gen_ctrl.ElementSoundMode = null,
     placement: ?gen_ctrl.FlyoutPlacementMode = null,
+    system_backdrop: ?[]const u8 = null,
     xaml_root: ?[]const u8 = null,
     overlay_input_pass_through_element: ?[]const u8 = null,
     flyout_presenter_style: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.Flyout [manual/not expressible]
     content: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.Flyout [manual/not expressible]
-    system_backdrop: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase [manual/not expressible]
 };
 
 pub fn flyout_full(ctx: anytype, content: View, cfg: FlyoutConfig) View {
@@ -4189,6 +4205,7 @@ pub fn flyout_full(ctx: anytype, content: View, cfg: FlyoutConfig) View {
             .should_constrain_to_root_bounds = cfg.should_constrain_to_root_bounds,
             .element_sound_mode = cfg.element_sound_mode,
             .placement = cfg.placement,
+            .system_backdrop = cfg.system_backdrop,
             .xaml_root = cfg.xaml_root,
             .overlay_input_pass_through_element = cfg.overlay_input_pass_through_element,
         });
@@ -4199,14 +4216,14 @@ pub const FontIconConfig = struct {
     glyph: ?[]const u8 = null,
     font_size: ?f64 = null,
     mirrored_when_right_to_left: ?bool = null,
+    font_weight: ?u16 = null,
     tag: ?[]const u8 = null,
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    font_family: ?[]const u8 = null,
     is_text_scale_factor_enabled: ?bool = null, // own via Microsoft.UI.Xaml.Controls.FontIcon
-    font_weight: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.FontIcon [manual/not expressible]
     font_style: ?gen_ctrl.FontStyle = null, // own via Microsoft.UI.Xaml.Controls.FontIcon
-    font_family: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.FontIcon [manual/not expressible]
     foreground: ?vm.Brush = null, // inherited via Microsoft.UI.Xaml.Controls.IconElement
     width: ?f64 = null, // inherited via Microsoft.UI.Xaml.FrameworkElement
     vertical_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.FrameworkElement [no Prop constant]
@@ -4326,10 +4343,12 @@ pub fn fontIcon_full(ctx: anytype, cfg: FontIconConfig) View {
             .glyph = cfg.glyph,
             .font_size = cfg.font_size,
             .mirrored_when_right_to_left = cfg.mirrored_when_right_to_left,
+            .font_weight = cfg.font_weight,
             .tag = cfg.tag,
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .font_family = cfg.font_family,
         });
     return v.styled(style);
 }
@@ -4371,10 +4390,10 @@ pub const FrameConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     source_page_type: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.Frame [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -4533,6 +4552,7 @@ pub fn frame_full(ctx: anytype, content: View, cfg: FrameConfig) View {
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
         });
@@ -4679,6 +4699,7 @@ pub const GridViewConfig = struct {
     is_item_click_enabled: ?bool = null,
     can_drag_items: ?bool = null,
     can_reorder_items: ?bool = null,
+    item_container_style: ?[]const u8 = null,
     is_focus_engaged: ?bool = null,
     is_focus_engagement_enabled: ?bool = null,
     tab_navigation: ?gen_ctrl.KeyboardNavigationMode = null,
@@ -4710,6 +4731,7 @@ pub const GridViewConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     semantic_zoom_owner: ?[]const u8 = null,
     on_item_click: ?vm.Action = null,
     on_selection_changed: ?vm.Action = null,
@@ -4720,9 +4742,7 @@ pub const GridViewConfig = struct {
     header: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ListViewBase [no Prop constant]
     selected_index: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.Selector
     items_source: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [no Prop constant]
-    item_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     item_container_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
-    item_container_style: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     group_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
@@ -4877,6 +4897,7 @@ pub fn gridView_full(ctx: anytype, cfg: GridViewConfig) View {
             .is_item_click_enabled = cfg.is_item_click_enabled,
             .can_drag_items = cfg.can_drag_items,
             .can_reorder_items = cfg.can_reorder_items,
+            .item_container_style = cfg.item_container_style,
             .is_focus_engaged = cfg.is_focus_engaged,
             .is_focus_engagement_enabled = cfg.is_focus_engagement_enabled,
             .tab_navigation = cfg.tab_navigation,
@@ -4908,6 +4929,7 @@ pub fn gridView_full(ctx: anytype, cfg: GridViewConfig) View {
             .resources = cfg.resources,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .item_template_selector = cfg.item_template_selector,
             .semantic_zoom_owner = cfg.semantic_zoom_owner,
             .on_item_click = cfg.on_item_click,
             .on_selection_changed = cfg.on_selection_changed,
@@ -4925,6 +4947,7 @@ pub const GridViewPanelConfig = struct {
     items_panel: ?[]const u8 = null,
     can_drag_items: ?bool = null,
     can_reorder_items: ?bool = null,
+    item_container_style: ?[]const u8 = null,
     is_focus_engaged: ?bool = null,
     is_focus_engagement_enabled: ?bool = null,
     tab_navigation: ?gen_ctrl.KeyboardNavigationMode = null,
@@ -4957,6 +4980,7 @@ pub const GridViewPanelConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     semantic_zoom_owner: ?[]const u8 = null,
     on_item_click: ?vm.Action = null,
     on_selection_changed: ?vm.Action = null,
@@ -4967,9 +4991,7 @@ pub const GridViewPanelConfig = struct {
     header: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ListViewBase [no Prop constant]
     selected_index: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.Selector
     items_source: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [no Prop constant]
-    item_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     item_container_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
-    item_container_style: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     group_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
@@ -5123,6 +5145,7 @@ pub fn gridViewPanel_full(ctx: anytype, children: anytype, cfg: GridViewPanelCon
             .items_panel = cfg.items_panel,
             .can_drag_items = cfg.can_drag_items,
             .can_reorder_items = cfg.can_reorder_items,
+            .item_container_style = cfg.item_container_style,
             .is_focus_engaged = cfg.is_focus_engaged,
             .is_focus_engagement_enabled = cfg.is_focus_engagement_enabled,
             .tab_navigation = cfg.tab_navigation,
@@ -5155,6 +5178,7 @@ pub fn gridViewPanel_full(ctx: anytype, children: anytype, cfg: GridViewPanelCon
             .resources = cfg.resources,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .item_template_selector = cfg.item_template_selector,
             .semantic_zoom_owner = cfg.semantic_zoom_owner,
             .on_item_click = cfg.on_item_click,
             .on_selection_changed = cfg.on_selection_changed,
@@ -5180,11 +5204,11 @@ pub const HyperlinkButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
     navigate_uri: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.HyperlinkButton [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -5344,6 +5368,7 @@ pub fn hyperlinkButton_full(ctx: anytype, content: View, cfg: HyperlinkButtonCon
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .command = cfg.command,
@@ -6909,12 +6934,12 @@ pub const MenuFlyoutConfig = struct {
     light_dismiss_overlay_mode: ?gen_ctrl.LightDismissOverlayMode = null,
     should_constrain_to_root_bounds: ?bool = null,
     show_mode: ?gen_ctrl.FlyoutShowMode = null,
+    system_backdrop: ?[]const u8 = null,
     xaml_root: ?[]const u8 = null,
     overlay_input_pass_through_element: ?[]const u8 = null,
     element_sound_mode: ?gen_ctrl.ElementSoundMode = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
     allow_focus_when_disabled: ?bool = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
     allow_focus_on_interaction: ?bool = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase
-    system_backdrop: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Primitives.FlyoutBase [manual/not expressible]
 };
 
 pub fn menuFlyout_full(ctx: anytype, cfg: MenuFlyoutConfig) View {
@@ -6930,6 +6955,7 @@ pub fn menuFlyout_full(ctx: anytype, cfg: MenuFlyoutConfig) View {
             .light_dismiss_overlay_mode = cfg.light_dismiss_overlay_mode,
             .should_constrain_to_root_bounds = cfg.should_constrain_to_root_bounds,
             .show_mode = cfg.show_mode,
+            .system_backdrop = cfg.system_backdrop,
             .xaml_root = cfg.xaml_root,
             .overlay_input_pass_through_element = cfg.overlay_input_pass_through_element,
         });
@@ -7489,20 +7515,20 @@ pub const NavigationViewConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    menu_item_template_selector: ?vm.SelectorSpec = null,
     selected_item: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView
     pane_footer: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [manual/not expressible]
     menu_items_source: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView
     menu_item_container_style_selector: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [manual/not expressible]
     header: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [no Prop constant]
     footer_menu_items_source: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView
-    menu_item_template_selector: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [manual/not expressible]
     auto_suggest_box: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [manual/not expressible]
     pane_header: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [manual/not expressible]
     pane_custom_content: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [manual/not expressible]
     content_overlay: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationView [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -7679,12 +7705,12 @@ pub const NavigationViewItemConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     icon: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationViewItem [manual/not expressible]
     menu_items_source: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationViewItem
     info_badge: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.NavigationViewItem [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -7846,6 +7872,7 @@ pub fn navigationViewItem_full(ctx: anytype, cfg: NavigationViewItemConfig) View
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
         });
@@ -7864,9 +7891,9 @@ pub const NavigationViewItemHeaderConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -8024,6 +8051,7 @@ pub fn navigationViewItemHeader_full(ctx: anytype, cfg: NavigationViewItemHeader
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
         });
@@ -8962,6 +8990,7 @@ pub const PivotConfig = struct {
     items_panel: ?[]const u8 = null,
     item_template: ?[]const u8 = null,
     item_container_transitions: ?[]const u8 = null,
+    item_container_style: ?[]const u8 = null,
     header_focus_visual_placement: ?gen_ctrl.PivotHeaderFocusVisualPlacement = null,
     is_header_items_carousel_enabled: ?bool = null,
     right_header: ?[]const u8 = null,
@@ -8977,11 +9006,10 @@ pub const PivotConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     items: []const []const u8 = &.{},
     on_change: ?vm.Action = null,
-    item_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     item_container_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
-    item_container_style: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     group_style_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ItemsControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
@@ -9140,6 +9168,7 @@ pub fn pivot_full(ctx: anytype, cfg: PivotConfig) View {
             .items_panel = cfg.items_panel,
             .item_template = cfg.item_template,
             .item_container_transitions = cfg.item_container_transitions,
+            .item_container_style = cfg.item_container_style,
             .header_focus_visual_placement = cfg.header_focus_visual_placement,
             .is_header_items_carousel_enabled = cfg.is_header_items_carousel_enabled,
             .right_header = cfg.right_header,
@@ -9155,6 +9184,7 @@ pub fn pivot_full(ctx: anytype, cfg: PivotConfig) View {
             .resources = cfg.resources,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .item_template_selector = cfg.item_template_selector,
             .items = cfg.items,
             .on_change = cfg.on_change,
         });
@@ -9322,10 +9352,10 @@ pub const RepeatButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -9486,6 +9516,7 @@ pub fn repeatButton_full(ctx: anytype, content: View, cfg: RepeatButtonConfig) V
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .command = cfg.command,
@@ -10738,6 +10769,10 @@ pub fn relativePanel_full(ctx: anytype, children: anytype, cfg: RelativePanelCon
 }
 
 pub const RichEditBoxConfig = struct {
+    document_text: ?[]const u8 = null,
+    selection_text: ?[]const u8 = null,
+    selection_foreground_color: ?u32 = null,
+    paragraph_list_type: ?i32 = null,
     is_read_only: ?bool = null,
     accepts_return: ?bool = null,
     text_alignment: ?gen_ctrl.TextAlignment = null,
@@ -10766,6 +10801,8 @@ pub const RichEditBoxConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    math_mode: ?i32 = null,
+    math: ?[]const u8 = null,
     on_text_changed: ?factories.Click = null,
     selection_highlight_color_when_not_focused: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.RichEditBox [manual/not expressible]
     selection_highlight_color: ?vm.Brush = null, // own via Microsoft.UI.Xaml.Controls.RichEditBox
@@ -10919,6 +10956,10 @@ pub fn richEditBox_full(ctx: anytype, cfg: RichEditBoxConfig) View {
     if (cfg.rasterization_scale) |v| style.rasterization_scale = v;
     if (cfg.tab_index) |v| style.tab_index = v;
     const v = gen_viewctx.richEditBox(ctx, .{
+            .document_text = cfg.document_text,
+            .selection_text = cfg.selection_text,
+            .selection_foreground_color = cfg.selection_foreground_color,
+            .paragraph_list_type = cfg.paragraph_list_type,
             .is_read_only = cfg.is_read_only,
             .accepts_return = cfg.accepts_return,
             .text_alignment = cfg.text_alignment,
@@ -10947,6 +10988,8 @@ pub fn richEditBox_full(ctx: anytype, cfg: RichEditBoxConfig) View {
             .resources = cfg.resources,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .math_mode = cfg.math_mode,
+            .math = cfg.math,
             .on_text_changed = cfg.on_text_changed,
         });
     return v.styled(style);
@@ -11989,6 +12032,7 @@ pub fn semanticZoom_full(ctx: anytype, cfg: SemanticZoomConfig) View {
 }
 
 pub const SplitButtonConfig = struct {
+    command: ?vm.CommandSpec = null,
     content: ?[]const u8 = null,
     content_template: ?[]const u8 = null,
     content_transitions: ?[]const u8 = null,
@@ -11999,12 +12043,11 @@ pub const SplitButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     flyout: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.SplitButton [manual/not expressible]
     command_parameter: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.SplitButton
-    command: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.SplitButton [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -12151,6 +12194,7 @@ pub fn splitButton_full(ctx: anytype, content: View, child_flyout: View, cfg: Sp
     if (cfg.rasterization_scale) |v| style.rasterization_scale = v;
     if (cfg.tab_index) |v| style.tab_index = v;
     const v = gen_viewctx.splitButton(ctx, content, child_flyout, .{
+            .command = cfg.command,
             .content = cfg.content,
             .content_template = cfg.content_template,
             .content_transitions = cfg.content_transitions,
@@ -12161,6 +12205,7 @@ pub fn splitButton_full(ctx: anytype, content: View, child_flyout: View, cfg: Sp
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
         });
@@ -12688,13 +12733,13 @@ pub const SwipeControlConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     top_items: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.SwipeControl [manual/not expressible]
     right_items: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.SwipeControl [manual/not expressible]
     left_items: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.SwipeControl [manual/not expressible]
     bottom_items: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.SwipeControl [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -12851,6 +12896,7 @@ pub fn swipeControl_full(ctx: anytype, content: View, cfg: SwipeControlConfig) V
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
         });
@@ -13173,6 +13219,7 @@ pub const TabViewConfig = struct {
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     add_tab_button_command: ?vm.CommandSpec = null,
+    tab_item_template_selector: ?vm.SelectorSpec = null,
     items: []const []const u8 = &.{},
     on_change: ?vm.Action = null,
     on_add_tab_button_click: ?vm.Action = null,
@@ -13184,7 +13231,6 @@ pub const TabViewConfig = struct {
     on_tab_dropped_outside: ?vm.Action = null,
     tab_strip_header: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TabView
     tab_strip_footer: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TabView
-    tab_item_template_selector: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TabView [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -13355,6 +13401,7 @@ pub fn tabView_full(ctx: anytype, cfg: TabViewConfig) View {
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .add_tab_button_command = cfg.add_tab_button_command,
+            .tab_item_template_selector = cfg.tab_item_template_selector,
             .items = cfg.items,
             .on_change = cfg.on_change,
             .on_add_tab_button_click = cfg.on_add_tab_button_click,
@@ -13372,6 +13419,7 @@ pub const TeachingTipConfig = struct {
     title: ?[]const u8 = null,
     subtitle: ?[]const u8 = null,
     is_open: ?bool = null,
+    target: ?[]const u8 = null,
     tail_visibility: ?gen_ctrl.TeachingTipTailVisibility = null,
     action_button_content: ?[]const u8 = null,
     action_button_command_parameter: ?[]const u8 = null,
@@ -13381,6 +13429,7 @@ pub const TeachingTipConfig = struct {
     is_light_dismiss_enabled: ?bool = null,
     preferred_placement: ?gen_ctrl.TeachingTipPlacementMode = null,
     hero_content_placement: ?gen_ctrl.TeachingTipHeroContentPlacementMode = null,
+    icon_source: ?vm.NavIconSpec = null,
     content: ?[]const u8 = null,
     content_template: ?[]const u8 = null,
     content_transitions: ?[]const u8 = null,
@@ -13391,18 +13440,17 @@ pub const TeachingTipConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     open_on_loaded: ?vm.Action = null,
-    target: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
+    on_closed: ?vm.Action = null,
     placement_margin: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
-    icon_source: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
     hero_content: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
     close_button_style: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
     close_button_command: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
     action_button_style: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
     action_button_command: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TeachingTip [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -13552,6 +13600,7 @@ pub fn teachingTip_full(ctx: anytype, content: View, hero_content: View, cfg: Te
             .title = cfg.title,
             .subtitle = cfg.subtitle,
             .is_open = cfg.is_open,
+            .target = cfg.target,
             .tail_visibility = cfg.tail_visibility,
             .action_button_content = cfg.action_button_content,
             .action_button_command_parameter = cfg.action_button_command_parameter,
@@ -13561,6 +13610,7 @@ pub fn teachingTip_full(ctx: anytype, content: View, hero_content: View, cfg: Te
             .is_light_dismiss_enabled = cfg.is_light_dismiss_enabled,
             .preferred_placement = cfg.preferred_placement,
             .hero_content_placement = cfg.hero_content_placement,
+            .icon_source = cfg.icon_source,
             .content = cfg.content,
             .content_template = cfg.content_template,
             .content_transitions = cfg.content_transitions,
@@ -13571,9 +13621,11 @@ pub fn teachingTip_full(ctx: anytype, content: View, hero_content: View, cfg: Te
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .open_on_loaded = cfg.open_on_loaded,
+            .on_closed = cfg.on_closed,
         });
     return v.styled(style);
 }
@@ -14125,11 +14177,11 @@ pub const ToggleSplitButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
     flyout: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.SplitButton [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -14288,6 +14340,7 @@ pub fn toggleSplitButton_full(ctx: anytype, content: View, child_flyout: View, c
             .data_context = cfg.data_context,
             .language = cfg.language,
             .resources = cfg.resources,
+            .content_template_selector = cfg.content_template_selector,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
             .command = cfg.command,
@@ -14310,11 +14363,11 @@ pub const ToolTipConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     placement_target: ?[]const u8 = null,
     placement_rect: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.ToolTip [manual/not expressible]
-    content_template_selector: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.ContentControl [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     padding: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Controls.Control [manual/not expressible]
@@ -14485,11 +14538,12 @@ pub const TreeViewConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     on_item_invoked: ?vm.Action = null,
     on_expanding: ?vm.Action = null,
+    on_item_drag_starting: ?vm.Action = null,
     selected_node: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TreeView [manual/not expressible]
     items_source: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TreeView
-    item_template_selector: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TreeView [manual/not expressible]
     item_container_style_selector: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Controls.TreeView [manual/not expressible]
     vertical_content_alignment: ?gen_ctrl.VerticalAlignment = null, // inherited via Microsoft.UI.Xaml.Controls.Control
     requires_pointer: ?i32 = null, // inherited via Microsoft.UI.Xaml.Controls.Control
@@ -14656,8 +14710,10 @@ pub fn treeView_full(ctx: anytype, cfg: TreeViewConfig) View {
             .resources = cfg.resources,
             .default_style_resource_uri = cfg.default_style_resource_uri,
             .template = cfg.template,
+            .item_template_selector = cfg.item_template_selector,
             .on_item_invoked = cfg.on_item_invoked,
             .on_expanding = cfg.on_expanding,
+            .on_item_drag_starting = cfg.on_item_drag_starting,
         });
     return v.styled(style);
 }
@@ -15088,8 +15144,10 @@ pub const XamlUICommandConfig = struct {
     label: ?[]const u8 = null,
     access_key: ?[]const u8 = null,
     description: ?[]const u8 = null,
-    icon_source: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Input.XamlUICommand [manual/not expressible]
-    command: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Input.XamlUICommand [manual/not expressible]
+    icon_source: ?vm.NavIconSpec = null,
+    command: ?vm.CommandSpec = null,
+    keyboard_accelerators: ?[]const ir.KeyboardAcceleratorData = null,
+    on_execute: ?vm.Action = null,
 };
 
 pub fn xamlUICommand_full(ctx: anytype, cfg: XamlUICommandConfig) View {
@@ -15097,6 +15155,10 @@ pub fn xamlUICommand_full(ctx: anytype, cfg: XamlUICommandConfig) View {
             .label = cfg.label,
             .access_key = cfg.access_key,
             .description = cfg.description,
+            .icon_source = cfg.icon_source,
+            .command = cfg.command,
+            .keyboard_accelerators = cfg.keyboard_accelerators,
+            .on_execute = cfg.on_execute,
         });
     return v;
 }
@@ -15148,13 +15210,14 @@ pub fn acrylicBrush_full(ctx: anytype, cfg: AcrylicBrushConfig) View {
 
 pub const GeometryGroupConfig = struct {
     fill_rule: ?gen_ctrl.FillRule = null,
+    transform: ?[]const u8 = null,
     children: ?[]const u8 = null, // own via Microsoft.UI.Xaml.Media.GeometryGroup [manual/not expressible]
-    transform: ?[]const u8 = null, // inherited via Microsoft.UI.Xaml.Media.Geometry [manual/not expressible]
 };
 
 pub fn geometryGroup_full(ctx: anytype, cfg: GeometryGroupConfig) View {
     const v = gen_viewctx.geometryGroup(ctx, .{
             .fill_rule = cfg.fill_rule,
+            .transform = cfg.transform,
         });
     return v;
 }
@@ -16334,6 +16397,9 @@ pub const ScrollViewerFullConfig = struct {
     scroll_horizontal_bar: ?vm.ScrollBarVisibility = null,
     scroll_vertical_bar: ?vm.ScrollBarVisibility = null,
     is_vertical_scroll_chaining_enabled: ?bool = null,
+    scroll_horizontal_mode: ?vm.ScrollMode = null,
+    scroll_vertical_mode: ?vm.ScrollMode = null,
+    zoom_mode: ?vm.ZoomMode = null,
     background: ?vm.Brush = null,
     border_brush: ?vm.Brush = null,
     padding: ?vm.Four = null,
@@ -16349,6 +16415,9 @@ pub fn fillScrollViewerStyle(cfg: ScrollViewerFullConfig) vm.Style {
     if (cfg.scroll_horizontal_bar) |val| style.scroll_horizontal_bar = val;
     if (cfg.scroll_vertical_bar) |val| style.scroll_vertical_bar = val;
     if (cfg.is_vertical_scroll_chaining_enabled) |val| style.is_vertical_scroll_chaining_enabled = val;
+    if (cfg.scroll_horizontal_mode) |val| style.scroll_horizontal_mode = val;
+    if (cfg.scroll_vertical_mode) |val| style.scroll_vertical_mode = val;
+    if (cfg.zoom_mode) |val| style.zoom_mode = val;
     if (cfg.background) |val| style.background = val;
     if (cfg.border_brush) |val| style.border_brush = val;
     if (cfg.padding) |val| style.padding = val;

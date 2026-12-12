@@ -29,6 +29,7 @@ pub const ValueShape = enum {
     icon,
     icon_source,
     element_ref,
+    selector,
 
     pub fn name(self: ValueShape) []const u8 {
         return switch (self) {
@@ -49,12 +50,13 @@ pub const ValueShape = enum {
             .icon => "icon",
             .icon_source => "icon_source",
             .element_ref => "element_ref",
+            .selector => "selector",
         };
     }
 };
 pub const ChildrenStrategy = enum { none, single_content, panel, named_slots, items_host, native_items };
 
-pub const WireKind = enum { text, opt_bool, timespan, datetime, rect, color, enum_, flag, container_margin, pip_style, brush, four, font_weight, items_source, template, uri, command, font_family, icon, icon_source, element_ref };
+pub const WireKind = enum { text, opt_bool, timespan, datetime, rect, color, enum_, flag, container_margin, pip_style, brush, four, font_weight, items_source, template, uri, command, accelerators, font_family, icon, icon_source, element_ref, selector };
 
 pub const StructKind = enum { thickness, corner_radius, font_weight, color };
 
@@ -93,6 +95,13 @@ pub const PayloadDecl = struct {
 pub const ManualValueDecl = struct {
     slot: usize,
     wire: WireKind,
+    cfg_field: []const u8,
+};
+
+pub const manual_op_base: usize = 1 << 20;
+
+pub const ManualOpDecl = struct {
+    slot: usize,
     cfg_field: []const u8,
 };
 
@@ -142,6 +151,7 @@ pub const ControlDecl = struct {
     style_selection_highlight: bool = false,
     manual_control: bool = false,
     manual_values: std.ArrayListUnmanaged(ManualValueDecl) = .empty,
+    manual_ops: std.ArrayListUnmanaged(ManualOpDecl) = .empty,
     events: std.ArrayListUnmanaged(EventDecl) = .empty,
     payloads: std.ArrayListUnmanaged(PayloadDecl) = .empty,
     required_fields: std.ArrayListUnmanaged(RequiredField) = .empty,
@@ -217,6 +227,7 @@ fn shapeMatches(shape: ValueShape, elem: u8) bool {
         .struct_ => elem == @backingInt(E.valuetype),
         .iref_bool => elem == 0x15,
         .element_ref => elem == 0x12,
+        .selector => elem == 0x12,
     };
 }
 
@@ -278,6 +289,7 @@ fn parseWire(s: []const u8) ?WireKind {
     if (std.mem.eql(u8, s, "template")) return .template;
     if (std.mem.eql(u8, s, "uri")) return .uri;
     if (std.mem.eql(u8, s, "command")) return .command;
+    if (std.mem.eql(u8, s, "accelerators")) return .accelerators;
     if (std.mem.eql(u8, s, "font_family")) return .font_family;
     if (std.mem.eql(u8, s, "icon")) return .icon;
     if (std.mem.eql(u8, s, "icon_source")) return .icon_source;
@@ -500,6 +512,19 @@ fn readManifestInto(a: std.mem.Allocator, data: []const u8, controls: *std.Array
             const field = words.next() orelse return badManifest(line_no, bad_line, line);
             try controls.items[ci].manual_values.append(a, .{ .slot = slot, .wire = wire, .cfg_field = try a.dupe(u8, field) });
             current = ci;
+        } else if (std.mem.eql(u8, kind, "manual-op")) {
+            const short = words.next() orelse return badManifest(line_no, bad_line, line);
+            const ci = controlIndex(controls.items, short) orelse return badManifest(line_no, bad_line, line);
+            const field = words.next() orelse return badManifest(line_no, bad_line, line);
+            const wire_s = words.next() orelse return badManifest(line_no, bad_line, line);
+            const wire = parseWire(wire_s) orelse return badManifest(line_no, bad_line, line);
+            for (controls.items[ci].manual_ops.items) |op| {
+                if (std.mem.eql(u8, op.cfg_field, field)) return badManifest(line_no, bad_line, line);
+            }
+            const slot = manual_op_base + controls.items[ci].manual_ops.items.len;
+            try controls.items[ci].manual_ops.append(a, .{ .slot = slot, .cfg_field = try a.dupe(u8, field) });
+            try controls.items[ci].manual_values.append(a, .{ .slot = slot, .wire = wire, .cfg_field = try a.dupe(u8, field) });
+            current = ci;
         } else if (std.mem.eql(u8, kind, "event")) {
             const short = words.next() orelse return badManifest(line_no, bad_line, line);
             const ci = controlIndex(controls.items, short) orelse return badManifest(line_no, bad_line, line);
@@ -621,7 +646,16 @@ fn specShape(name: []const u8) ValueShape {
     return std.meta.stringToEnum(ValueShape, name).?;
 }
 
+fn payloadOwns(a: std.mem.Allocator, c: ControlDecl, p: *const PropDecl) !bool {
+    for (c.payloads.items) |pl| {
+        if (pl.slot != p.slot) continue;
+        if (std.mem.eql(u8, pl.cfg_field, try snakeIdent(a, p.name))) return true;
+    }
+    return false;
+}
+
 fn emitSetterTable(
+    a: std.mem.Allocator,
     w: *std.Io.Writer,
     controls: []const ControlDecl,
     shape: ValueShape,
@@ -630,11 +664,19 @@ fn emitSetterTable(
     try w.print("pub fn {s}(index: usize, slot: usize) ?[]const u8 {{\n    return switch (index) {{\n", .{fn_name});
     for (controls, 0..) |c, ci| {
         var has = false;
-        for (c.props.items) |p| if (p.shape == shape) { has = true; break; };
+        for (c.props.items) |p| {
+            if (p.shape != shape) continue;
+            if (try payloadOwns(a, c, &p)) continue;
+            has = true;
+            break;
+        }
         if (!has) continue;
         try w.print("        {d} => switch (slot) {{\n", .{ci});
-        for (c.props.items) |p| if (p.shape == shape)
+        for (c.props.items) |p| {
+            if (p.shape != shape) continue;
+            if (try payloadOwns(a, c, &p)) continue;
             try w.print("            {d} => \"{s}\",\n", .{ p.slot, p.name });
+        }
         try w.writeAll("            else => null,\n        },\n");
     }
     try w.writeAll("        else => null,\n    };\n}\n\n");
@@ -673,7 +715,7 @@ fn emitSpecTables(
     for (spec.defs) |sd| {
         if (sd.bridge == .struct_ or sd.bridge == .bool_box) continue;
         const shape = specShape(sd.name);
-        if (sd.setter_fn.len != 0) try emitSetterTable(w, controls, shape, sd.setter_fn);
+        if (sd.setter_fn.len != 0) try emitSetterTable(a, w, controls, shape, sd.setter_fn);
         if (sd.put_fn.len != 0) try emitPutterTable(a, w, controls, shape, sd.put_fn, sd.put_arg, sd.put_arg_optional);
     }
 }
@@ -718,6 +760,15 @@ fn emit(
         }
         if (c.items_prop_slot) |s| {
             try w.print("        pub const items: usize = {d};\n", .{s});
+        }
+        try w.writeAll("    };\n");
+    }
+    try w.writeAll("};\n\npub const ManualOp = struct {\n");
+    for (controls) |c| {
+        if (c.manual_ops.items.len == 0) continue;
+        try w.print("    pub const {s} = struct {{\n", .{try snakeIdent(a, c.zig_short)});
+        for (c.manual_ops.items) |op| {
+            try w.print("        pub const {s}: usize = {d};\n", .{ op.cfg_field, op.slot });
         }
         try w.writeAll("    };\n");
     }
@@ -845,7 +896,7 @@ fn emit(
                 .flag, .enum_ => try w.print("                {d} => try putOn(obj, &gen.IID_{s}, gen.{s}_Vtbl, \"put_{s}\", value.flag),\n", .{ p.slot, iface, iface, cap }),
                 .text => try w.print("                {d} => {{\n                    var hs = try hstring.HString.initUtf8(allocator, value.text);\n                    defer hs.deinit();\n                    try putOn(obj, &gen.IID_{s}, gen.{s}_Vtbl, \"put_{s}\", hs.handle);\n                }},\n", .{ p.slot, iface, iface, cap }),
                 .content => try w.print("                {d} => {{\n                    const boxed = try boxString(allocator, value.text);\n                    defer releaseObject(boxed);\n                    try putOn(obj, &gen.IID_{s}, gen.{s}_Vtbl, \"put_{s}\", boxed);\n                }},\n", .{ p.slot, iface, iface, cap }),
-                .brush, .struct_, .iref_bool, .items_source, .template, .uri, .command, .font_family, .icon, .icon_source, .element_ref => unreachable,
+                .brush, .struct_, .iref_bool, .items_source, .template, .uri, .command, .font_family, .icon, .icon_source, .element_ref, .selector => unreachable,
             }
         }
         try w.writeAll("                else => return error.UnknownGeneratedProperty,\n            }\n        },\n");
@@ -1330,6 +1381,44 @@ test "emit writes named constants and descriptor metadata" {
     try std.testing.expect(std.mem.indexOf(u8, text, "pub const show_error: usize = 1;") != null);
     try std.testing.expect(std.mem.indexOf(u8, text, ".default_style_key = \"DefaultProgressBarStyle\"") != null);
     try std.testing.expect(std.mem.indexOf(u8, text, ".style_dps = .{") != null);
+}
+
+test "manual-op allocates reserved slots and emits named constants" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    var controls = try readManifest(a,
+        \\control Microsoft.UI.Xaml.Controls.RichEditBox RichEditBox RichEditBox
+        \\manual-op RichEditBox document_text text
+        \\manual-op RichEditBox math_mode flag
+        \\
+    );
+    defer controls.deinit(a);
+    try std.testing.expectEqual(manual_op_base, controls.items[0].manual_values.items[0].slot);
+    try std.testing.expectEqual(manual_op_base + 1, controls.items[0].manual_values.items[1].slot);
+
+    var out: std.Io.Writer.Allocating = .init(a);
+    defer out.deinit();
+    var empty_index: std.StringHashMapUnmanaged(*const gir.TypeNode) = .empty;
+    var empty_keys: std.StringHashMapUnmanaged(void) = .empty;
+    try emit(a, &out.writer, controls.items, &empty_index, &empty_keys);
+    const text = out.written();
+    try std.testing.expect(std.mem.indexOf(u8, text, "pub const ManualOp = struct {") != null);
+    try std.testing.expect(std.mem.indexOf(u8, text, "pub const rich_edit_box = struct {") != null);
+    try std.testing.expect(std.mem.indexOf(u8, text, "pub const document_text: usize = 1048576;") != null);
+    try std.testing.expect(std.mem.indexOf(u8, text, "pub const math_mode: usize = 1048577;") != null);
+}
+
+test "manual-op rejects a duplicate field" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    try std.testing.expectError(error.BadManifest, readManifest(a,
+        \\control Microsoft.UI.Xaml.Controls.RichEditBox RichEditBox RichEditBox
+        \\manual-op RichEditBox document_text text
+        \\manual-op RichEditBox document_text flag
+        \\
+    ));
 }
 
 test "#237: style selection_highlight flag parses and emits into StyleDps" {

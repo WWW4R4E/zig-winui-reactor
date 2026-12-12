@@ -8,6 +8,7 @@ const w = @import("win32");
 const core = w.api_ms_win.core_winrt;
 
 const ir = @import("ir.zig");
+const iref = @import("../winrt/iref.zig");
 
 fn queryInterface(obj: *anyopaque, iid: *const abi.Guid, comptime Vtbl: type) !abi.ComPtr(Vtbl) {
     const base = abi.ComPtr(abi.IInspectable_Vtbl).init(obj, abi.currentThreadId());
@@ -72,7 +73,10 @@ fn makeCenterPoint(point: gen.Point) !*anyopaque {
     defer statics.deinit();
     var out: ?*anyopaque = null;
     try abi.check(statics.vtbl.CreatePoint(statics.ptr, point, &out));
-    return out orelse error.CenterPointUnavailable;
+    const boxed = out orelse return error.CenterPointUnavailable;
+    defer comRelease(boxed);
+    const ref = try queryInterface(boxed, &iref.IID_IReference_Point, iref.IReference_Point_Vtbl);
+    return ref.ptr;
 }
 
 pub fn zoomTo(ref: *ir.RefSlot, factor: f32, opts: ?ZoomOptions) !void {

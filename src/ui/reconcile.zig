@@ -85,8 +85,10 @@ const Element = struct {
     list_view_sticky_group_headers: ?bool = null,
     tool_tip_hash: ?u64 = null,
     tool_tip_object_hash: ?u64 = null,
+    rich_inline_hash: ?u64 = null,
     shadow_hash: ?u64 = null,
     context_flyout_hash: ?u64 = null,
+    share_menu_prev: ?i32 = null,
     automation_name_hash: ?u64 = null,
     automation_id_hash: ?u64 = null,
     full_description_hash: ?u64 = null,
@@ -99,8 +101,11 @@ const Element = struct {
     slider_header_hash: ?u64 = null,
     element_name_hash: ?u64 = null,
     relative_right_of_hash: ?u64 = null,
+    relative_left_of_hash: ?u64 = null,
     relative_below_hash: ?u64 = null,
     relative_align_horizontal_center_with_hash: ?u64 = null,
+    relative_align_left_with_hash: ?u64 = null,
+    relative_align_vertical_center_with_hash: ?u64 = null,
     grid_lengths: ?GridDefs = null,
     grid_row_spacing: ?f64 = null,
     grid_column_spacing: ?f64 = null,
@@ -312,8 +317,10 @@ pub const Frame = struct {
             next.items[my].generated_items_hash = r.generated_items_hash;
             next.items[my].tool_tip_hash = r.tool_tip_hash;
             next.items[my].tool_tip_object_hash = r.tool_tip_object_hash;
+            next.items[my].rich_inline_hash = r.rich_inline_hash;
             next.items[my].shadow_hash = r.shadow_hash;
             next.items[my].context_flyout_hash = r.context_flyout_hash;
+            next.items[my].share_menu_prev = r.share_menu_prev;
             next.items[my].automation_name_hash = r.automation_name_hash;
             next.items[my].automation_id_hash = r.automation_id_hash;
             next.items[my].full_description_hash = r.full_description_hash;
@@ -326,8 +333,11 @@ pub const Frame = struct {
             next.items[my].slider_header_hash = r.slider_header_hash;
             next.items[my].element_name_hash = r.element_name_hash;
             next.items[my].relative_right_of_hash = r.relative_right_of_hash;
+            next.items[my].relative_left_of_hash = r.relative_left_of_hash;
             next.items[my].relative_below_hash = r.relative_below_hash;
             next.items[my].relative_align_horizontal_center_with_hash = r.relative_align_horizontal_center_with_hash;
+            next.items[my].relative_align_left_with_hash = r.relative_align_left_with_hash;
+            next.items[my].relative_align_vertical_center_with_hash = r.relative_align_vertical_center_with_hash;
             if (r.grid_lengths) |g| {
                 next.items[my].grid_lengths = .{
                     .rows = try self.allocator.dupe(ir.GridLength, g.rows),
@@ -941,6 +951,23 @@ pub const Frame = struct {
         next: *ElementList,
         dest: *MutationList,
     ) !void {
+        if (g.flyout) |fv| {
+            const fp = childPath(path, fv.*, "flyout");
+            const fcid = try self.walk(fv.*, fp, next, dest);
+            if (fcid != 0) {
+                const prev = next.items[my].flyout_child;
+                if (is_new or prev == null or prev.? != fcid) {
+                    try dest.append(.{ .set_relation = .{ .id = id, .rel = RelationId.flyout, .child = fcid } });
+                    next.items[my].flyout_child = fcid;
+                }
+            } else if (next.items[my].flyout_child != null) {
+                try dest.append(.{ .set_relation = .{ .id = id, .rel = RelationId.flyout, .child = null } });
+                next.items[my].flyout_child = null;
+            }
+        } else if (next.items[my].flyout_child != null) {
+            try dest.append(.{ .set_relation = .{ .id = id, .rel = RelationId.flyout, .child = null } });
+            next.items[my].flyout_child = null;
+        }
         const d = generated_controls.descriptor(g.descriptor);
         switch (d.children) {
             .none => {},
@@ -1346,9 +1373,14 @@ fn diffStyle(
     try diffFlag(dest, next, my, is_new, .canvas_z_index, style.canvas_z_index, p.canvas_z_index);
     try diffStr(dest, next, my, .element_name, style.element_name, &next.items[my].element_name_hash);
     try diffStr(dest, next, my, .relative_right_of, style.relative_right_of, &next.items[my].relative_right_of_hash);
+    try diffStr(dest, next, my, .relative_left_of, style.relative_left_of, &next.items[my].relative_left_of_hash);
     try diffStr(dest, next, my, .relative_below, style.relative_below, &next.items[my].relative_below_hash);
     try diffFlag(dest, next, my, is_new, .relative_align_right_with_panel, if (style.relative_align_right_with_panel) |x| @intFromBool(x) else null, if (p.relative_align_right_with_panel) |x| @intFromBool(x) else null);
+    try diffFlag(dest, next, my, is_new, .relative_align_left_with_panel, if (style.relative_align_left_with_panel) |x| @intFromBool(x) else null, if (p.relative_align_left_with_panel) |x| @intFromBool(x) else null);
+    try diffFlag(dest, next, my, is_new, .relative_align_top_with_panel, if (style.relative_align_top_with_panel) |x| @intFromBool(x) else null, if (p.relative_align_top_with_panel) |x| @intFromBool(x) else null);
     try diffStr(dest, next, my, .relative_align_horizontal_center_with, style.relative_align_horizontal_center_with, &next.items[my].relative_align_horizontal_center_with_hash);
+    try diffStr(dest, next, my, .relative_align_left_with, style.relative_align_left_with, &next.items[my].relative_align_left_with_hash);
+    try diffStr(dest, next, my, .relative_align_vertical_center_with, style.relative_align_vertical_center_with, &next.items[my].relative_align_vertical_center_with_hash);
     try diffFlag(dest, next, my, is_new, .wrap_grid_row_span, style.wrap_grid_row_span, p.wrap_grid_row_span);
     try diffFlag(dest, next, my, is_new, .wrap_grid_column_span, style.wrap_grid_column_span, p.wrap_grid_column_span);
     try diffFlag(dest, next, my, is_new, .scroll_horizontal_bar, if (style.scroll_horizontal_bar) |x| @backingInt(x) else null, if (p.scroll_horizontal_bar) |x| @backingInt(x) else null);
@@ -1365,8 +1397,12 @@ fn diffStyle(
 
     try diffStr(dest, next, my, .tool_tip, style.tool_tip, &next.items[my].tool_tip_hash);
     try diffValue(dest, next, my, is_new, .tool_tip_object, if (style.tool_tip_object) |s| Value{ .tool_tip = s } else null, &next.items[my].tool_tip_object_hash);
+    try diffValue(dest, next, my, is_new, .rich_inline, if (style.rich_inline) |s| Value{ .rich_inline = s } else null, &next.items[my].rich_inline_hash);
     try diffValue(dest, next, my, is_new, .shadow, if (style.shadow) |s| Value{ .shadow = s } else null, &next.items[my].shadow_hash);
     try diffValue(dest, next, my, is_new, .context_flyout, if (style.context_flyout) |items| Value{ .menu_items = items } else null, &next.items[my].context_flyout_hash);
+    const share_menu_v: ?i32 = if (style.share_menu) |x| @intFromBool(x) else null;
+    try diffFlag(dest, next, my, is_new, .share_menu, share_menu_v, next.items[my].share_menu_prev);
+    next.items[my].share_menu_prev = share_menu_v;
     try diffStr(dest, next, my, .full_description, style.full_description, &next.items[my].full_description_hash);
     try diffStr(dest, next, my, .automation_name, style.automation_name, &next.items[my].automation_name_hash);
     try diffStr(dest, next, my, .automation_id, style.automation_id, &next.items[my].automation_id_hash);
@@ -1381,6 +1417,7 @@ fn diffStyle(
     try diffFlag(dest, next, my, is_new, .position_in_set, style.position_in_set, p.position_in_set);
     try diffFlag(dest, next, my, is_new, .size_of_set, style.size_of_set, p.size_of_set);
     try diffFlag(dest, next, my, is_new, .automation_control_type, if (style.automation_control_type) |x| @backingInt(x) else null, if (p.automation_control_type) |x| @backingInt(x) else null);
+    try diffFlag(dest, next, my, is_new, .drag_region, if (style.drag_region) |x| @backingInt(x) else null, if (p.drag_region) |x| @backingInt(x) else null);
     try diffStr(dest, next, my, .localized_control_type, style.localized_control_type, &next.items[my].localized_control_type_hash);
     try diffFlag(dest, next, my, is_new, .live_setting, if (style.live_setting) |x| @backingInt(x) else null, if (p.live_setting) |x| @backingInt(x) else null);
 
@@ -5369,6 +5406,46 @@ test "object-attached tool_tip diffs and memoizes by construction params" {
     try std.testing.expect(str_order < obj_order);
 }
 
+test "declarative rich_inline diffs and memoizes by content" {
+    const gpa = std.testing.allocator;
+    var frame = Frame.init(gpa);
+    defer frame.deinit();
+
+    const runs = [_]view_mod.RichRunSpec{.{ .text = "bold", .bold = true }};
+    const paras = [_]view_mod.RichParagraphSpec{.{ .runs = &runs }};
+    const spec: view_mod.RichInlineSpec = .{ .paragraphs = &paras };
+    const node: View = .{ .text = .{ .value = "rich", .style = .{ .rich_inline = spec } } };
+
+    var first = MutationList.init(gpa);
+    defer first.deinit();
+    try frame.reconcile(node, &first);
+    var saw = false;
+    for (first.items) |m| {
+        if (m == .set_prop and m.set_prop.prop == .rich_inline) {
+            saw = true;
+            try std.testing.expect(m.set_prop.value == .rich_inline);
+        }
+    }
+    try std.testing.expect(saw);
+
+    var again = MutationList.init(gpa);
+    defer again.deinit();
+    try frame.reconcile(node, &again);
+    try std.testing.expectEqual(@as(usize, 0), again.items.len);
+
+    const other_runs = [_]view_mod.RichRunSpec{.{ .text = "bold", .bold = false }};
+    const other_paras = [_]view_mod.RichParagraphSpec{.{ .runs = &other_runs }};
+    const other: view_mod.RichInlineSpec = .{ .paragraphs = &other_paras };
+    var changed = MutationList.init(gpa);
+    defer changed.deinit();
+    try frame.reconcile(.{ .text = .{ .value = "rich", .style = .{ .rich_inline = other } } }, &changed);
+    var saw_change = false;
+    for (changed.items) |m| {
+        if (m == .set_prop and m.set_prop.prop == .rich_inline) saw_change = true;
+    }
+    try std.testing.expect(saw_change);
+}
+
 test "theme shadow attach diffs and memoizes by receiver and translation" {
     const gpa = std.testing.allocator;
     var frame = Frame.init(gpa);
@@ -5841,9 +5918,12 @@ test "relative panel relations + element name emit set_prop, memoize, and react 
     const node: View = (View{ .text = .{ .value = "x" } })
         .named("Rectangle2")
         .rightOf("Rectangle1")
+        .leftOf("Rectangle0")
         .below("Rectangle3")
         .alignRightWithPanel(false)
-        .alignHorizontalCenterWith("Rectangle3");
+        .alignHorizontalCenterWith("Rectangle3")
+        .alignLeftWith("Rectangle4")
+        .alignVerticalCenterWith("Rectangle3");
     var first = MutationList.init(gpa);
     defer first.deinit();
     try frame.reconcile(node, &first);
@@ -5863,6 +5943,11 @@ test "relative panel relations + element name emit set_prop, memoize, and react 
                 try std.testing.expectEqualStrings("Rectangle1", m.set_prop.value.str);
                 seen += 1;
             },
+            .relative_left_of => {
+                try std.testing.expect(m.set_prop.value == .str);
+                try std.testing.expectEqualStrings("Rectangle0", m.set_prop.value.str);
+                seen += 1;
+            },
             .relative_below => {
                 try std.testing.expect(m.set_prop.value == .str);
                 try std.testing.expectEqualStrings("Rectangle3", m.set_prop.value.str);
@@ -5879,10 +5964,20 @@ test "relative panel relations + element name emit set_prop, memoize, and react 
                 try std.testing.expectEqualStrings("Rectangle3", m.set_prop.value.str);
                 seen += 1;
             },
+            .relative_align_left_with => {
+                try std.testing.expect(m.set_prop.value == .str);
+                try std.testing.expectEqualStrings("Rectangle4", m.set_prop.value.str);
+                seen += 1;
+            },
+            .relative_align_vertical_center_with => {
+                try std.testing.expect(m.set_prop.value == .str);
+                try std.testing.expectEqualStrings("Rectangle3", m.set_prop.value.str);
+                seen += 1;
+            },
             else => {},
         }
     }
-    try std.testing.expectEqual(@as(usize, 5), seen);
+    try std.testing.expectEqual(@as(usize, 8), seen);
     try std.testing.expect(flag_ok);
 
     var second = MutationList.init(gpa);
@@ -5893,13 +5988,16 @@ test "relative panel relations + element name emit set_prop, memoize, and react 
     const node2: View = (View{ .text = .{ .value = "x" } })
         .named("Rectangle2")
         .rightOf("Rectangle3")
+        .leftOf("Rectangle5")
         .below("Rectangle3")
         .alignRightWithPanel(true)
-        .alignHorizontalCenterWith("Rectangle3");
+        .alignHorizontalCenterWith("Rectangle3")
+        .alignLeftWith("Rectangle6")
+        .alignVerticalCenterWith("Rectangle3");
     var third = MutationList.init(gpa);
     defer third.deinit();
     try frame.reconcile(node2, &third);
-    try std.testing.expectEqual(@as(usize, 2), countTag(third.items, .set_prop));
+    try std.testing.expectEqual(@as(usize, 4), countTag(third.items, .set_prop));
 }
 
 test "wrap grid spans emit set_prop, memoize, and react to change" {

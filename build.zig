@@ -131,6 +131,25 @@ pub fn build(b: *std.Build) void {
     run_style_keys.addArg(winappsdk_version);
     run_style_keys.addArg(std.fmt.allocPrint(b.allocator, "--facts={s}", .{facts_out}) catch unreachable);
     style_keys_step.dependOn(&run_style_keys.step);
+    const default_styles_exe = b.addExecutable(.{
+        .name = "zigwinui-reactor-default-styles",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("gen/default_styles_main.zig"),
+            .imports = &.{
+                .{ .name = "zigwinui_core", .module = core_mod },
+            },
+            .target = b.graph.host,
+            .optimize = .Debug,
+        }),
+    });
+    const default_styles_step = b.step("gen-default-styles", "Extract runtime-missing default styles from generic.xaml");
+    const run_default_styles = b.addRunArtifact(default_styles_exe);
+    run_default_styles.addArg(generic_xaml);
+    const default_styles_out = b.option([]const u8, "default-styles-out", "Generated XAML path") orelse
+        "src/runtime/generated_default_styles.xaml";
+    run_default_styles.addArg(default_styles_out);
+    run_default_styles.addArg(winappsdk_version);
+    default_styles_step.dependOn(&run_default_styles.step);
     const gen_viewctx_exe = b.addExecutable(.{
         .name = "zigwinui-reactor-gen-viewctx",
         .root_module = b.createModule(.{

@@ -64,6 +64,22 @@ pub fn plan(spec: ir.CommandSpec) bool {
     return true;
 }
 
+pub fn createAccelerator(a: std.mem.Allocator, item: ir.KeyboardAcceleratorData) !*anyopaque {
+    const accel_raw = try activateComposable(
+        a,
+        "Microsoft.UI.Xaml.Input.KeyboardAccelerator",
+        &IID_IKeyboardAcceleratorFactory,
+        IKeyboardAcceleratorFactory_Vtbl,
+    );
+    errdefer comRelease(accel_raw);
+    var accel = try queryInterface(accel_raw, &IID_IKeyboardAccelerator, IKeyboardAccelerator_Vtbl);
+    defer accel.deinit();
+    _ = accel.vtbl.put_Key(accel.ptr, item.key);
+    _ = accel.vtbl.put_Modifiers(accel.ptr, item.modifiers);
+    _ = accel.vtbl.put_IsEnabled(accel.ptr, item.is_enabled);
+    return accel_raw;
+}
+
 pub const Command = struct {
     command: *anyopaque,
     accelerators: []*anyopaque = &.{},
@@ -128,20 +144,12 @@ pub fn create(a: std.mem.Allocator, spec: ir.CommandSpec, execute_handler: ?*any
             defer vec.deinit();
 
             for (spec.accelerators) |item| {
-                const accel_raw = activateComposable(
-                    a,
-                    "Microsoft.UI.Xaml.Input.KeyboardAccelerator",
-                    &IID_IKeyboardAcceleratorFactory,
-                    IKeyboardAcceleratorFactory_Vtbl,
-                ) catch continue;
+                const accel_raw = createAccelerator(a, item) catch continue;
                 var accel = queryInterface(accel_raw, &IID_IKeyboardAccelerator, IKeyboardAccelerator_Vtbl) catch {
                     comRelease(accel_raw);
                     continue;
                 };
                 defer accel.deinit();
-                _ = accel.vtbl.put_Key(accel.ptr, item.key);
-                _ = accel.vtbl.put_Modifiers(accel.ptr, item.modifiers);
-                _ = accel.vtbl.put_IsEnabled(accel.ptr, item.is_enabled);
                 const hr = vec.vtbl.Append(vec.ptr, accel.ptr);
                 if (abi.hrBits(hr) != abi.S_OK) {
                     comRelease(accel_raw);

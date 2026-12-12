@@ -17,6 +17,8 @@ prop-order-inherit Microsoft.UI.Xaml.Controls.IContentControl Content
 prop-order-inherit Microsoft.UI.Xaml.Controls.IContentDialog SecondaryButtonCommandParameter PrimaryButtonCommandParameter CloseButtonCommandParameter
 prop-order-inherit Microsoft.UI.Xaml.Controls.IControl IsFocusEngaged IsFocusEngagementEnabled TabNavigation
 prop-order-inherit Microsoft.UI.Xaml.Controls.IFontIcon MirroredWhenRightToLeft
+font-family-prop-inherit Microsoft.UI.Xaml.Controls.IFontIcon FontFamily
+struct-prop-inherit Microsoft.UI.Xaml.Controls.IFontIcon FontWeight
 prop-order-inherit Microsoft.UI.Xaml.Controls.IInfoBar Content CloseButtonCommandParameter
 prop-order-inherit Microsoft.UI.Xaml.Controls.IItemContainer IsSelected
 prop-order-inherit Microsoft.UI.Xaml.Controls.IItemsControl DisplayMemberPath
@@ -144,7 +146,6 @@ prop-order MapElementsLayer 0:Microsoft.UI.Xaml.Controls.IMapElementsLayer.MapEl
 shape-override SelectorBar Microsoft.UI.Xaml.Controls.ISelectorBar.SelectedItem content
 shape-override ToggleButton Microsoft.UI.Xaml.Controls.Primitives.IToggleButton.IsChecked flag
 shape-override SplitButton Microsoft.UI.Xaml.Controls.ISplitButton.Flyout content
-shape-override SplitButton Microsoft.UI.Xaml.Controls.ISplitButton.Command content
 shape-override ItemsRepeater Microsoft.UI.Xaml.Controls.IItemsRepeater.ItemTemplate text
 shape-override ToolTip Microsoft.UI.Xaml.Controls.IToolTip.PlacementRect content
 shape-override AnnotatedScrollBar Microsoft.UI.Xaml.Controls.IAnnotatedScrollBar.Labels content
@@ -181,7 +182,7 @@ template-prop-inherit Microsoft.UI.Xaml.Controls.IPivot HeaderTemplate LeftHeade
 template-prop-inherit Microsoft.UI.Xaml.Controls.IRadioButtons HeaderTemplate
 template-prop-inherit Microsoft.UI.Xaml.Controls.ITabView TabItemTemplate TabStripFooterTemplate TabStripHeaderTemplate
 template-prop-inherit Microsoft.UI.Xaml.Controls.IAnnotatedScrollBar DetailLabelTemplate
-template-prop-inherit Microsoft.UI.Xaml.Controls.IItemsControl ItemsPanel ItemTemplate ItemContainerTransitions
+template-prop-inherit Microsoft.UI.Xaml.Controls.IItemsControl ItemsPanel ItemTemplate ItemContainerTransitions ItemContainerStyle
 template-prop-inherit Microsoft.UI.Xaml.Controls.IInfoBar ContentTemplate CloseButtonStyle
 template-prop-inherit Microsoft.UI.Xaml.Controls.IPanel BackgroundTransition ChildrenTransitions
 template-prop-inherit Microsoft.UI.Xaml.Controls.IBorder BackgroundTransition ChildTransitions
@@ -213,8 +214,11 @@ icon-prop-inherit Microsoft.UI.Xaml.Controls.ISelectorBarItem Icon
 icon-source-prop-inherit Microsoft.UI.Xaml.Controls.IInfoBadge IconSource
 icon-source-prop-inherit Microsoft.UI.Xaml.Controls.IInfoBar IconSource
 icon-source-prop-inherit Microsoft.UI.Xaml.Controls.ITitleBar IconSource
+icon-source-prop-inherit Microsoft.UI.Xaml.Controls.ITeachingTip IconSource
 icon-source-prop-inherit Microsoft.UI.Xaml.Input.IXamlUICommand IconSource
 template-prop-inherit Microsoft.UI.Xaml.Shapes.IShape StrokeDashArray
+template-prop-inherit Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase2 SystemBackdrop
+template-prop-inherit Microsoft.UI.Xaml.Media.IGeometry Transform
 element-ref-prop-inherit Microsoft.UI.Xaml.Controls.Primitives.IFlyoutBase XamlRoot OverlayInputPassThroughElement
 element-ref-prop-inherit Microsoft.UI.Xaml.Controls.ISemanticZoomInformation SemanticZoomOwner
 element-ref-prop-inherit Microsoft.UI.Xaml.Controls.IItemsRepeater2 ItemTransitionProvider
@@ -223,5 +227,13 @@ element-ref-prop-inherit Microsoft.UI.Xaml.Controls.IMediaPlayerElement PosterSo
 element-ref-prop-inherit Microsoft.UI.Xaml.Controls.IRatingControl ItemInfo
 element-ref-prop-inherit Microsoft.UI.Xaml.Controls.IRichTextBlock OverflowContentTarget SelectionFlyout
 element-ref-prop-inherit Microsoft.UI.Xaml.Controls.IItemContainer Child
+element-ref-prop-inherit Microsoft.UI.Xaml.Controls.ITeachingTip Target
 element-ref-prop-inherit Microsoft.UI.Xaml.Controls.IToolTip PlacementTarget
 root-template-prop-inherit Microsoft.UI.Xaml.Controls.IControl Template
+selector-prop-inherit Microsoft.UI.Xaml.Controls.IContentPresenter ContentTemplateSelector
+selector-prop-inherit Microsoft.UI.Xaml.Controls.IContentControl ContentTemplateSelector
+selector-prop-inherit Microsoft.UI.Xaml.Controls.IItemsControl ItemTemplateSelector
+selector-prop-inherit Microsoft.UI.Xaml.Controls.IExpander HeaderTemplateSelector
+selector-prop-inherit Microsoft.UI.Xaml.Controls.INavigationView MenuItemTemplateSelector
+selector-prop-inherit Microsoft.UI.Xaml.Controls.ITabView TabItemTemplateSelector
+selector-prop-inherit Microsoft.UI.Xaml.Controls.ITreeView2 ItemTemplateSelector

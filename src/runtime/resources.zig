@@ -97,6 +97,9 @@ pub fn install(allocator: std.mem.Allocator, application: *anyopaque) !void {
 
     try appendToApplicationResources(application, resources_obj);
     log.status("resources: XamlControlsResources merged\n", .{});
+
+    try mergeXaml(allocator, application, @embedFile("generated_default_styles.xaml"));
+    log.status("resources: runtime-missing default styles merged\n", .{});
 }
 
 pub fn mergeXaml(allocator: std.mem.Allocator, application: *anyopaque, xaml: []const u8) !void {

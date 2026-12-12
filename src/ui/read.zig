@@ -154,12 +154,12 @@ pub fn richEditMathOf(sender: ?*anyopaque, buf: []u8, truncated: ?*bool) usize {
     const doc_obj = raw_doc orelse return 0;
     var doc = abi.ComPtr(gen.ITextDocument_Vtbl).init(doc_obj, abi.currentThreadId());
     defer doc.deinit();
-    var raw4: *anyopaque = undefined;
-    abi.check(doc.vtbl.base.base.QueryInterface(doc.ptr, &gen.IID_ITextDocument4, &raw4)) catch return 0;
-    var doc4 = abi.ComPtr(gen.ITextDocument4_Vtbl).init(raw4, abi.currentThreadId());
-    defer doc4.deinit();
+    var raw2: *anyopaque = undefined;
+    abi.check(doc.vtbl.base.base.QueryInterface(doc.ptr, &gen.IID_ITextDocument2, &raw2)) catch return 0;
+    var doc2 = abi.ComPtr(gen.ITextDocument2_Vtbl).init(raw2, abi.currentThreadId());
+    defer doc2.deinit();
     var out_hs: ?abi.HSTRING = null;
-    abi.check(doc4.vtbl.GetMath(doc4.ptr, @ptrCast(&out_hs))) catch return 0;
+    abi.check(doc2.vtbl.GetMathML(doc2.ptr, @ptrCast(&out_hs))) catch return 0;
     var hs = hstring.HString{ .handle = out_hs orelse return 0 };
     defer hs.deinit();
     const wide = hs.wide() orelse return 0;
@@ -167,7 +167,7 @@ pub fn richEditMathOf(sender: ?*anyopaque, buf: []u8, truncated: ?*bool) usize {
     return hstring.utf16ToUtf8Buf(buf, wide);
 }
 
-test "richEditMathOf links: ITextDocument4 QI path compiles under real reference" {
+test "richEditMathOf links: ITextDocument2 QI path compiles under real reference" {
     const f = richEditMathOf;
     try std.testing.expect(@intFromPtr(&f) != 0);
 }
@@ -351,16 +351,51 @@ test "scalar readers snapshot values and soft-skip null/foreign senders (negativ
     const Sv = extern struct {
         vtbl: *const gen.IScrollView_Vtbl,
         offset: f64,
+        viewport_width: f64,
+        viewport_height: f64,
+        scrollable_width: f64,
+        scrollable_height: f64,
         fn get(p: *anyopaque, out: *f64) callconv(.winapi) abi.HRESULT {
             const self: *@This() = @ptrCast(@alignCast(p));
             out.* = self.offset;
+            return abi.hrFromBits(abi.S_OK);
+        }
+        fn getViewportWidth(p: *anyopaque, out: *f64) callconv(.winapi) abi.HRESULT {
+            const self: *@This() = @ptrCast(@alignCast(p));
+            out.* = self.viewport_width;
+            return abi.hrFromBits(abi.S_OK);
+        }
+        fn getViewportHeight(p: *anyopaque, out: *f64) callconv(.winapi) abi.HRESULT {
+            const self: *@This() = @ptrCast(@alignCast(p));
+            out.* = self.viewport_height;
+            return abi.hrFromBits(abi.S_OK);
+        }
+        fn getScrollableWidth(p: *anyopaque, out: *f64) callconv(.winapi) abi.HRESULT {
+            const self: *@This() = @ptrCast(@alignCast(p));
+            out.* = self.scrollable_width;
+            return abi.hrFromBits(abi.S_OK);
+        }
+        fn getScrollableHeight(p: *anyopaque, out: *f64) callconv(.winapi) abi.HRESULT {
+            const self: *@This() = @ptrCast(@alignCast(p));
+            out.* = self.scrollable_height;
             return abi.hrFromBits(abi.S_OK);
         }
     };
     var sv_vtbl: gen.IScrollView_Vtbl = undefined;
     sv_vtbl.base = base_inspectable;
     sv_vtbl.get_HorizontalOffset = Sv.get;
-    var sv: Sv = .{ .vtbl = &sv_vtbl, .offset = 128.25 };
+    sv_vtbl.get_ViewportWidth = Sv.getViewportWidth;
+    sv_vtbl.get_ViewportHeight = Sv.getViewportHeight;
+    sv_vtbl.get_ScrollableWidth = Sv.getScrollableWidth;
+    sv_vtbl.get_ScrollableHeight = Sv.getScrollableHeight;
+    var sv: Sv = .{
+        .vtbl = &sv_vtbl,
+        .offset = 128.25,
+        .viewport_width = 640.0,
+        .viewport_height = 480.0,
+        .scrollable_width = 1024.0,
+        .scrollable_height = 768.0,
+    };
 
     const Sz = extern struct {
         vtbl: *const gen.IScrollViewer_Vtbl,
@@ -420,6 +455,10 @@ test "scalar readers snapshot values and soft-skip null/foreign senders (negativ
 
     try std.testing.expectEqual(@as(f64, 0), actualWidthOf(null));
     try std.testing.expectEqual(@as(f64, 0), scrollViewHorizontalOffsetOf(@ptrCast(&r_foreign)));
+    try std.testing.expectEqual(@as(f64, 0), scrollViewViewportWidthOf(@ptrCast(&r_foreign)));
+    try std.testing.expectEqual(@as(f64, 0), scrollViewViewportHeightOf(@ptrCast(&r_foreign)));
+    try std.testing.expectEqual(@as(f64, 0), scrollViewScrollableWidthOf(@ptrCast(&r_foreign)));
+    try std.testing.expectEqual(@as(f64, 0), scrollViewScrollableHeightOf(@ptrCast(&r_foreign)));
     try std.testing.expectEqual(@as(f32, 0), scrollViewerMinZoomFactorOf(@ptrCast(&r_foreign)));
     try std.testing.expectEqual(@as(f32, 0), scrollViewerMaxZoomFactorOf(null));
     try std.testing.expect(scrollViewerIsIntermediateOf(null) == null);
@@ -427,6 +466,10 @@ test "scalar readers snapshot values and soft-skip null/foreign senders (negativ
 
     try std.testing.expectEqual(@as(f64, 360.5), actualWidthOf(@ptrCast(&r_fe)));
     try std.testing.expectEqual(@as(f64, 128.25), scrollViewHorizontalOffsetOf(@ptrCast(&r_sv)));
+    try std.testing.expectEqual(@as(f64, 640.0), scrollViewViewportWidthOf(@ptrCast(&r_sv)));
+    try std.testing.expectEqual(@as(f64, 480.0), scrollViewViewportHeightOf(@ptrCast(&r_sv)));
+    try std.testing.expectEqual(@as(f64, 1024.0), scrollViewScrollableWidthOf(@ptrCast(&r_sv)));
+    try std.testing.expectEqual(@as(f64, 768.0), scrollViewScrollableHeightOf(@ptrCast(&r_sv)));
     try std.testing.expectEqual(@as(f32, 0.5), scrollViewerMinZoomFactorOf(@ptrCast(&r_sz_min)));
     try std.testing.expectEqual(@as(f32, 4.0), scrollViewerMaxZoomFactorOf(@ptrCast(&r_sz_max)));
     try std.testing.expectEqual(@as(?bool, true), scrollViewerIsIntermediateOf(@ptrCast(&r_args)));
@@ -465,6 +508,54 @@ pub fn scrollViewHorizontalOffsetOf(sender: ?*anyopaque) f64 {
     defer sv.deinit();
     var v: f64 = 0;
     abi.check(sv.vtbl.get_HorizontalOffset(sv.ptr, &v)) catch return 0;
+    return v;
+}
+
+pub fn scrollViewViewportWidthOf(sender: ?*anyopaque) f64 {
+    const obj = sender orelse return 0;
+    const base = abi.ComPtr(abi.IInspectable_Vtbl).init(obj, abi.currentThreadId());
+    var raw: *anyopaque = undefined;
+    abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_IScrollView, &raw)) catch return 0;
+    var sv = abi.ComPtr(gen.IScrollView_Vtbl).init(raw, abi.currentThreadId());
+    defer sv.deinit();
+    var v: f64 = 0;
+    abi.check(sv.vtbl.get_ViewportWidth(sv.ptr, &v)) catch return 0;
+    return v;
+}
+
+pub fn scrollViewViewportHeightOf(sender: ?*anyopaque) f64 {
+    const obj = sender orelse return 0;
+    const base = abi.ComPtr(abi.IInspectable_Vtbl).init(obj, abi.currentThreadId());
+    var raw: *anyopaque = undefined;
+    abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_IScrollView, &raw)) catch return 0;
+    var sv = abi.ComPtr(gen.IScrollView_Vtbl).init(raw, abi.currentThreadId());
+    defer sv.deinit();
+    var v: f64 = 0;
+    abi.check(sv.vtbl.get_ViewportHeight(sv.ptr, &v)) catch return 0;
+    return v;
+}
+
+pub fn scrollViewScrollableWidthOf(sender: ?*anyopaque) f64 {
+    const obj = sender orelse return 0;
+    const base = abi.ComPtr(abi.IInspectable_Vtbl).init(obj, abi.currentThreadId());
+    var raw: *anyopaque = undefined;
+    abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_IScrollView, &raw)) catch return 0;
+    var sv = abi.ComPtr(gen.IScrollView_Vtbl).init(raw, abi.currentThreadId());
+    defer sv.deinit();
+    var v: f64 = 0;
+    abi.check(sv.vtbl.get_ScrollableWidth(sv.ptr, &v)) catch return 0;
+    return v;
+}
+
+pub fn scrollViewScrollableHeightOf(sender: ?*anyopaque) f64 {
+    const obj = sender orelse return 0;
+    const base = abi.ComPtr(abi.IInspectable_Vtbl).init(obj, abi.currentThreadId());
+    var raw: *anyopaque = undefined;
+    abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_IScrollView, &raw)) catch return 0;
+    var sv = abi.ComPtr(gen.IScrollView_Vtbl).init(raw, abi.currentThreadId());
+    defer sv.deinit();
+    var v: f64 = 0;
+    abi.check(sv.vtbl.get_ScrollableHeight(sv.ptr, &v)) catch return 0;
     return v;
 }
 
@@ -555,6 +646,16 @@ pub fn itemsRepeaterPreparedIndexOf(args: ?*anyopaque) i32 {
 pub fn valueOf(sender: ?*anyopaque) f64 {
     const obj = sender orelse return 0;
     const base = abi.ComPtr(abi.IInspectable_Vtbl).init(obj, abi.currentThreadId());
+    // NumberBox exposes Value on INumberBox (not IRangeBase). Read that first,
+    // otherwise the spin buttons reset to minimum instead of stepping from the
+    // currently displayed value.
+    var nb_raw: *anyopaque = undefined;
+    if (abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_INumberBox, &nb_raw))) |_| {
+        var nb = abi.ComPtr(gen.INumberBox_Vtbl).init(nb_raw, abi.currentThreadId());
+        defer nb.deinit();
+        var nv: f64 = 0;
+        if (abi.check(nb.vtbl.get_Value(nb.ptr, &nv))) |_| return nv else |_| {}
+    } else |_| {}
     var raw: *anyopaque = undefined;
     abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_IRangeBase, &raw)) catch return 0;
     var rb = abi.ComPtr(gen.IRangeBase_Vtbl).init(raw, abi.currentThreadId());
@@ -1095,6 +1196,44 @@ pub fn listViewSelectedIndexOf(sender: ?*anyopaque) ?i32 {
     var idx: i32 = -1;
     abi.check(sel.vtbl.get_SelectedIndex(sel.ptr, &idx)) catch return null;
     return idx;
+}
+
+const IVectorViewIInspectable_Vtbl = extern struct {
+    base: abi.IInspectable_Vtbl,
+    GetAt: *const fn (*anyopaque, u32, *?*anyopaque) callconv(.winapi) abi.HRESULT,
+    get_Size: *const fn (*anyopaque, *u32) callconv(.winapi) abi.HRESULT,
+    IndexOf: *const fn (*anyopaque, ?*anyopaque, *u32, *bool) callconv(.winapi) abi.HRESULT,
+    GetMany: *const fn (*anyopaque, u32, u32, [*]?*anyopaque, *u32) callconv(.winapi) abi.HRESULT,
+};
+const IID_IVectorView_IInspectable = abi.Guid.initString("a6487363-b074-5c60-ab16-866dce4ee54d");
+
+pub fn itemsViewSelectedItemsCountOf(sender: ?*anyopaque) ?u32 {
+    const obj = sender orelse return null;
+    var base = abi.ComPtr(abi.IInspectable_Vtbl).init(obj, abi.currentThreadId());
+    var iv_raw: *anyopaque = undefined;
+    abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_IItemsView, &iv_raw)) catch return null;
+    var iv = abi.ComPtr(gen.IItemsView_Vtbl).init(iv_raw, abi.currentThreadId());
+    defer iv.deinit();
+    var selected_raw: ?*anyopaque = null;
+    abi.check(iv.vtbl.get_SelectedItems(iv.ptr, &selected_raw)) catch return null;
+    const selected_obj = selected_raw orelse return null;
+    var selected = abi.ComPtr(abi.IInspectable_Vtbl).init(selected_obj, abi.currentThreadId());
+    defer selected.deinit();
+    var vec_raw: *anyopaque = undefined;
+    if (abi.check(selected.vtbl.base.QueryInterface(selected.ptr, &collections.IID_IVector_IInspectable, &vec_raw))) |_| {
+        var vec = abi.ComPtr(collections.IVector_Vtbl).init(vec_raw, abi.currentThreadId());
+        defer vec.deinit();
+        var count: u32 = 0;
+        abi.check(vec.vtbl.get_Size(vec.ptr, &count)) catch return null;
+        return count;
+    } else |_| {}
+    var view_raw: *anyopaque = undefined;
+    abi.check(selected.vtbl.base.QueryInterface(selected.ptr, &IID_IVectorView_IInspectable, &view_raw)) catch return null;
+    var view = abi.ComPtr(IVectorViewIInspectable_Vtbl).init(view_raw, abi.currentThreadId());
+    defer view.deinit();
+    var count: u32 = 0;
+    abi.check(view.vtbl.get_Size(view.ptr, &count)) catch return null;
+    return count;
 }
 
 pub fn listViewSelectedItemsCountOf(sender: ?*anyopaque) ?u32 {

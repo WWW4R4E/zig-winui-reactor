@@ -13,6 +13,11 @@ const HandlerRef = ir.HandlerRef;
 pub const ToolTipAttach = ir.ToolTipAttach;
 pub const ShadowAttach = ir.ShadowAttach;
 pub const ToolTipPlacement = ir.ToolTipPlacement;
+pub const RichInlineSpec = ir.RichInlineSpec;
+pub const RichParagraphSpec = ir.RichParagraphSpec;
+pub const RichRunSpec = ir.RichRunSpec;
+pub const RichLinkSpec = ir.RichLinkSpec;
+pub const RichInlineImageSpec = ir.RichInlineImageSpec;
 pub const SwipeItemSpec = ir.SwipeItemSpec;
 pub const SwipeItemsSpec = ir.SwipeItemsSpec;
 pub const GradientSpec = ir.GradientSpec;
@@ -341,6 +346,12 @@ pub const LiveSetting = enum(i32) {
     assertive = 2,
 };
 
+pub const DragRegion = enum(i32) {
+    auto = 0,
+    on = 1,
+    off = 2,
+};
+
 pub const AutomationControlType = enum(i32) {
     button = 0,
     calendar = 1,
@@ -493,11 +504,14 @@ pub const Style = struct {
     canvas_top: ?f64 = null,
     canvas_z_index: ?i32 = null,
     relative_right_of: ?[]const u8 = null,
+    relative_left_of: ?[]const u8 = null,
     relative_below: ?[]const u8 = null,
     relative_align_right_with_panel: ?bool = null,
     relative_align_left_with_panel: ?bool = null,
     relative_align_top_with_panel: ?bool = null,
     relative_align_horizontal_center_with: ?[]const u8 = null,
+    relative_align_left_with: ?[]const u8 = null,
+    relative_align_vertical_center_with: ?[]const u8 = null,
     element_name: ?[]const u8 = null,
     wrap_grid_row_span: ?i32 = null,
     wrap_grid_column_span: ?i32 = null,
@@ -519,8 +533,10 @@ pub const Style = struct {
     heading_level: ?i32 = null,
     automation_name: ?[]const u8 = null,
     tool_tip_object: ?ToolTipAttach = null,
+    rich_inline: ?RichInlineSpec = null,
     shadow: ?ShadowAttach = null,
     context_flyout: ?[]const ir.MenuItemSpec = null,
+    share_menu: ?bool = null,
     labeled_by_ref: ?*ir.RefSlot = null,
     overflow_target_ref: ?*ir.RefSlot = null,
     access_key: ?[]const u8 = null,
@@ -531,6 +547,7 @@ pub const Style = struct {
     position_in_set: ?i32 = null,
     size_of_set: ?i32 = null,
     automation_control_type: ?AutomationControlType = null,
+    drag_region: ?DragRegion = null,
     localized_control_type: ?[]const u8 = null,
     live_setting: ?LiveSetting = null,
     automation_id: ?[]const u8 = null,
@@ -641,6 +658,16 @@ pub const CommandSpec = struct {
     on_execute: ?Action = null,
 };
 
+pub const SelectorRule = struct {
+    token: []const u8,
+    template: []const u8,
+};
+
+pub const SelectorSpec = struct {
+    rules: []const SelectorRule = &.{},
+    default_template: ?[]const u8 = null,
+};
+
 pub const ComboBoxConfig = struct {
     header: ?[]const u8 = null,
     placeholder_text: ?[]const u8 = null,
@@ -712,6 +739,7 @@ pub const View = union(enum) {
         props: []const ir.GeneratedProp = &.{},
         children: []const GeneratedChild = &.{},
         events: []const GeneratedEvent = &.{},
+        flyout: ?*const View = null,
     };
 
     pub const GeneratedEvent = struct {
@@ -917,6 +945,10 @@ pub const View = union(enum) {
         return self.styled(.{ .tool_tip_object = spec });
     }
 
+    pub fn withRichInline(self: View, spec: RichInlineSpec) View {
+        return self.styled(.{ .rich_inline = spec });
+    }
+
     pub fn withShadow(self: View, spec: ShadowAttach) View {
         return self.styled(.{ .shadow = spec });
     }
@@ -966,6 +998,10 @@ pub const View = union(enum) {
         return self.styled(.{ .relative_right_of = name });
     }
 
+    pub fn leftOf(self: View, name: []const u8) View {
+        return self.styled(.{ .relative_left_of = name });
+    }
+
     pub fn below(self: View, name: []const u8) View {
         return self.styled(.{ .relative_below = name });
     }
@@ -984,6 +1020,14 @@ pub const View = union(enum) {
 
     pub fn alignHorizontalCenterWith(self: View, name: []const u8) View {
         return self.styled(.{ .relative_align_horizontal_center_with = name });
+    }
+
+    pub fn alignLeftWith(self: View, name: []const u8) View {
+        return self.styled(.{ .relative_align_left_with = name });
+    }
+
+    pub fn alignVerticalCenterWith(self: View, name: []const u8) View {
+        return self.styled(.{ .relative_align_vertical_center_with = name });
     }
 
     pub fn rowSpan(self: View, n: i32) View {
@@ -1121,6 +1165,15 @@ pub fn toIRCommand(a: std.mem.Allocator, spec: CommandSpec) ir.CommandSpec {
         .accelerators = accels,
         .on_execute = if (spec.on_execute) |act| toHandlerRef(act) else null,
     };
+}
+
+pub fn toIRSelector(a: std.mem.Allocator, spec: SelectorSpec) ir.SelectorSpec {
+    var rules: []ir.SelectorRule = &.{};
+    if (spec.rules.len != 0) {
+        rules = a.alloc(ir.SelectorRule, spec.rules.len) catch &.{};
+        for (spec.rules, 0..) |r, i| rules[i] = .{ .token = r.token, .template = r.template };
+    }
+    return .{ .rules = rules, .default_template = spec.default_template };
 }
 
 test "View.kind maps nodes to ObjectKind" {
@@ -1279,6 +1332,23 @@ test "styled is an incremental patch: chained calls preserve both fields" {
     try std.testing.expectEqual(@as(?f64, 10), placed.text.style.canvas_left);
     try std.testing.expectEqual(@as(?f64, 20), placed.text.style.canvas_top);
     try std.testing.expectEqual(@as(?i32, null), placed.text.style.canvas_z_index);
+}
+
+test "alignVerticalCenterWith sets the RelativePanel attach target" {
+    const t: View = .{ .text = .{ .value = "hi" } };
+    const placed = t.alignHorizontalCenterWith("H").alignVerticalCenterWith("V");
+    try std.testing.expectEqualStrings("H", placed.text.style.relative_align_horizontal_center_with.?);
+    try std.testing.expectEqualStrings("V", placed.text.style.relative_align_vertical_center_with.?);
+    try std.testing.expect(t.text.style.relative_align_vertical_center_with == null);
+}
+
+test "leftOf / alignLeftWith set the RelativePanel attach targets" {
+    const t: View = .{ .text = .{ .value = "hi" } };
+    const placed = t.leftOf("italicButton").alignLeftWith("editor");
+    try std.testing.expectEqualStrings("italicButton", placed.text.style.relative_left_of.?);
+    try std.testing.expectEqualStrings("editor", placed.text.style.relative_align_left_with.?);
+    try std.testing.expect(t.text.style.relative_left_of == null);
+    try std.testing.expect(t.text.style.relative_align_left_with == null);
 }
 
 test "styledReplace keeps the old full-replace semantics (escape hatch)" {

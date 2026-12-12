@@ -138,6 +138,11 @@ const GradientStopSpec = view_mod.GradientStopSpec;
 pub const ToolTipAttach = view_mod.ToolTipAttach;
 pub const ShadowAttach = view_mod.ShadowAttach;
 pub const ToolTipPlacement = view_mod.ToolTipPlacement;
+pub const RichInlineSpec = view_mod.RichInlineSpec;
+pub const RichParagraphSpec = view_mod.RichParagraphSpec;
+pub const RichRunSpec = view_mod.RichRunSpec;
+pub const RichLinkSpec = view_mod.RichLinkSpec;
+pub const RichInlineImageSpec = view_mod.RichInlineImageSpec;
 const View = view_mod.View;
 const Key = view_mod.Key;
 const EventRole = view_mod.EventRole;
@@ -157,6 +162,7 @@ pub const TitleBarConfig = struct {
     pane_toggle_visible: ?bool = null,
     pane_toggle_action: ?Action = null,
     height_option: ?window_mod.Window.TitleBarHeight = null,
+    auto_refresh_drag_regions: ?bool = null,
     navigation: ?ir.NavChrome = null,
     content: ?View = null,
     left_header: ?View = null,
@@ -1580,6 +1586,21 @@ pub fn ViewCtx(comptime Msg: type) type {
         pub fn toolTipAttach(self: *Self, v: View, spec: ToolTipAttach) View {
             _ = self;
             return v.withToolTip(spec);
+        }
+
+        pub fn richInlineAttach(self: *Self, v: View, spec: RichInlineSpec) View {
+            _ = self;
+            return v.withRichInline(spec);
+        }
+
+        pub fn richLink(self: *Self, uri: []const u8, action: Action) RichLinkSpec {
+            _ = self;
+            return .{ .uri = uri, .click = .{ .ctx = action.ctx, .invoke = action.invoke } };
+        }
+
+        pub fn contextFlyoutAttach(self: *Self, v: View, items: []const ir.MenuItemSpec) View {
+            _ = self;
+            return v.withContextFlyout(items);
         }
 
         pub fn themeShadowAttach(self: *Self, v: View, spec: ShadowAttach) View {
@@ -3103,13 +3124,23 @@ pub fn ViewCtx(comptime Msg: type) type {
             const back_visible = cfg.back_button_visible orelse (nav_can_back orelse false);
             const back_enabled = cfg.back_button_enabled orelse (nav_can_back orelse true);
             const pane_toggle = cfg.pane_toggle_visible orelse false;
-            var v = self.generatedNode(key, gen_controls.Desc.title_bar, &.{
-                .{ .slot = gen_controls.Prop.title_bar.title, .value = .{ .text = cfg.title } },
-                .{ .slot = gen_controls.Prop.title_bar.subtitle, .value = .{ .text = cfg.subtitle } },
-                .{ .slot = gen_controls.Prop.title_bar.is_back_button_visible, .value = .{ .flag = @intFromBool(back_visible) } },
-                .{ .slot = gen_controls.Prop.title_bar.is_back_button_enabled, .value = .{ .flag = @intFromBool(back_enabled) } },
-                .{ .slot = gen_controls.Prop.title_bar.is_pane_toggle_button_visible, .value = .{ .flag = @intFromBool(pane_toggle) } },
-            }, kids[0..n]);
+            var props: [6]ir.GeneratedProp = undefined;
+            var pn: usize = 0;
+            props[pn] = .{ .slot = gen_controls.Prop.title_bar.title, .value = .{ .text = cfg.title } };
+            pn += 1;
+            props[pn] = .{ .slot = gen_controls.Prop.title_bar.subtitle, .value = .{ .text = cfg.subtitle } };
+            pn += 1;
+            props[pn] = .{ .slot = gen_controls.Prop.title_bar.is_back_button_visible, .value = .{ .flag = @intFromBool(back_visible) } };
+            pn += 1;
+            props[pn] = .{ .slot = gen_controls.Prop.title_bar.is_back_button_enabled, .value = .{ .flag = @intFromBool(back_enabled) } };
+            pn += 1;
+            props[pn] = .{ .slot = gen_controls.Prop.title_bar.is_pane_toggle_button_visible, .value = .{ .flag = @intFromBool(pane_toggle) } };
+            pn += 1;
+            if (cfg.auto_refresh_drag_regions) |refresh| {
+                props[pn] = .{ .slot = gen_controls.Prop.title_bar.auto_refresh_drag_regions, .value = .{ .flag = @intFromBool(refresh) } };
+                pn += 1;
+            }
+            var v = self.generatedNode(key, gen_controls.Desc.title_bar, props[0..pn], kids[0..n]);
             var evs_buf: [2]View.GeneratedEvent = undefined;
             var en: usize = 0;
             if (back_action) |a| {

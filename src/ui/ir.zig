@@ -163,6 +163,7 @@ pub const PropertyId = enum {
     items_host_builder,
     full_description,
     tool_tip_object,
+    rich_inline,
     shadow,
     labeled_by_ref,
     access_key,
@@ -172,9 +173,12 @@ pub const PropertyId = enum {
     is_direction_reversed,
     element_name,
     relative_right_of,
+    relative_left_of,
     relative_below,
     relative_align_right_with_panel,
     relative_align_horizontal_center_with,
+    relative_align_left_with,
+    relative_align_vertical_center_with,
     wrap_grid_row_span,
     wrap_grid_column_span,
     help_text,
@@ -182,6 +186,7 @@ pub const PropertyId = enum {
     position_in_set,
     size_of_set,
     automation_control_type,
+    drag_region,
     localized_control_type,
     live_setting,
     can_drag_items,
@@ -198,6 +203,7 @@ pub const PropertyId = enum {
     list_view_sticky_group_headers,
     list_view_item_container_style,
     context_flyout,
+    share_menu,
     overflow_target_ref,
     semantic_zoom_views,
     image_nine_grid,
@@ -282,6 +288,38 @@ pub const ToolTipAttach = struct {
     full_description: ?[]const u8 = null,
 };
 
+pub const RichInlineImageSpec = struct {
+    uri: []const u8,
+    width: f64 = 0,
+    height: f64 = 0,
+};
+
+pub const RichLinkSpec = struct {
+    uri: []const u8,
+    underline_style: i32 = 1,
+    click: ?HandlerRef = null,
+};
+
+pub const RichRunSpec = struct {
+    text: []const u8,
+    bold: bool = false,
+    semi_bold: bool = false,
+    italic: bool = false,
+    underline: bool = false,
+    font_family: ?[]const u8 = null,
+    link: ?RichLinkSpec = null,
+    image: ?RichInlineImageSpec = null,
+};
+
+pub const RichParagraphSpec = struct {
+    runs: []const RichRunSpec = &.{},
+    margin: ?[4]f32 = null,
+};
+
+pub const RichInlineSpec = struct {
+    paragraphs: []const RichParagraphSpec = &.{},
+};
+
 pub const ShadowAttach = struct {
     receivers: []const *RefSlot = &.{},
     translation: f64 = 0,
@@ -363,6 +401,7 @@ pub const Value = union(enum) {
     clip_rect: [4]f64,
     rect: [4]f64,
     tool_tip: ToolTipAttach,
+    rich_inline: RichInlineSpec,
     shadow: ShadowAttach,
     ref_slot: *RefSlot,
     opt_bool: ?bool,
@@ -386,9 +425,11 @@ pub const Value = union(enum) {
     semantic_zoom_views: SemanticZoomViews,
     tab_strip: TabStripSlot,
     command_object: CommandSpec,
+    command_accelerators: []const KeyboardAcceleratorData,
     icon_element: NavIconSpec,
     swipe_items: SwipeItemsSpec,
     gradient: GradientSpec,
+    selector: SelectorSpec,
 };
 
 pub const GeneratedProp = struct {
@@ -434,6 +475,32 @@ pub fn hashGeneratedValue(v: Value) u64 {
                 for (r) |x| h = mixHash(h, @bitCast(x));
             } else h = mixHash(h, 0x0F0F_0F0F_F0F0_F0F0);
             h = mixHash(h, if (t.full_description) |fd| std.hash.Wyhash.hash(0, fd) else 0xDEAD_0000_BEEF_0000);
+        },
+        .rich_inline => |spec| {
+            h = mixHash(h, 0x5249_4348_0049_4E4C);
+            for (spec.paragraphs) |para| {
+                for (para.runs) |run| {
+                    h = mixHash(h, std.hash.Wyhash.hash(0, run.text));
+                    h = mixHash(h, @as(u64, @intFromBool(run.bold)) |
+                        (@as(u64, @intFromBool(run.semi_bold)) << 1) |
+                        (@as(u64, @intFromBool(run.italic)) << 2) |
+                        (@as(u64, @intFromBool(run.underline)) << 3));
+                    if (run.font_family) |ff| h = mixHash(h, std.hash.Wyhash.hash(0, ff)) else h = mixHash(h, 0x464F_4E54_0000_0000);
+                    if (run.link) |link| {
+                        h = mixHash(h, std.hash.Wyhash.hash(0, link.uri));
+                        h = mixHash(h, @as(u64, @as(u32, @bitCast(link.underline_style))));
+                        h = mixHash(h, if (link.click) |c| @intFromPtr(c.ctx) else 0x434C_4943_4B00_0000);
+                    } else h = mixHash(h, 0x4C49_4E4B_0000_0000);
+                    if (run.image) |img| {
+                        h = mixHash(h, std.hash.Wyhash.hash(0, img.uri));
+                        h = mixHash(h, @bitCast(img.width));
+                        h = mixHash(h, @bitCast(img.height));
+                    } else h = mixHash(h, 0x494D_4147_4500_0000);
+                }
+                if (para.margin) |m| {
+                    for (m) |x| h = mixHash(h, @as(u64, @as(u32, @bitCast(x))));
+                } else h = mixHash(h, 0x4D41_5247_494E_0000);
+            }
         },
         .shadow => |s| {
             for (s.receivers) |r| h = mixHash(h, @intFromPtr(r));
@@ -547,6 +614,14 @@ pub fn hashGeneratedValue(v: Value) u64 {
             h = hashPayloads(h, s.build.payloads);
         },
         .command_object => |s| h = hashCommandSpec(h, s),
+        .command_accelerators => |items| {
+            h = mixHash(h, 0x4143_454C_0000_0000);
+            for (items) |a| {
+                h = mixHash(h, @as(u64, @intCast(a.key)));
+                h = mixHash(h, @as(u64, @intCast(a.modifiers)));
+                h = mixHash(h, @as(u64, @intFromBool(a.is_enabled)));
+            }
+        },
         .icon_element => |s| h = mixHash(h, hashNavIconSpec(s)),
         .swipe_items => |s| {
             h = mixHash(h, 0x5719_0000_5357_4950);
@@ -568,6 +643,14 @@ pub fn hashGeneratedValue(v: Value) u64 {
             }
         },
         .gradient => |g| h = hashGradient(h, g),
+        .selector => |s| {
+            h = mixHash(h, 0x5E1E_C701_0000_0000);
+            for (s.rules) |r| {
+                h = mixHash(h, std.hash.Wyhash.hash(0, r.token));
+                h = mixHash(h, std.hash.Wyhash.hash(0, r.template));
+            }
+            h = mixHash(h, if (s.default_template) |d| std.hash.Wyhash.hash(0, d) else 0xDEF4_0170_DEAD_BEEF);
+        },
     }
     return h;
 }
@@ -1006,6 +1089,8 @@ pub const EventId = enum {
     navigation_view_selection_changed,
     bring_into_view_requested,
     keyboard_accelerator_invoked,
+    xaml_ui_command_execute,
+    teaching_tip_closed,
     tab_view_tab_tear_out_requested,
     tab_view_tab_tear_out_window_requested,
     tab_view_external_torn_out_tabs_dropping,
@@ -1019,6 +1104,8 @@ pub const EventId = enum {
     title_pane_toggle_requested,
     items_repeater_size_changed,
     scroll_viewer_view_changed_intermediate,
+    flyout_opening,
+    tree_view_item_drag_starting,
 };
 
 pub const KeyboardAcceleratorData = struct {
@@ -1037,6 +1124,16 @@ pub const CommandSpec = struct {
     icon: NavIconSpec = .{},
     accelerators: []const KeyboardAcceleratorData = &.{},
     on_execute: ?HandlerRef = null,
+};
+
+pub const SelectorRule = struct {
+    token: []const u8,
+    template: []const u8,
+};
+
+pub const SelectorSpec = struct {
+    rules: []const SelectorRule = &.{},
+    default_template: ?[]const u8 = null,
 };
 
 pub fn validateCommandSpec(spec: CommandSpec) error{InvalidCommandSpec}!void {
@@ -1402,6 +1499,36 @@ test "object-attached tool_tip construction params hash by content" {
     try std.testing.expect(hashGeneratedValue(.{ .tool_tip = changed }) != hashGeneratedValue(a));
 
     try std.testing.expect(hashGeneratedValue(.{ .text = spec.content }) != hashGeneratedValue(a));
+}
+
+test "declarative rich_inline hashes by runs, styles, links, images and margin" {
+    const runs = [_]RichRunSpec{
+        .{ .text = "Hello", .bold = true },
+        .{ .text = "world", .link = .{ .uri = "https://example.com" } },
+    };
+    const paras = [_]RichParagraphSpec{.{ .runs = &runs, .margin = .{ 0, 0, 0, 4 } }};
+    const base = Value{ .rich_inline = .{ .paragraphs = &paras } };
+    const copy = Value{ .rich_inline = .{ .paragraphs = &paras } };
+    try std.testing.expectEqual(hashGeneratedValue(base), hashGeneratedValue(copy));
+
+    const other_runs = [_]RichRunSpec{
+        .{ .text = "Hello", .bold = false },
+        .{ .text = "world", .link = .{ .uri = "https://example.com" } },
+    };
+    const other_paras = [_]RichParagraphSpec{.{ .runs = &other_runs, .margin = .{ 0, 0, 0, 4 } }};
+    try std.testing.expect(hashGeneratedValue(.{ .rich_inline = .{ .paragraphs = &other_paras } }) != hashGeneratedValue(base));
+
+    const other_text = [_]RichRunSpec{
+        .{ .text = "Hello!", .bold = true },
+        .{ .text = "world", .link = .{ .uri = "https://example.com" } },
+    };
+    const text_paras = [_]RichParagraphSpec{.{ .runs = &other_text, .margin = .{ 0, 0, 0, 4 } }};
+    try std.testing.expect(hashGeneratedValue(.{ .rich_inline = .{ .paragraphs = &text_paras } }) != hashGeneratedValue(base));
+
+    const no_margin = [_]RichParagraphSpec{.{ .runs = &runs }};
+    try std.testing.expect(hashGeneratedValue(.{ .rich_inline = .{ .paragraphs = &no_margin } }) != hashGeneratedValue(base));
+
+    try std.testing.expect(hashGeneratedValue(.{ .text = "Hello world" }) != hashGeneratedValue(base));
 }
 
 test "nav badge opacity hashes by content (null distinct from any f64)" {

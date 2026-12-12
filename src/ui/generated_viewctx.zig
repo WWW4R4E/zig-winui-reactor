@@ -141,6 +141,7 @@ pub const AppBarButtonConfig = struct {
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
     icon: ?vm.NavIconSpec = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
@@ -148,7 +149,7 @@ pub const AppBarButtonConfig = struct {
 };
 
 pub fn appBarButton(ctx: anytype, content: View, cfg: AppBarButtonConfig) View {
-    var p: [21]ir.GeneratedProp = undefined;
+    var p: [22]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.label) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.app_bar_button.label, .value = .{ .text = v } };
@@ -220,6 +221,10 @@ pub fn appBarButton(ctx: anytype, content: View, cfg: AppBarButtonConfig) View {
     }
     if (cfg.icon) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.app_bar_button.icon, .value = .{ .icon_element = v } };
+        n += 1;
+    }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.app_bar_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     if (cfg.default_style_resource_uri) |v| {
@@ -326,6 +331,7 @@ pub const ToggleButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
@@ -333,7 +339,7 @@ pub const ToggleButtonConfig = struct {
 };
 
 pub fn toggleButton(ctx: anytype, content: View, cfg: ToggleButtonConfig) View {
-    var p: [17]ir.GeneratedProp = undefined;
+    var p: [18]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.is_checked) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.toggle_button.is_checked, .value = .{ .opt_bool = v } };
@@ -391,6 +397,10 @@ pub fn toggleButton(ctx: anytype, content: View, cfg: ToggleButtonConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.toggle_button.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.toggle_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.toggle_button.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -439,13 +449,14 @@ pub const AppBarToggleButtonConfig = struct {
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
     icon: ?vm.NavIconSpec = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
 };
 
 pub fn appBarToggleButton(ctx: anytype, content: View, cfg: AppBarToggleButtonConfig) View {
-    var p: [23]ir.GeneratedProp = undefined;
+    var p: [24]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.label) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.app_bar_toggle_button.label, .value = .{ .text = v } };
@@ -527,6 +538,10 @@ pub fn appBarToggleButton(ctx: anytype, content: View, cfg: AppBarToggleButtonCo
         p[n] = .{ .slot = gen_ctrl.Prop.app_bar_toggle_button.icon, .value = .{ .icon_element = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.app_bar_toggle_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.app_bar_toggle_button.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -567,19 +582,21 @@ pub const AutoSuggestBoxConfig = struct {
     items_panel: ?[]const u8 = null,
     item_template: ?[]const u8 = null,
     item_container_transitions: ?[]const u8 = null,
+    item_container_style: ?[]const u8 = null,
     tag: ?[]const u8 = null,
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     on_text_changed: ?factories.Click = null,
     on_suggestion_chosen: ?factories.Click = null,
     on_query_submitted: ?factories.Click = null,
 };
 
 pub fn autoSuggestBox(ctx: anytype, cfg: AutoSuggestBoxConfig) View {
-    var p: [26]ir.GeneratedProp = undefined;
+    var p: [28]ir.GeneratedProp = undefined;
     var n: usize = 0;
     {
         const v = cfg.text orelse "";
@@ -664,6 +681,10 @@ pub fn autoSuggestBox(ctx: anytype, cfg: AutoSuggestBoxConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.auto_suggest_box.item_container_transitions, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.item_container_style) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.auto_suggest_box.item_container_style, .value = .{ .text = v } };
+        n += 1;
+    }
     if (cfg.tag) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.auto_suggest_box.tag, .value = .{ .text = v } };
         n += 1;
@@ -686,6 +707,10 @@ pub fn autoSuggestBox(ctx: anytype, cfg: AutoSuggestBoxConfig) View {
     }
     if (cfg.template) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.auto_suggest_box.template, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.item_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.auto_suggest_box.item_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     const kids: []const vm.GeneratedChild = &.{};
@@ -1645,13 +1670,14 @@ pub const CommandBarConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     items: []const vm.MenuItemSpec = &.{},
 };
 
 pub fn commandBar(ctx: anytype, cfg: CommandBarConfig) View {
-    var p: [21]ir.GeneratedProp = undefined;
+    var p: [22]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.default_label_position) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.command_bar.default_label_position, .value = .{ .flag = @backingInt(v) } };
@@ -1725,6 +1751,10 @@ pub fn commandBar(ctx: anytype, cfg: CommandBarConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.command_bar.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.command_bar.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.command_bar.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -1754,13 +1784,15 @@ pub const CommandBarFlyoutConfig = struct {
     light_dismiss_overlay_mode: ?gen_ctrl.LightDismissOverlayMode = null,
     should_constrain_to_root_bounds: ?bool = null,
     placement: ?gen_ctrl.FlyoutPlacementMode = null,
+    system_backdrop: ?[]const u8 = null,
     xaml_root: ?[]const u8 = null,
     overlay_input_pass_through_element: ?[]const u8 = null,
     items: []const vm.MenuItemSpec = &.{},
+    on_opening: ?vm.Action = null,
 };
 
 pub fn commandBarFlyout(ctx: anytype, cfg: CommandBarFlyoutConfig) View {
-    var p: [9]ir.GeneratedProp = undefined;
+    var p: [10]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.show_mode) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.command_bar_flyout.show_mode, .value = .{ .flag = @backingInt(v) } };
@@ -1786,6 +1818,10 @@ pub fn commandBarFlyout(ctx: anytype, cfg: CommandBarFlyoutConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.command_bar_flyout.placement, .value = .{ .flag = @backingInt(v) } };
         n += 1;
     }
+    if (cfg.system_backdrop) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.command_bar_flyout.system_backdrop, .value = .{ .text = v } };
+        n += 1;
+    }
     if (cfg.xaml_root) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.command_bar_flyout.xaml_root, .value = .{ .text = v } };
         n += 1;
@@ -1805,7 +1841,15 @@ pub fn commandBarFlyout(ctx: anytype, cfg: CommandBarFlyoutConfig) View {
         n += 1;
     }
     const kids: []const vm.GeneratedChild = &.{};
-    return ctx.generatedNode(null, gen_ctrl.Desc.command_bar_flyout, p[0..n], kids);
+    var v = ctx.generatedNode(null, gen_ctrl.Desc.command_bar_flyout, p[0..n], kids);
+    var evs: [1]View.GeneratedEvent = undefined;
+    var en: usize = 0;
+    if (cfg.on_opening) |b| {
+        evs[en] = .{ .event = .flyout_opening, .action = b };
+        en += 1;
+    }
+    v = ctx.withEvents(v, evs[0..en]);
+    return v;
 }
 
 pub const ContentDialogConfig = struct {
@@ -1831,12 +1875,13 @@ pub const ContentDialogConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
 };
 
 pub fn contentDialog(ctx: anytype, content: View, cfg: ContentDialogConfig) View {
-    var p: [24]ir.GeneratedProp = undefined;
+    var p: [25]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.title) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.content_dialog.title, .value = .{ .text = v } };
@@ -1926,6 +1971,10 @@ pub fn contentDialog(ctx: anytype, content: View, cfg: ContentDialogConfig) View
         p[n] = .{ .slot = gen_ctrl.Prop.content_dialog.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.content_dialog.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.content_dialog.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -1951,6 +2000,7 @@ pub const ContentPresenterConfig = struct {
     font_style: ?gen_ctrl.FontStyle = null,
     font_stretch: ?gen_ctrl.FontStretch = null,
     font_size: ?f64 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     content: ?[]const u8 = null,
     character_spacing: ?i32 = null,
     background_sizing: ?gen_ctrl.BackgroundSizing = null,
@@ -1961,7 +2011,7 @@ pub const ContentPresenterConfig = struct {
 };
 
 pub fn contentPresenter(ctx: anytype, content: View, cfg: ContentPresenterConfig) View {
-    var p: [19]ir.GeneratedProp = undefined;
+    var p: [20]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.vertical_content_alignment) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.content_presenter.vertical_content_alignment, .value = .{ .flag = @backingInt(v) } };
@@ -2009,6 +2059,10 @@ pub fn contentPresenter(ctx: anytype, content: View, cfg: ContentPresenterConfig
     }
     if (cfg.font_size) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.content_presenter.font_size, .value = .{ .number = v } };
+        n += 1;
+    }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.content_presenter.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     if (cfg.content) |v| {
@@ -2197,13 +2251,14 @@ pub const DropDownButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
 };
 
 pub fn dropDownButton(ctx: anytype, content: View, child_flyout: View, cfg: DropDownButtonConfig) View {
-    var p: [15]ir.GeneratedProp = undefined;
+    var p: [16]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.content) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.drop_down_button.content, .value = .{ .text = v } };
@@ -2253,6 +2308,10 @@ pub fn dropDownButton(ctx: anytype, content: View, child_flyout: View, cfg: Drop
         p[n] = .{ .slot = gen_ctrl.Prop.drop_down_button.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.drop_down_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.drop_down_button.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -2287,12 +2346,14 @@ pub const ExpanderConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    header_template_selector: ?vm.SelectorSpec = null,
 };
 
 pub fn expander(ctx: anytype, header: View, content: View, cfg: ExpanderConfig) View {
-    var p: [15]ir.GeneratedProp = undefined;
+    var p: [17]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.is_expanded) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.expander.is_expanded, .value = .{ .flag = if (v) 1 else 0 } };
@@ -2346,12 +2407,20 @@ pub fn expander(ctx: anytype, header: View, content: View, cfg: ExpanderConfig) 
         p[n] = .{ .slot = gen_ctrl.Prop.expander.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.expander.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.expander.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
     }
     if (cfg.template) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.expander.template, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.header_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.expander.header_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     var kids_buf: [2]vm.GeneratedChild = undefined;
@@ -2372,6 +2441,7 @@ pub const FlipViewConfig = struct {
     tab_navigation: ?gen_ctrl.KeyboardNavigationMode = null,
     display_member_path: ?[]const u8 = null,
     item_container_transitions: ?[]const u8 = null,
+    item_container_style: ?[]const u8 = null,
     selected_value_path: ?[]const u8 = null,
     selected_value: ?[]const u8 = null,
     selected_item: ?[]const u8 = null,
@@ -2382,10 +2452,11 @@ pub const FlipViewConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
 };
 
 pub fn flipView(ctx: anytype, cfg: FlipViewConfig) View {
-    var p: [19]ir.GeneratedProp = undefined;
+    var p: [21]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.use_touch_animations_for_all_navigation) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.flip_view.use_touch_animations_for_all_navigation, .value = .{ .flag = if (v) 1 else 0 } };
@@ -2424,6 +2495,10 @@ pub fn flipView(ctx: anytype, cfg: FlipViewConfig) View {
     }
     if (cfg.item_container_transitions) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.flip_view.item_container_transitions, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.item_container_style) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.flip_view.item_container_style, .value = .{ .text = v } };
         n += 1;
     }
     if (cfg.selected_value_path) |v| {
@@ -2466,6 +2541,10 @@ pub fn flipView(ctx: anytype, cfg: FlipViewConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.flip_view.template, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.item_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.flip_view.item_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     const kids: []const vm.GeneratedChild = &.{};
     return ctx.generatedNode(null, gen_ctrl.Desc.flip_view, p[0..n], kids);
 }
@@ -2479,12 +2558,13 @@ pub const FlyoutConfig = struct {
     should_constrain_to_root_bounds: ?bool = null,
     element_sound_mode: ?gen_ctrl.ElementSoundMode = null,
     placement: ?gen_ctrl.FlyoutPlacementMode = null,
+    system_backdrop: ?[]const u8 = null,
     xaml_root: ?[]const u8 = null,
     overlay_input_pass_through_element: ?[]const u8 = null,
 };
 
 pub fn flyout(ctx: anytype, content: View, cfg: FlyoutConfig) View {
-    var p: [10]ir.GeneratedProp = undefined;
+    var p: [11]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.allow_focus_on_interaction) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.flyout.allow_focus_on_interaction, .value = .{ .flag = if (v) 1 else 0 } };
@@ -2518,6 +2598,10 @@ pub fn flyout(ctx: anytype, content: View, cfg: FlyoutConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.flyout.placement, .value = .{ .flag = @backingInt(v) } };
         n += 1;
     }
+    if (cfg.system_backdrop) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.flyout.system_backdrop, .value = .{ .text = v } };
+        n += 1;
+    }
     if (cfg.xaml_root) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.flyout.xaml_root, .value = .{ .text = v } };
         n += 1;
@@ -2534,14 +2618,16 @@ pub const FontIconConfig = struct {
     glyph: ?[]const u8 = null,
     font_size: ?f64 = null,
     mirrored_when_right_to_left: ?bool = null,
+    font_weight: ?u16 = null,
     tag: ?[]const u8 = null,
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    font_family: ?[]const u8 = null,
 };
 
 pub fn fontIcon(ctx: anytype, cfg: FontIconConfig) View {
-    var p: [7]ir.GeneratedProp = undefined;
+    var p: [9]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.glyph) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.font_icon.glyph, .value = .{ .text = v } };
@@ -2553,6 +2639,10 @@ pub fn fontIcon(ctx: anytype, cfg: FontIconConfig) View {
     }
     if (cfg.mirrored_when_right_to_left) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.font_icon.mirrored_when_right_to_left, .value = .{ .flag = if (v) 1 else 0 } };
+        n += 1;
+    }
+    if (cfg.font_weight) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.font_icon.font_weight, .value = .{ .flag = @intCast(v) } };
         n += 1;
     }
     if (cfg.tag) |v| {
@@ -2569,6 +2659,10 @@ pub fn fontIcon(ctx: anytype, cfg: FontIconConfig) View {
     }
     if (cfg.resources) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.font_icon.resources, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.font_family) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.font_icon.font_family, .value = .{ .text = v } };
         n += 1;
     }
     const kids: []const vm.GeneratedChild = &.{};
@@ -2623,12 +2717,13 @@ pub const FrameConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
 };
 
 pub fn frame(ctx: anytype, content: View, cfg: FrameConfig) View {
-    var p: [14]ir.GeneratedProp = undefined;
+    var p: [15]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.is_navigation_stack_enabled) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.frame.is_navigation_stack_enabled, .value = .{ .flag = if (v) 1 else 0 } };
@@ -2678,6 +2773,10 @@ pub fn frame(ctx: anytype, content: View, cfg: FrameConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.frame.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.frame.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.frame.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -2697,6 +2796,7 @@ pub const GridViewConfig = struct {
     is_item_click_enabled: ?bool = null,
     can_drag_items: ?bool = null,
     can_reorder_items: ?bool = null,
+    item_container_style: ?[]const u8 = null,
     is_focus_engaged: ?bool = null,
     is_focus_engagement_enabled: ?bool = null,
     tab_navigation: ?gen_ctrl.KeyboardNavigationMode = null,
@@ -2728,6 +2828,7 @@ pub const GridViewConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     semantic_zoom_owner: ?[]const u8 = null,
     on_item_click: ?vm.Action = null,
     on_selection_changed: ?vm.Action = null,
@@ -2738,7 +2839,7 @@ pub const GridViewConfig = struct {
 };
 
 pub fn gridView(ctx: anytype, cfg: GridViewConfig) View {
-    var p: [38]ir.GeneratedProp = undefined;
+    var p: [40]ir.GeneratedProp = undefined;
     var n: usize = 0;
     {
         const v = cfg.selection_mode orelse @as(gen_ctrl.ListViewSelectionMode, @enumFromInt(0));
@@ -2766,6 +2867,10 @@ pub fn gridView(ctx: anytype, cfg: GridViewConfig) View {
     }
     if (cfg.can_reorder_items) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.grid_view.can_reorder_items, .value = .{ .opt_bool = v } };
+        n += 1;
+    }
+    if (cfg.item_container_style) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.grid_view.item_container_style, .value = .{ .text = v } };
         n += 1;
     }
     if (cfg.is_focus_engaged) |v| {
@@ -2892,6 +2997,10 @@ pub fn gridView(ctx: anytype, cfg: GridViewConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.grid_view.template, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.item_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.grid_view.item_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.semantic_zoom_owner) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.grid_view.semantic_zoom_owner, .value = .{ .text = v } };
         n += 1;
@@ -2934,6 +3043,7 @@ pub const GridViewPanelConfig = struct {
     items_panel: ?[]const u8 = null,
     can_drag_items: ?bool = null,
     can_reorder_items: ?bool = null,
+    item_container_style: ?[]const u8 = null,
     is_focus_engaged: ?bool = null,
     is_focus_engagement_enabled: ?bool = null,
     tab_navigation: ?gen_ctrl.KeyboardNavigationMode = null,
@@ -2966,6 +3076,7 @@ pub const GridViewPanelConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     semantic_zoom_owner: ?[]const u8 = null,
     on_item_click: ?vm.Action = null,
     on_selection_changed: ?vm.Action = null,
@@ -2976,7 +3087,7 @@ pub const GridViewPanelConfig = struct {
 };
 
 pub fn gridViewPanel(ctx: anytype, children: anytype, cfg: GridViewPanelConfig) View {
-    var p: [38]ir.GeneratedProp = undefined;
+    var p: [40]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.maximum_rows_or_columns) |v| {
         p[n] = .{ .slot = 0, .value = .{ .flag = v } };
@@ -2996,6 +3107,10 @@ pub fn gridViewPanel(ctx: anytype, children: anytype, cfg: GridViewPanelConfig) 
     }
     if (cfg.can_reorder_items) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.grid_view_panel.can_reorder_items, .value = .{ .opt_bool = v } };
+        n += 1;
+    }
+    if (cfg.item_container_style) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.grid_view_panel.item_container_style, .value = .{ .text = v } };
         n += 1;
     }
     if (cfg.is_focus_engaged) |v| {
@@ -3126,6 +3241,10 @@ pub fn gridViewPanel(ctx: anytype, children: anytype, cfg: GridViewPanelConfig) 
         p[n] = .{ .slot = gen_ctrl.Prop.grid_view_panel.template, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.item_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.grid_view_panel.item_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.semantic_zoom_owner) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.grid_view_panel.semantic_zoom_owner, .value = .{ .text = v } };
         n += 1;
@@ -3176,13 +3295,14 @@ pub const HyperlinkButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
 };
 
 pub fn hyperlinkButton(ctx: anytype, content: View, cfg: HyperlinkButtonConfig) View {
-    var p: [16]ir.GeneratedProp = undefined;
+    var p: [17]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.hyperlink_button.navigate_uri, .value = .{ .text = v } };
@@ -3234,6 +3354,10 @@ pub fn hyperlinkButton(ctx: anytype, content: View, cfg: HyperlinkButtonConfig) 
     }
     if (cfg.resources) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.hyperlink_button.resources, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.hyperlink_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     if (cfg.default_style_resource_uri) |v| {
@@ -3889,12 +4013,13 @@ pub const MenuFlyoutConfig = struct {
     light_dismiss_overlay_mode: ?gen_ctrl.LightDismissOverlayMode = null,
     should_constrain_to_root_bounds: ?bool = null,
     show_mode: ?gen_ctrl.FlyoutShowMode = null,
+    system_backdrop: ?[]const u8 = null,
     xaml_root: ?[]const u8 = null,
     overlay_input_pass_through_element: ?[]const u8 = null,
 };
 
 pub fn menuFlyout(ctx: anytype, cfg: MenuFlyoutConfig) View {
-    var p: [9]ir.GeneratedProp = undefined;
+    var p: [10]ir.GeneratedProp = undefined;
     var n: usize = 0;
     {
         const v = cfg.items;
@@ -3928,6 +4053,10 @@ pub fn menuFlyout(ctx: anytype, cfg: MenuFlyoutConfig) View {
     }
     if (cfg.show_mode) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.menu_flyout.show_mode, .value = .{ .flag = @backingInt(v) } };
+        n += 1;
+    }
+    if (cfg.system_backdrop) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.menu_flyout.system_backdrop, .value = .{ .text = v } };
         n += 1;
     }
     if (cfg.xaml_root) |v| {
@@ -4153,12 +4282,13 @@ pub const NavigationViewItemConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
 };
 
 pub fn navigationViewItem(ctx: anytype, cfg: NavigationViewItemConfig) View {
-    var p: [17]ir.GeneratedProp = undefined;
+    var p: [18]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.selects_on_invoked) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.navigation_view_item.selects_on_invoked, .value = .{ .flag = if (v) 1 else 0 } };
@@ -4220,6 +4350,10 @@ pub fn navigationViewItem(ctx: anytype, cfg: NavigationViewItemConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.navigation_view_item.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.navigation_view_item.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.navigation_view_item.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -4244,12 +4378,13 @@ pub const NavigationViewItemHeaderConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
 };
 
 pub fn navigationViewItemHeader(ctx: anytype, cfg: NavigationViewItemHeaderConfig) View {
-    var p: [13]ir.GeneratedProp = undefined;
+    var p: [14]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.content) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.navigation_view_item_header.content, .value = .{ .text = v } };
@@ -4293,6 +4428,10 @@ pub fn navigationViewItemHeader(ctx: anytype, cfg: NavigationViewItemHeaderConfi
     }
     if (cfg.resources) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.navigation_view_item_header.resources, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.navigation_view_item_header.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     if (cfg.default_style_resource_uri) |v| {
@@ -4843,6 +4982,7 @@ pub const PivotConfig = struct {
     items_panel: ?[]const u8 = null,
     item_template: ?[]const u8 = null,
     item_container_transitions: ?[]const u8 = null,
+    item_container_style: ?[]const u8 = null,
     header_focus_visual_placement: ?gen_ctrl.PivotHeaderFocusVisualPlacement = null,
     is_header_items_carousel_enabled: ?bool = null,
     right_header: ?[]const u8 = null,
@@ -4858,12 +4998,13 @@ pub const PivotConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     items: []const []const u8 = &.{},
     on_change: ?vm.Action = null,
 };
 
 pub fn pivot(ctx: anytype, cfg: PivotConfig) View {
-    var p: [27]ir.GeneratedProp = undefined;
+    var p: [29]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.selected_index) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.pivot.selected_index, .value = .{ .flag = v } };
@@ -4907,6 +5048,10 @@ pub fn pivot(ctx: anytype, cfg: PivotConfig) View {
     }
     if (cfg.item_container_transitions) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.pivot.item_container_transitions, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.item_container_style) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.pivot.item_container_style, .value = .{ .text = v } };
         n += 1;
     }
     if (cfg.header_focus_visual_placement) |v| {
@@ -4967,6 +5112,10 @@ pub fn pivot(ctx: anytype, cfg: PivotConfig) View {
     }
     if (cfg.template) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.pivot.template, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.item_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.pivot.item_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     {
@@ -5083,13 +5232,14 @@ pub const RepeatButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
 };
 
 pub fn repeatButton(ctx: anytype, content: View, cfg: RepeatButtonConfig) View {
-    var p: [17]ir.GeneratedProp = undefined;
+    var p: [18]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.delay) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.repeat_button.delay, .value = .{ .flag = v } };
@@ -5145,6 +5295,10 @@ pub fn repeatButton(ctx: anytype, content: View, cfg: RepeatButtonConfig) View {
     }
     if (cfg.resources) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.repeat_button.resources, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.repeat_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     if (cfg.default_style_resource_uri) |v| {
@@ -5719,6 +5873,10 @@ pub fn relativePanel(ctx: anytype, children: anytype, cfg: RelativePanelConfig) 
 }
 
 pub const RichEditBoxConfig = struct {
+    document_text: ?[]const u8 = null,
+    selection_text: ?[]const u8 = null,
+    selection_foreground_color: ?u32 = null,
+    paragraph_list_type: ?i32 = null,
     is_read_only: ?bool = null,
     accepts_return: ?bool = null,
     text_alignment: ?gen_ctrl.TextAlignment = null,
@@ -5747,12 +5905,30 @@ pub const RichEditBoxConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    math_mode: ?i32 = null,
+    math: ?[]const u8 = null,
     on_text_changed: ?factories.Click = null,
 };
 
 pub fn richEditBox(ctx: anytype, cfg: RichEditBoxConfig) View {
-    var p: [28]ir.GeneratedProp = undefined;
+    var p: [34]ir.GeneratedProp = undefined;
     var n: usize = 0;
+    if (cfg.document_text) |v| {
+        p[n] = .{ .slot = 1048576, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.selection_text) |v| {
+        p[n] = .{ .slot = 1048577, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.selection_foreground_color) |v| {
+        p[n] = .{ .slot = 1048578, .value = .{ .color = v } };
+        n += 1;
+    }
+    if (cfg.paragraph_list_type) |v| {
+        p[n] = .{ .slot = 1048579, .value = .{ .flag = v } };
+        n += 1;
+    }
     if (cfg.is_read_only) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.rich_edit_box.is_read_only, .value = .{ .flag = if (v) 1 else 0 } };
         n += 1;
@@ -5863,6 +6039,14 @@ pub fn richEditBox(ctx: anytype, cfg: RichEditBoxConfig) View {
     }
     if (cfg.template) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.rich_edit_box.template, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.math_mode) |v| {
+        p[n] = .{ .slot = 1048580, .value = .{ .flag = v } };
+        n += 1;
+    }
+    if (cfg.math) |v| {
+        p[n] = .{ .slot = 1048581, .value = .{ .text = v } };
         n += 1;
     }
     const kids: []const vm.GeneratedChild = &.{};
@@ -6339,6 +6523,7 @@ pub fn selectorBarItem(ctx: anytype, icon: View, cfg: SelectorBarItemConfig) Vie
 }
 
 pub const SplitButtonConfig = struct {
+    command: ?vm.CommandSpec = null,
     content: ?[]const u8 = null,
     content_template: ?[]const u8 = null,
     content_transitions: ?[]const u8 = null,
@@ -6349,13 +6534,18 @@ pub const SplitButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
 };
 
 pub fn splitButton(ctx: anytype, content: View, child_flyout: View, cfg: SplitButtonConfig) View {
-    var p: [12]ir.GeneratedProp = undefined;
+    var p: [14]ir.GeneratedProp = undefined;
     var n: usize = 0;
+    if (cfg.command) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.split_button.command, .value = .{ .command_object = vm.toIRCommand(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.content) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.split_button.content, .value = .{ .text = v } };
         n += 1;
@@ -6396,6 +6586,10 @@ pub fn splitButton(ctx: anytype, content: View, child_flyout: View, cfg: SplitBu
         p[n] = .{ .slot = gen_ctrl.Prop.split_button.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.split_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.split_button.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -6404,12 +6598,11 @@ pub fn splitButton(ctx: anytype, content: View, child_flyout: View, cfg: SplitBu
         p[n] = .{ .slot = gen_ctrl.Prop.split_button.template, .value = .{ .text = v } };
         n += 1;
     }
-    var kids_buf: [2]vm.GeneratedChild = undefined;
-    var kn: usize = 0;
-    kids_buf[kn] = .{ .slot = 0, .view = ctx.child(content) }; kn += 1;
-    kids_buf[kn] = .{ .slot = 1, .view = ctx.child(child_flyout) }; kn += 1;
-    const kids = kids_buf[0..kn];
-    return ctx.generatedNode(null, gen_ctrl.Desc.split_button, p[0..n], kids);
+    var kids_buf: [1]vm.GeneratedChild = undefined;
+    kids_buf[0] = .{ .slot = 0, .view = ctx.child(content) };
+    var v = ctx.generatedNode(null, gen_ctrl.Desc.split_button, p[0..n], kids_buf[0..]);
+    v.generated.flyout = ctx.child(child_flyout);
+    return v;
 }
 
 pub const SplitMenuFlyoutItemConfig = struct {
@@ -6647,12 +6840,13 @@ pub const SwipeControlConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
 };
 
 pub fn swipeControl(ctx: anytype, content: View, cfg: SwipeControlConfig) View {
-    var p: [12]ir.GeneratedProp = undefined;
+    var p: [13]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.content) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.swipe_control.content, .value = .{ .text = v } };
@@ -6692,6 +6886,10 @@ pub fn swipeControl(ctx: anytype, content: View, cfg: SwipeControlConfig) View {
     }
     if (cfg.resources) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.swipe_control.resources, .value = .{ .text = v } };
+        n += 1;
+    }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.swipe_control.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
         n += 1;
     }
     if (cfg.default_style_resource_uri) |v| {
@@ -6846,6 +7044,7 @@ pub const TabViewConfig = struct {
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     add_tab_button_command: ?vm.CommandSpec = null,
+    tab_item_template_selector: ?vm.SelectorSpec = null,
     items: []const []const u8 = &.{},
     on_change: ?vm.Action = null,
     on_add_tab_button_click: ?vm.Action = null,
@@ -6858,7 +7057,7 @@ pub const TabViewConfig = struct {
 };
 
 pub fn tabView(ctx: anytype, cfg: TabViewConfig) View {
-    var p: [25]ir.GeneratedProp = undefined;
+    var p: [26]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.tab_width_mode) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.tab_view.tab_width_mode, .value = .{ .flag = @backingInt(v) } };
@@ -6956,6 +7155,10 @@ pub fn tabView(ctx: anytype, cfg: TabViewConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.tab_view.add_tab_button_command, .value = .{ .command_object = vm.toIRCommand(ctx.aa(), v) } };
         n += 1;
     }
+    if (cfg.tab_item_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.tab_view.tab_item_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     {
         const v = cfg.items;
         const pv: ir.Value = .{ .items = ctx.listStr(v) };
@@ -7006,6 +7209,7 @@ pub const TeachingTipConfig = struct {
     title: ?[]const u8 = null,
     subtitle: ?[]const u8 = null,
     is_open: ?bool = null,
+    target: ?[]const u8 = null,
     tail_visibility: ?gen_ctrl.TeachingTipTailVisibility = null,
     action_button_content: ?[]const u8 = null,
     action_button_command_parameter: ?[]const u8 = null,
@@ -7015,6 +7219,7 @@ pub const TeachingTipConfig = struct {
     is_light_dismiss_enabled: ?bool = null,
     preferred_placement: ?gen_ctrl.TeachingTipPlacementMode = null,
     hero_content_placement: ?gen_ctrl.TeachingTipHeroContentPlacementMode = null,
+    icon_source: ?vm.NavIconSpec = null,
     content: ?[]const u8 = null,
     content_template: ?[]const u8 = null,
     content_transitions: ?[]const u8 = null,
@@ -7025,13 +7230,15 @@ pub const TeachingTipConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     open_on_loaded: ?vm.Action = null,
+    on_closed: ?vm.Action = null,
 };
 
 pub fn teachingTip(ctx: anytype, content: View, hero_content: View, cfg: TeachingTipConfig) View {
-    var p: [24]ir.GeneratedProp = undefined;
+    var p: [27]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.title) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.title, .value = .{ .text = v } };
@@ -7043,6 +7250,10 @@ pub fn teachingTip(ctx: anytype, content: View, hero_content: View, cfg: Teachin
     }
     if (cfg.is_open) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.is_open, .value = .{ .flag = if (v) 1 else 0 } };
+        n += 1;
+    }
+    if (cfg.target) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.target, .value = .{ .text = v } };
         n += 1;
     }
     if (cfg.tail_visibility) |v| {
@@ -7079,6 +7290,10 @@ pub fn teachingTip(ctx: anytype, content: View, hero_content: View, cfg: Teachin
     }
     if (cfg.hero_content_placement) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.hero_content_placement, .value = .{ .flag = @backingInt(v) } };
+        n += 1;
+    }
+    if (cfg.icon_source) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.icon_source, .value = .{ .icon_element = v } };
         n += 1;
     }
     if (cfg.content) |v| {
@@ -7121,6 +7336,10 @@ pub fn teachingTip(ctx: anytype, content: View, hero_content: View, cfg: Teachin
         p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.teaching_tip.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -7135,10 +7354,14 @@ pub fn teachingTip(ctx: anytype, content: View, hero_content: View, cfg: Teachin
     kids_buf[kn] = .{ .slot = 1, .view = ctx.child(hero_content) }; kn += 1;
     const kids = kids_buf[0..kn];
     var v = ctx.generatedNode(null, gen_ctrl.Desc.teaching_tip, p[0..n], kids);
-    var evs: [1]View.GeneratedEvent = undefined;
+    var evs: [2]View.GeneratedEvent = undefined;
     var en: usize = 0;
     if (cfg.open_on_loaded) |b| {
         evs[en] = .{ .event = .loaded, .action = b };
+        en += 1;
+    }
+    if (cfg.on_closed) |b| {
+        evs[en] = .{ .event = .teaching_tip_closed, .action = b };
         en += 1;
     }
     v = ctx.withEvents(v, evs[0..en]);
@@ -7333,13 +7556,14 @@ pub const ToggleSplitButtonConfig = struct {
     data_context: ?[]const u8 = null,
     language: ?[]const u8 = null,
     resources: ?[]const u8 = null,
+    content_template_selector: ?vm.SelectorSpec = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
     command: ?vm.CommandSpec = null,
 };
 
 pub fn toggleSplitButton(ctx: anytype, content: View, child_flyout: View, cfg: ToggleSplitButtonConfig) View {
-    var p: [15]ir.GeneratedProp = undefined;
+    var p: [16]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.is_checked) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.toggle_split_button.is_checked, .value = .{ .flag = if (v) 1 else 0 } };
@@ -7389,6 +7613,10 @@ pub fn toggleSplitButton(ctx: anytype, content: View, child_flyout: View, cfg: T
         p[n] = .{ .slot = gen_ctrl.Prop.toggle_split_button.resources, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.content_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.toggle_split_button.content_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     if (cfg.default_style_resource_uri) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.toggle_split_button.default_style_resource_uri, .value = .{ .text = v } };
         n += 1;
@@ -7429,12 +7657,14 @@ pub const TreeViewConfig = struct {
     resources: ?[]const u8 = null,
     default_style_resource_uri: ?[]const u8 = null,
     template: ?[]const u8 = null,
+    item_template_selector: ?vm.SelectorSpec = null,
     on_item_invoked: ?vm.Action = null,
     on_expanding: ?vm.Action = null,
+    on_item_drag_starting: ?vm.Action = null,
 };
 
 pub fn treeView(ctx: anytype, cfg: TreeViewConfig) View {
-    var p: [19]ir.GeneratedProp = undefined;
+    var p: [20]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.selection_mode) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.tree_view.selection_mode, .value = .{ .flag = @backingInt(v) } };
@@ -7518,9 +7748,13 @@ pub fn treeView(ctx: anytype, cfg: TreeViewConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.tree_view.template, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.item_template_selector) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.tree_view.item_template_selector, .value = .{ .selector = vm.toIRSelector(ctx.aa(), v) } };
+        n += 1;
+    }
     const kids: []const vm.GeneratedChild = &.{};
     var v = ctx.generatedNode(null, gen_ctrl.Desc.tree_view, p[0..n], kids);
-    var evs: [2]View.GeneratedEvent = undefined;
+    var evs: [3]View.GeneratedEvent = undefined;
     var en: usize = 0;
     if (cfg.on_item_invoked) |b| {
         evs[en] = .{ .event = .tree_view_item_invoked, .action = b };
@@ -7528,6 +7762,10 @@ pub fn treeView(ctx: anytype, cfg: TreeViewConfig) View {
     }
     if (cfg.on_expanding) |b| {
         evs[en] = .{ .event = .tree_view_expanding, .action = b };
+        en += 1;
+    }
+    if (cfg.on_item_drag_starting) |b| {
+        evs[en] = .{ .event = .tree_view_item_drag_starting, .action = b };
         en += 1;
     }
     v = ctx.withEvents(v, evs[0..en]);
@@ -7723,10 +7961,14 @@ pub const XamlUICommandConfig = struct {
     label: ?[]const u8 = null,
     access_key: ?[]const u8 = null,
     description: ?[]const u8 = null,
+    icon_source: ?vm.NavIconSpec = null,
+    command: ?vm.CommandSpec = null,
+    keyboard_accelerators: ?[]const ir.KeyboardAcceleratorData = null,
+    on_execute: ?vm.Action = null,
 };
 
 pub fn xamlUICommand(ctx: anytype, cfg: XamlUICommandConfig) View {
-    var p: [3]ir.GeneratedProp = undefined;
+    var p: [6]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.label) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.xaml_ui_command.label, .value = .{ .text = v } };
@@ -7740,8 +7982,28 @@ pub fn xamlUICommand(ctx: anytype, cfg: XamlUICommandConfig) View {
         p[n] = .{ .slot = gen_ctrl.Prop.xaml_ui_command.description, .value = .{ .text = v } };
         n += 1;
     }
+    if (cfg.icon_source) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.xaml_ui_command.icon_source, .value = .{ .icon_element = v } };
+        n += 1;
+    }
+    if (cfg.command) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.xaml_ui_command.command, .value = .{ .command_object = vm.toIRCommand(ctx.aa(), v) } };
+        n += 1;
+    }
+    if (cfg.keyboard_accelerators) |v| {
+        p[n] = .{ .slot = 5, .value = .{ .command_accelerators = v } };
+        n += 1;
+    }
     const kids: []const vm.GeneratedChild = &.{};
-    return ctx.generatedNode(null, gen_ctrl.Desc.xaml_ui_command, p[0..n], kids);
+    var v = ctx.generatedNode(null, gen_ctrl.Desc.xaml_ui_command, p[0..n], kids);
+    var evs: [1]View.GeneratedEvent = undefined;
+    var en: usize = 0;
+    if (cfg.on_execute) |b| {
+        evs[en] = .{ .event = .xaml_ui_command_execute, .action = b };
+        en += 1;
+    }
+    v = ctx.withEvents(v, evs[0..en]);
+    return v;
 }
 
 pub const StandardUICommandConfig = struct {
@@ -7811,13 +8073,18 @@ pub fn acrylicBrush(ctx: anytype, cfg: AcrylicBrushConfig) View {
 
 pub const GeometryGroupConfig = struct {
     fill_rule: ?gen_ctrl.FillRule = null,
+    transform: ?[]const u8 = null,
 };
 
 pub fn geometryGroup(ctx: anytype, cfg: GeometryGroupConfig) View {
-    var p: [1]ir.GeneratedProp = undefined;
+    var p: [2]ir.GeneratedProp = undefined;
     var n: usize = 0;
     if (cfg.fill_rule) |v| {
         p[n] = .{ .slot = gen_ctrl.Prop.geometry_group.fill_rule, .value = .{ .flag = @backingInt(v) } };
+        n += 1;
+    }
+    if (cfg.transform) |v| {
+        p[n] = .{ .slot = gen_ctrl.Prop.geometry_group.transform, .value = .{ .text = v } };
         n += 1;
     }
     const kids: []const vm.GeneratedChild = &.{};

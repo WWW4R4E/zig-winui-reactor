@@ -3,6 +3,7 @@ const abi = @import("zig_winrt").abi;
 const gen = @import("zig_winui").gen;
 const ir = @import("ir.zig");
 const desc = @import("generated_descriptor.zig");
+const iref = @import("../winrt/iref.zig");
 const hstring = @import("zig_winrt").hstring;
 const w = @import("win32");
 
@@ -164,9 +165,10 @@ pub const Prop = struct {
         pub const language: usize = 16;
         pub const resources: usize = 17;
         pub const icon: usize = 18;
-        pub const default_style_resource_uri: usize = 19;
-        pub const template: usize = 20;
-        pub const command: usize = 21;
+        pub const content_template_selector: usize = 19;
+        pub const default_style_resource_uri: usize = 20;
+        pub const template: usize = 21;
+        pub const command: usize = 22;
     };
     pub const app_bar_separator = struct {
         pub const dynamic_overflow_order: usize = 1;
@@ -196,9 +198,10 @@ pub const Prop = struct {
         pub const data_context: usize = 12;
         pub const language: usize = 13;
         pub const resources: usize = 14;
-        pub const default_style_resource_uri: usize = 15;
-        pub const template: usize = 16;
-        pub const command: usize = 17;
+        pub const content_template_selector: usize = 15;
+        pub const default_style_resource_uri: usize = 16;
+        pub const template: usize = 17;
+        pub const command: usize = 18;
     };
     pub const app_bar_toggle_button = struct {
         pub const label: usize = 0;
@@ -221,9 +224,10 @@ pub const Prop = struct {
         pub const language: usize = 19;
         pub const resources: usize = 20;
         pub const icon: usize = 21;
-        pub const default_style_resource_uri: usize = 22;
-        pub const template: usize = 23;
-        pub const command: usize = 24;
+        pub const content_template_selector: usize = 22;
+        pub const default_style_resource_uri: usize = 23;
+        pub const template: usize = 24;
+        pub const command: usize = 25;
     };
     pub const auto_suggest_box = struct {
         pub const text: usize = 0;
@@ -247,12 +251,14 @@ pub const Prop = struct {
         pub const items_panel: usize = 18;
         pub const item_template: usize = 19;
         pub const item_container_transitions: usize = 20;
-        pub const tag: usize = 21;
-        pub const data_context: usize = 22;
-        pub const language: usize = 23;
-        pub const resources: usize = 24;
-        pub const default_style_resource_uri: usize = 25;
-        pub const template: usize = 26;
+        pub const item_container_style: usize = 21;
+        pub const tag: usize = 22;
+        pub const data_context: usize = 23;
+        pub const language: usize = 24;
+        pub const resources: usize = 25;
+        pub const default_style_resource_uri: usize = 26;
+        pub const template: usize = 27;
+        pub const item_template_selector: usize = 28;
         pub const items: usize = 12;
     };
     pub const bitmap_icon = struct {
@@ -460,16 +466,18 @@ pub const Prop = struct {
         pub const items_panel: usize = 15;
         pub const item_template: usize = 16;
         pub const item_container_transitions: usize = 17;
-        pub const selected_value_path: usize = 18;
-        pub const selected_value: usize = 19;
-        pub const selected_item: usize = 20;
-        pub const is_synchronized_with_current_item: usize = 21;
-        pub const tag: usize = 22;
-        pub const data_context: usize = 23;
-        pub const language: usize = 24;
-        pub const resources: usize = 25;
-        pub const default_style_resource_uri: usize = 26;
-        pub const template: usize = 27;
+        pub const item_container_style: usize = 18;
+        pub const selected_value_path: usize = 19;
+        pub const selected_value: usize = 20;
+        pub const selected_item: usize = 21;
+        pub const is_synchronized_with_current_item: usize = 22;
+        pub const tag: usize = 23;
+        pub const data_context: usize = 24;
+        pub const language: usize = 25;
+        pub const resources: usize = 26;
+        pub const default_style_resource_uri: usize = 27;
+        pub const template: usize = 28;
+        pub const item_template_selector: usize = 29;
         pub const items: usize = 0;
     };
     pub const command_bar = struct {
@@ -491,8 +499,9 @@ pub const Prop = struct {
         pub const data_context: usize = 15;
         pub const language: usize = 16;
         pub const resources: usize = 17;
-        pub const default_style_resource_uri: usize = 18;
-        pub const template: usize = 19;
+        pub const content_template_selector: usize = 18;
+        pub const default_style_resource_uri: usize = 19;
+        pub const template: usize = 20;
         pub const items: usize = 3;
     };
     pub const command_bar_flyout = struct {
@@ -502,8 +511,9 @@ pub const Prop = struct {
         pub const light_dismiss_overlay_mode: usize = 5;
         pub const should_constrain_to_root_bounds: usize = 6;
         pub const placement: usize = 7;
-        pub const xaml_root: usize = 8;
-        pub const overlay_input_pass_through_element: usize = 9;
+        pub const system_backdrop: usize = 8;
+        pub const xaml_root: usize = 9;
+        pub const overlay_input_pass_through_element: usize = 10;
         pub const items: usize = 1;
     };
     pub const content_dialog = struct {
@@ -535,8 +545,9 @@ pub const Prop = struct {
         pub const data_context: usize = 25;
         pub const language: usize = 26;
         pub const resources: usize = 27;
-        pub const default_style_resource_uri: usize = 28;
-        pub const template: usize = 29;
+        pub const content_template_selector: usize = 28;
+        pub const default_style_resource_uri: usize = 29;
+        pub const template: usize = 30;
     };
     pub const content_presenter = struct {
         pub const vertical_content_alignment: usize = 0;
@@ -610,9 +621,10 @@ pub const Prop = struct {
         pub const data_context: usize = 9;
         pub const language: usize = 10;
         pub const resources: usize = 11;
-        pub const default_style_resource_uri: usize = 12;
-        pub const template: usize = 13;
-        pub const command: usize = 14;
+        pub const content_template_selector: usize = 12;
+        pub const default_style_resource_uri: usize = 13;
+        pub const template: usize = 14;
+        pub const command: usize = 15;
     };
     pub const expander = struct {
         pub const is_expanded: usize = 0;
@@ -628,8 +640,10 @@ pub const Prop = struct {
         pub const data_context: usize = 10;
         pub const language: usize = 11;
         pub const resources: usize = 12;
-        pub const default_style_resource_uri: usize = 13;
-        pub const template: usize = 14;
+        pub const content_template_selector: usize = 13;
+        pub const default_style_resource_uri: usize = 14;
+        pub const template: usize = 15;
+        pub const header_template_selector: usize = 16;
     };
     pub const flip_view = struct {
         pub const use_touch_animations_for_all_navigation: usize = 0;
@@ -640,16 +654,18 @@ pub const Prop = struct {
         pub const display_member_path: usize = 6;
         pub const items_panel: usize = 7;
         pub const item_container_transitions: usize = 8;
-        pub const selected_value_path: usize = 9;
-        pub const selected_value: usize = 10;
-        pub const selected_item: usize = 11;
-        pub const is_synchronized_with_current_item: usize = 12;
-        pub const tag: usize = 13;
-        pub const data_context: usize = 14;
-        pub const language: usize = 15;
-        pub const resources: usize = 16;
-        pub const default_style_resource_uri: usize = 17;
-        pub const template: usize = 18;
+        pub const item_container_style: usize = 9;
+        pub const selected_value_path: usize = 10;
+        pub const selected_value: usize = 11;
+        pub const selected_item: usize = 12;
+        pub const is_synchronized_with_current_item: usize = 13;
+        pub const tag: usize = 14;
+        pub const data_context: usize = 15;
+        pub const language: usize = 16;
+        pub const resources: usize = 17;
+        pub const default_style_resource_uri: usize = 18;
+        pub const template: usize = 19;
+        pub const item_template_selector: usize = 20;
         pub const items: usize = 1;
     };
     pub const flyout = struct {
@@ -662,17 +678,20 @@ pub const Prop = struct {
         pub const element_sound_mode: usize = 7;
         pub const flyout_presenter_style: usize = 8;
         pub const placement: usize = 9;
-        pub const xaml_root: usize = 10;
-        pub const overlay_input_pass_through_element: usize = 11;
+        pub const system_backdrop: usize = 10;
+        pub const xaml_root: usize = 11;
+        pub const overlay_input_pass_through_element: usize = 12;
     };
     pub const font_icon = struct {
         pub const glyph: usize = 0;
         pub const font_size: usize = 1;
         pub const mirrored_when_right_to_left: usize = 2;
-        pub const tag: usize = 3;
-        pub const data_context: usize = 4;
-        pub const language: usize = 5;
-        pub const resources: usize = 6;
+        pub const font_weight: usize = 3;
+        pub const tag: usize = 4;
+        pub const data_context: usize = 5;
+        pub const language: usize = 6;
+        pub const resources: usize = 7;
+        pub const font_family: usize = 8;
     };
     pub const font_icon_source = struct {
         pub const glyph: usize = 0;
@@ -697,8 +716,9 @@ pub const Prop = struct {
         pub const data_context: usize = 10;
         pub const language: usize = 11;
         pub const resources: usize = 12;
-        pub const default_style_resource_uri: usize = 13;
-        pub const template: usize = 14;
+        pub const content_template_selector: usize = 13;
+        pub const default_style_resource_uri: usize = 14;
+        pub const template: usize = 15;
     };
     pub const grid = struct {
         pub const row_spacing: usize = 0;
@@ -727,32 +747,34 @@ pub const Prop = struct {
         pub const display_member_path: usize = 9;
         pub const items_panel: usize = 10;
         pub const item_container_transitions: usize = 11;
-        pub const data_fetch_size: usize = 12;
-        pub const incremental_loading_threshold: usize = 13;
-        pub const incremental_loading_trigger: usize = 14;
-        pub const is_multi_select_check_box_enabled: usize = 15;
-        pub const is_swipe_enabled: usize = 16;
-        pub const reorder_mode: usize = 17;
-        pub const shows_scrolling_placeholders: usize = 18;
-        pub const single_selection_follows_focus: usize = 19;
-        pub const footer: usize = 20;
-        pub const footer_template: usize = 21;
-        pub const header_template: usize = 22;
-        pub const header_transitions: usize = 23;
-        pub const footer_transitions: usize = 24;
-        pub const is_active_view: usize = 25;
-        pub const is_zoomed_in_view: usize = 26;
-        pub const selected_value_path: usize = 27;
-        pub const selected_value: usize = 28;
-        pub const selected_item: usize = 29;
-        pub const is_synchronized_with_current_item: usize = 30;
-        pub const tag: usize = 31;
-        pub const data_context: usize = 32;
-        pub const language: usize = 33;
-        pub const resources: usize = 34;
-        pub const default_style_resource_uri: usize = 35;
-        pub const template: usize = 36;
-        pub const semantic_zoom_owner: usize = 37;
+        pub const item_container_style: usize = 12;
+        pub const data_fetch_size: usize = 13;
+        pub const incremental_loading_threshold: usize = 14;
+        pub const incremental_loading_trigger: usize = 15;
+        pub const is_multi_select_check_box_enabled: usize = 16;
+        pub const is_swipe_enabled: usize = 17;
+        pub const reorder_mode: usize = 18;
+        pub const shows_scrolling_placeholders: usize = 19;
+        pub const single_selection_follows_focus: usize = 20;
+        pub const footer: usize = 21;
+        pub const footer_template: usize = 22;
+        pub const header_template: usize = 23;
+        pub const header_transitions: usize = 24;
+        pub const footer_transitions: usize = 25;
+        pub const is_active_view: usize = 26;
+        pub const is_zoomed_in_view: usize = 27;
+        pub const selected_value_path: usize = 28;
+        pub const selected_value: usize = 29;
+        pub const selected_item: usize = 30;
+        pub const is_synchronized_with_current_item: usize = 31;
+        pub const tag: usize = 32;
+        pub const data_context: usize = 33;
+        pub const language: usize = 34;
+        pub const resources: usize = 35;
+        pub const default_style_resource_uri: usize = 36;
+        pub const template: usize = 37;
+        pub const item_template_selector: usize = 38;
+        pub const semantic_zoom_owner: usize = 39;
         pub const items: usize = 1;
     };
     pub const grid_view_panel = struct {
@@ -766,33 +788,35 @@ pub const Prop = struct {
         pub const items_panel: usize = 10;
         pub const item_template: usize = 11;
         pub const item_container_transitions: usize = 12;
-        pub const data_fetch_size: usize = 13;
-        pub const incremental_loading_threshold: usize = 14;
-        pub const incremental_loading_trigger: usize = 15;
-        pub const is_multi_select_check_box_enabled: usize = 16;
-        pub const is_swipe_enabled: usize = 17;
-        pub const reorder_mode: usize = 18;
-        pub const selection_mode: usize = 19;
-        pub const shows_scrolling_placeholders: usize = 20;
-        pub const single_selection_follows_focus: usize = 21;
-        pub const footer: usize = 22;
-        pub const footer_template: usize = 23;
-        pub const header_template: usize = 24;
-        pub const header_transitions: usize = 25;
-        pub const footer_transitions: usize = 26;
-        pub const is_active_view: usize = 27;
-        pub const is_zoomed_in_view: usize = 28;
-        pub const selected_value_path: usize = 29;
-        pub const selected_value: usize = 30;
-        pub const selected_item: usize = 31;
-        pub const is_synchronized_with_current_item: usize = 32;
-        pub const tag: usize = 33;
-        pub const data_context: usize = 34;
-        pub const language: usize = 35;
-        pub const resources: usize = 36;
-        pub const default_style_resource_uri: usize = 37;
-        pub const template: usize = 38;
-        pub const semantic_zoom_owner: usize = 39;
+        pub const item_container_style: usize = 13;
+        pub const data_fetch_size: usize = 14;
+        pub const incremental_loading_threshold: usize = 15;
+        pub const incremental_loading_trigger: usize = 16;
+        pub const is_multi_select_check_box_enabled: usize = 17;
+        pub const is_swipe_enabled: usize = 18;
+        pub const reorder_mode: usize = 19;
+        pub const selection_mode: usize = 20;
+        pub const shows_scrolling_placeholders: usize = 21;
+        pub const single_selection_follows_focus: usize = 22;
+        pub const footer: usize = 23;
+        pub const footer_template: usize = 24;
+        pub const header_template: usize = 25;
+        pub const header_transitions: usize = 26;
+        pub const footer_transitions: usize = 27;
+        pub const is_active_view: usize = 28;
+        pub const is_zoomed_in_view: usize = 29;
+        pub const selected_value_path: usize = 30;
+        pub const selected_value: usize = 31;
+        pub const selected_item: usize = 32;
+        pub const is_synchronized_with_current_item: usize = 33;
+        pub const tag: usize = 34;
+        pub const data_context: usize = 35;
+        pub const language: usize = 36;
+        pub const resources: usize = 37;
+        pub const default_style_resource_uri: usize = 38;
+        pub const template: usize = 39;
+        pub const item_template_selector: usize = 40;
+        pub const semantic_zoom_owner: usize = 41;
     };
     pub const hyperlink_button = struct {
         pub const navigate_uri: usize = 0;
@@ -808,9 +832,10 @@ pub const Prop = struct {
         pub const data_context: usize = 10;
         pub const language: usize = 11;
         pub const resources: usize = 12;
-        pub const default_style_resource_uri: usize = 13;
-        pub const template: usize = 14;
-        pub const command: usize = 15;
+        pub const content_template_selector: usize = 13;
+        pub const default_style_resource_uri: usize = 14;
+        pub const template: usize = 15;
+        pub const command: usize = 16;
     };
     pub const image_icon = struct {
         pub const source: usize = 0;
@@ -960,8 +985,9 @@ pub const Prop = struct {
         pub const should_constrain_to_root_bounds: usize = 3;
         pub const show_mode: usize = 4;
         pub const placement: usize = 5;
-        pub const xaml_root: usize = 6;
-        pub const overlay_input_pass_through_element: usize = 7;
+        pub const system_backdrop: usize = 6;
+        pub const xaml_root: usize = 7;
+        pub const overlay_input_pass_through_element: usize = 8;
         pub const items: usize = 0;
     };
     pub const menu_flyout_item = struct {
@@ -1040,8 +1066,10 @@ pub const Prop = struct {
         pub const data_context: usize = 32;
         pub const language: usize = 33;
         pub const resources: usize = 34;
-        pub const default_style_resource_uri: usize = 35;
-        pub const template: usize = 36;
+        pub const content_template_selector: usize = 35;
+        pub const default_style_resource_uri: usize = 36;
+        pub const template: usize = 37;
+        pub const menu_item_template_selector: usize = 38;
     };
     pub const navigation_view_item = struct {
         pub const menu_items_source: usize = 2;
@@ -1062,8 +1090,9 @@ pub const Prop = struct {
         pub const data_context: usize = 15;
         pub const language: usize = 16;
         pub const resources: usize = 17;
-        pub const default_style_resource_uri: usize = 18;
-        pub const template: usize = 19;
+        pub const content_template_selector: usize = 18;
+        pub const default_style_resource_uri: usize = 19;
+        pub const template: usize = 20;
     };
     pub const navigation_view_item_header = struct {
         pub const content: usize = 0;
@@ -1077,8 +1106,9 @@ pub const Prop = struct {
         pub const data_context: usize = 8;
         pub const language: usize = 9;
         pub const resources: usize = 10;
-        pub const default_style_resource_uri: usize = 11;
-        pub const template: usize = 12;
+        pub const content_template_selector: usize = 11;
+        pub const default_style_resource_uri: usize = 12;
+        pub const template: usize = 13;
     };
     pub const number_box = struct {
         pub const value: usize = 0;
@@ -1197,21 +1227,23 @@ pub const Prop = struct {
         pub const items_panel: usize = 20;
         pub const item_template: usize = 21;
         pub const item_container_transitions: usize = 22;
-        pub const header_focus_visual_placement: usize = 23;
-        pub const is_header_items_carousel_enabled: usize = 24;
-        pub const right_header: usize = 25;
-        pub const selected_item: usize = 26;
-        pub const left_header: usize = 27;
-        pub const header_template: usize = 28;
-        pub const left_header_template: usize = 29;
-        pub const right_header_template: usize = 30;
-        pub const title_template: usize = 31;
-        pub const tag: usize = 32;
-        pub const data_context: usize = 33;
-        pub const language: usize = 34;
-        pub const resources: usize = 35;
-        pub const default_style_resource_uri: usize = 36;
-        pub const template: usize = 37;
+        pub const item_container_style: usize = 23;
+        pub const header_focus_visual_placement: usize = 24;
+        pub const is_header_items_carousel_enabled: usize = 25;
+        pub const right_header: usize = 26;
+        pub const selected_item: usize = 27;
+        pub const left_header: usize = 28;
+        pub const header_template: usize = 29;
+        pub const left_header_template: usize = 30;
+        pub const right_header_template: usize = 31;
+        pub const title_template: usize = 32;
+        pub const tag: usize = 33;
+        pub const data_context: usize = 34;
+        pub const language: usize = 35;
+        pub const resources: usize = 36;
+        pub const default_style_resource_uri: usize = 37;
+        pub const template: usize = 38;
+        pub const item_template_selector: usize = 39;
         pub const items: usize = 3;
     };
     pub const popup = struct {
@@ -1245,9 +1277,10 @@ pub const Prop = struct {
         pub const data_context: usize = 11;
         pub const language: usize = 12;
         pub const resources: usize = 13;
-        pub const default_style_resource_uri: usize = 14;
-        pub const template: usize = 15;
-        pub const command: usize = 16;
+        pub const content_template_selector: usize = 14;
+        pub const default_style_resource_uri: usize = 15;
+        pub const template: usize = 16;
+        pub const command: usize = 17;
     };
     pub const scroll_bar = struct {
         pub const viewport_size: usize = 0;
@@ -1519,8 +1552,9 @@ pub const Prop = struct {
         pub const data_context: usize = 10;
         pub const language: usize = 11;
         pub const resources: usize = 12;
-        pub const default_style_resource_uri: usize = 13;
-        pub const template: usize = 14;
+        pub const content_template_selector: usize = 13;
+        pub const default_style_resource_uri: usize = 14;
+        pub const template: usize = 15;
     };
     pub const split_menu_flyout_item = struct {
         pub const sub_menu_presenter_style: usize = 0;
@@ -1583,8 +1617,9 @@ pub const Prop = struct {
         pub const data_context: usize = 11;
         pub const language: usize = 12;
         pub const resources: usize = 13;
-        pub const default_style_resource_uri: usize = 14;
-        pub const template: usize = 15;
+        pub const content_template_selector: usize = 14;
+        pub const default_style_resource_uri: usize = 15;
+        pub const template: usize = 16;
     };
     pub const swipe_item = struct {
         pub const text: usize = 0;
@@ -1640,6 +1675,7 @@ pub const Prop = struct {
         pub const default_style_resource_uri: usize = 24;
         pub const template: usize = 25;
         pub const add_tab_button_command: usize = 26;
+        pub const tab_item_template_selector: usize = 27;
         pub const items: usize = 7;
     };
     pub const teaching_tip = struct {
@@ -1672,8 +1708,9 @@ pub const Prop = struct {
         pub const data_context: usize = 26;
         pub const language: usize = 27;
         pub const resources: usize = 28;
-        pub const default_style_resource_uri: usize = 29;
-        pub const template: usize = 30;
+        pub const content_template_selector: usize = 29;
+        pub const default_style_resource_uri: usize = 30;
+        pub const template: usize = 31;
     };
     pub const time_picker = struct {
         pub const header: usize = 0;
@@ -1741,9 +1778,10 @@ pub const Prop = struct {
         pub const data_context: usize = 9;
         pub const language: usize = 10;
         pub const resources: usize = 11;
-        pub const default_style_resource_uri: usize = 12;
-        pub const template: usize = 13;
-        pub const command: usize = 14;
+        pub const content_template_selector: usize = 12;
+        pub const default_style_resource_uri: usize = 13;
+        pub const template: usize = 14;
+        pub const command: usize = 15;
     };
     pub const tool_tip = struct {
         pub const is_open: usize = 0;
@@ -1761,9 +1799,10 @@ pub const Prop = struct {
         pub const data_context: usize = 12;
         pub const language: usize = 13;
         pub const resources: usize = 14;
-        pub const default_style_resource_uri: usize = 15;
-        pub const template: usize = 16;
-        pub const placement_target: usize = 17;
+        pub const content_template_selector: usize = 15;
+        pub const default_style_resource_uri: usize = 16;
+        pub const template: usize = 17;
+        pub const placement_target: usize = 18;
     };
     pub const tree_view = struct {
         pub const selection_mode: usize = 0;
@@ -1784,6 +1823,7 @@ pub const Prop = struct {
         pub const resources: usize = 15;
         pub const default_style_resource_uri: usize = 16;
         pub const template: usize = 17;
+        pub const item_template_selector: usize = 18;
     };
     pub const variable_sized_wrap_grid = struct {
         pub const item_height: usize = 0;
@@ -1848,6 +1888,7 @@ pub const Prop = struct {
     pub const geometry_group = struct {
         pub const fill_rule: usize = 0;
         pub const children: usize = 1;
+        pub const transform: usize = 2;
     };
     pub const ellipse = struct {
         pub const tag: usize = 0;
@@ -1949,6 +1990,17 @@ pub const Prop = struct {
         pub const stroke_start_line_cap: usize = 12;
         pub const stroke_thickness: usize = 13;
         pub const stroke_dash_array: usize = 14;
+    };
+};
+
+pub const ManualOp = struct {
+    pub const rich_edit_box = struct {
+        pub const document_text: usize = 1048576;
+        pub const selection_text: usize = 1048577;
+        pub const selection_foreground_color: usize = 1048578;
+        pub const paragraph_list_type: usize = 1048579;
+        pub const math_mode: usize = 1048580;
+        pub const math: usize = 1048581;
     };
 };
 
@@ -2873,11 +2925,11 @@ pub fn descriptor(index: usize) desc.Descriptor {
     return switch (index) {
         0 => .{ .name = "AnimatedIcon", .target_type = "AnimatedIcon", .prop_count = 7, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         1 => .{ .name = "AnnotatedScrollBar", .target_type = "AnnotatedScrollBar", .prop_count = 13, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        2 => .{ .name = "AppBarButton", .target_type = "AppBarButton", .prop_count = 21, .children = .single_content, .child_slots = &.{ "content", "flyout", "icon", }, .items_prop_slot = null, .default_style_key = "DefaultAppBarButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        2 => .{ .name = "AppBarButton", .target_type = "AppBarButton", .prop_count = 22, .children = .single_content, .child_slots = &.{ "content", "flyout", "icon", }, .items_prop_slot = null, .default_style_key = "DefaultAppBarButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         3 => .{ .name = "AppBarSeparator", .target_type = "AppBarSeparator", .prop_count = 11, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = "DefaultAppBarSeparatorStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        4 => .{ .name = "ToggleButton", .target_type = "ToggleButton", .prop_count = 17, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultToggleButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        5 => .{ .name = "AppBarToggleButton", .target_type = "AppBarToggleButton", .prop_count = 23, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultAppBarToggleButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        6 => .{ .name = "AutoSuggestBox", .target_type = "AutoSuggestBox", .prop_count = 27, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 12, .default_style_key = "DefaultAutoSuggestBoxStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        4 => .{ .name = "ToggleButton", .target_type = "ToggleButton", .prop_count = 18, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultToggleButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        5 => .{ .name = "AppBarToggleButton", .target_type = "AppBarToggleButton", .prop_count = 24, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultAppBarToggleButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        6 => .{ .name = "AutoSuggestBox", .target_type = "AutoSuggestBox", .prop_count = 29, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 12, .default_style_key = "DefaultAutoSuggestBoxStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         7 => .{ .name = "BitmapIcon", .target_type = "BitmapIcon", .prop_count = 6, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         8 => .{ .name = "BitmapIconSource", .target_type = "BitmapIconSource", .prop_count = 2, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         9 => .{ .name = "Border", .target_type = "Border", .prop_count = 6, .children = .single_content, .child_slots = &.{ "child", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = false, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
@@ -2886,23 +2938,23 @@ pub fn descriptor(index: usize) desc.Descriptor {
         12 => .{ .name = "CalendarView", .target_type = "CalendarView", .prop_count = 82, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = "DefaultCalendarViewStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         13 => .{ .name = "Canvas", .target_type = "Canvas", .prop_count = 6, .children = .panel, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         14 => .{ .name = "ColorPicker", .target_type = "ColorPicker", .prop_count = 29, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = "DefaultColorPickerStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        15 => .{ .name = "ComboBox", .target_type = "ComboBox", .prop_count = 28, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 0, .default_style_key = "DefaultComboBoxStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        16 => .{ .name = "CommandBar", .target_type = "CommandBar", .prop_count = 20, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 3, .default_style_key = "DefaultCommandBarStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        17 => .{ .name = "CommandBarFlyout", .target_type = "CommandBarFlyout", .prop_count = 8, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 1, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        18 => .{ .name = "ContentDialog", .target_type = "ContentDialog", .prop_count = 30, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        15 => .{ .name = "ComboBox", .target_type = "ComboBox", .prop_count = 30, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 0, .default_style_key = "DefaultComboBoxStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        16 => .{ .name = "CommandBar", .target_type = "CommandBar", .prop_count = 21, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 3, .default_style_key = "DefaultCommandBarStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        17 => .{ .name = "CommandBarFlyout", .target_type = "CommandBarFlyout", .prop_count = 9, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 1, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        18 => .{ .name = "ContentDialog", .target_type = "ContentDialog", .prop_count = 31, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         19 => .{ .name = "ContentPresenter", .target_type = "ContentPresenter", .prop_count = 31, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         20 => .{ .name = "DatePicker", .target_type = "DatePicker", .prop_count = 24, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        21 => .{ .name = "DropDownButton", .target_type = "DropDownButton", .prop_count = 15, .children = .named_slots, .child_slots = &.{ "content", "flyout", }, .items_prop_slot = null, .default_style_key = "DefaultDropDownButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        22 => .{ .name = "Expander", .target_type = "Expander", .prop_count = 15, .children = .named_slots, .child_slots = &.{ "header", "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        23 => .{ .name = "FlipView", .target_type = "FlipView", .prop_count = 18, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 1, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        24 => .{ .name = "Flyout", .target_type = "Flyout", .prop_count = 11, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        25 => .{ .name = "FontIcon", .target_type = "FontIcon", .prop_count = 7, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = false, .corner_radius = false, .border_thickness = false, .selection_highlight = false } },
+        21 => .{ .name = "DropDownButton", .target_type = "DropDownButton", .prop_count = 16, .children = .named_slots, .child_slots = &.{ "content", "flyout", }, .items_prop_slot = null, .default_style_key = "DefaultDropDownButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        22 => .{ .name = "Expander", .target_type = "Expander", .prop_count = 17, .children = .named_slots, .child_slots = &.{ "header", "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        23 => .{ .name = "FlipView", .target_type = "FlipView", .prop_count = 20, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 1, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        24 => .{ .name = "Flyout", .target_type = "Flyout", .prop_count = 12, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        25 => .{ .name = "FontIcon", .target_type = "FontIcon", .prop_count = 9, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = false, .corner_radius = false, .border_thickness = false, .selection_highlight = false } },
         26 => .{ .name = "FontIconSource", .target_type = "FontIconSource", .prop_count = 7, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        27 => .{ .name = "Frame", .target_type = "Frame", .prop_count = 15, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        27 => .{ .name = "Frame", .target_type = "Frame", .prop_count = 16, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         28 => .{ .name = "Grid", .target_type = "Grid", .prop_count = 13, .children = .panel, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        29 => .{ .name = "GridView", .target_type = "GridView", .prop_count = 37, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 1, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        30 => .{ .name = "GridViewPanel", .target_type = "GridView", .prop_count = 37, .children = .panel, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        31 => .{ .name = "HyperlinkButton", .target_type = "HyperlinkButton", .prop_count = 16, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultHyperlinkButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        29 => .{ .name = "GridView", .target_type = "GridView", .prop_count = 39, .children = .items_host, .child_slots = &.{}, .items_prop_slot = 1, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        30 => .{ .name = "GridViewPanel", .target_type = "GridView", .prop_count = 39, .children = .panel, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        31 => .{ .name = "HyperlinkButton", .target_type = "HyperlinkButton", .prop_count = 17, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultHyperlinkButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         32 => .{ .name = "ImageIcon", .target_type = "ImageIcon", .prop_count = 5, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         33 => .{ .name = "ImageIconSource", .target_type = "ImageIconSource", .prop_count = 1, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         34 => .{ .name = "InfoBadge", .target_type = "InfoBadge", .prop_count = 11, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultInfoBadgeStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
@@ -2915,21 +2967,21 @@ pub fn descriptor(index: usize) desc.Descriptor {
         41 => .{ .name = "MediaPlayerElement", .target_type = "MediaPlayerElement", .prop_count = 16, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         42 => .{ .name = "MenuBar", .target_type = "MenuBar", .prop_count = 9, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 0, .default_style_key = "DefaultMenuBarStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         43 => .{ .name = "MenuBarItem", .target_type = "MenuBarItem", .prop_count = 10, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 1, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        44 => .{ .name = "MenuFlyout", .target_type = "MenuFlyout", .prop_count = 8, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 0, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        44 => .{ .name = "MenuFlyout", .target_type = "MenuFlyout", .prop_count = 9, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 0, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         45 => .{ .name = "MenuFlyoutItem", .target_type = "MenuFlyoutItem", .prop_count = 14, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         46 => .{ .name = "MenuFlyoutSeparator", .target_type = "MenuFlyoutSeparator", .prop_count = 9, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         47 => .{ .name = "MenuFlyoutSubItem", .target_type = "MenuFlyoutSubItem", .prop_count = 11, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        48 => .{ .name = "NavigationView", .target_type = "NavigationView", .prop_count = 37, .children = .named_slots, .child_slots = &.{ "content", "pane_footer", "header", "pane_header", "pane_custom_content", "auto_suggest_box", "content_overlay", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        49 => .{ .name = "NavigationViewItem", .target_type = "NavigationViewItem", .prop_count = 20, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        50 => .{ .name = "NavigationViewItemHeader", .target_type = "NavigationViewItemHeader", .prop_count = 13, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = false, .corner_radius = false, .border_thickness = false, .selection_highlight = false } },
+        48 => .{ .name = "NavigationView", .target_type = "NavigationView", .prop_count = 39, .children = .named_slots, .child_slots = &.{ "content", "pane_footer", "header", "pane_header", "pane_custom_content", "auto_suggest_box", "content_overlay", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        49 => .{ .name = "NavigationViewItem", .target_type = "NavigationViewItem", .prop_count = 21, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        50 => .{ .name = "NavigationViewItemHeader", .target_type = "NavigationViewItemHeader", .prop_count = 14, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = false, .corner_radius = false, .border_thickness = false, .selection_highlight = false } },
         51 => .{ .name = "NumberBox", .target_type = "NumberBox", .prop_count = 28, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         52 => .{ .name = "PasswordBox", .target_type = "PasswordBox", .prop_count = 23, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = "DefaultPasswordBoxStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         53 => .{ .name = "PathIcon", .target_type = "PathIcon", .prop_count = 5, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         54 => .{ .name = "PersonPicture", .target_type = "PersonPicture", .prop_count = 19, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         55 => .{ .name = "PipsPager", .target_type = "PipsPager", .prop_count = 20, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        56 => .{ .name = "Pivot", .target_type = "Pivot", .prop_count = 26, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 3, .default_style_key = "DefaultPivotStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        56 => .{ .name = "Pivot", .target_type = "Pivot", .prop_count = 28, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 3, .default_style_key = "DefaultPivotStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         57 => .{ .name = "Popup", .target_type = "Popup", .prop_count = 14, .children = .single_content, .child_slots = &.{ "child", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        58 => .{ .name = "RepeatButton", .target_type = "RepeatButton", .prop_count = 17, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultRepeatButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        58 => .{ .name = "RepeatButton", .target_type = "RepeatButton", .prop_count = 18, .children = .named_slots, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultRepeatButtonStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         59 => .{ .name = "ScrollBar", .target_type = "ScrollBar", .prop_count = 13, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         60 => .{ .name = "ProgressBar", .target_type = "ProgressBar", .prop_count = 13, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = "DefaultProgressBarStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         61 => .{ .name = "ProgressRing", .target_type = "ProgressRing", .prop_count = 9, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
@@ -2944,23 +2996,23 @@ pub fn descriptor(index: usize) desc.Descriptor {
         70 => .{ .name = "SelectorBar", .target_type = "SelectorBar", .prop_count = 10, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 0, .default_style_key = "DefaultSelectorBarStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         71 => .{ .name = "SelectorBarItem", .target_type = "SelectorBarItem", .prop_count = 13, .children = .named_slots, .child_slots = &.{ "icon", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = false, .corner_radius = false, .border_thickness = false, .selection_highlight = false } },
         72 => .{ .name = "SemanticZoom", .target_type = "SemanticZoom", .prop_count = 14, .children = .named_slots, .child_slots = &.{ "zoomed_in_view", "zoomed_out_view", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        73 => .{ .name = "SplitButton", .target_type = "SplitButton", .prop_count = 15, .children = .named_slots, .child_slots = &.{ "content", "flyout", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        73 => .{ .name = "SplitButton", .target_type = "SplitButton", .prop_count = 16, .children = .named_slots, .child_slots = &.{ "content", "flyout", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         74 => .{ .name = "SplitMenuFlyoutItem", .target_type = "SplitMenuFlyoutItem", .prop_count = 16, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         75 => .{ .name = "SplitView", .target_type = "SplitView", .prop_count = 15, .children = .named_slots, .child_slots = &.{ "pane", "content", }, .items_prop_slot = null, .default_style_key = "DefaultSplitViewStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = false, .corner_radius = false, .border_thickness = false, .selection_highlight = false } },
         76 => .{ .name = "StackPanel", .target_type = "StackPanel", .prop_count = 9, .children = .panel, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = false, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        77 => .{ .name = "SwipeControl", .target_type = "SwipeControl", .prop_count = 16, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultSwipeControlStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        77 => .{ .name = "SwipeControl", .target_type = "SwipeControl", .prop_count = 17, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultSwipeControlStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         78 => .{ .name = "SwipeItem", .target_type = "SwipeItem", .prop_count = 7, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         79 => .{ .name = "SwipeItems", .target_type = "SwipeItems", .prop_count = 1, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         80 => .{ .name = "SymbolIcon", .target_type = "SymbolIcon", .prop_count = 5, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         81 => .{ .name = "SystemBackdropElement", .target_type = "SystemBackdropElement", .prop_count = 6, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        82 => .{ .name = "TabView", .target_type = "TabView", .prop_count = 26, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 7, .default_style_key = "DefaultTabViewStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        83 => .{ .name = "TeachingTip", .target_type = "TeachingTip", .prop_count = 31, .children = .named_slots, .child_slots = &.{ "content", "hero_content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        82 => .{ .name = "TabView", .target_type = "TabView", .prop_count = 27, .children = .native_items, .child_slots = &.{}, .items_prop_slot = 7, .default_style_key = "DefaultTabViewStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        83 => .{ .name = "TeachingTip", .target_type = "TeachingTip", .prop_count = 32, .children = .named_slots, .child_slots = &.{ "content", "hero_content", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         84 => .{ .name = "TimePicker", .target_type = "TimePicker", .prop_count = 16, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         85 => .{ .name = "TitleBar", .target_type = "TitleBar", .prop_count = 16, .children = .named_slots, .child_slots = &.{ "content", "left_header", "right_header", "icon_source", }, .items_prop_slot = null, .default_style_key = "DefaultTitleBarStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         86 => .{ .name = "ToggleMenuFlyoutItem", .target_type = "ToggleMenuFlyoutItem", .prop_count = 15, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        87 => .{ .name = "ToggleSplitButton", .target_type = "ToggleSplitButton", .prop_count = 15, .children = .named_slots, .child_slots = &.{ "content", "flyout", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        88 => .{ .name = "ToolTip", .target_type = "ToolTip", .prop_count = 18, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultToolTipStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        89 => .{ .name = "TreeView", .target_type = "TreeView", .prop_count = 18, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        87 => .{ .name = "ToggleSplitButton", .target_type = "ToggleSplitButton", .prop_count = 16, .children = .named_slots, .child_slots = &.{ "content", "flyout", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        88 => .{ .name = "ToolTip", .target_type = "ToolTip", .prop_count = 19, .children = .single_content, .child_slots = &.{ "content", }, .items_prop_slot = null, .default_style_key = "DefaultToolTipStyle", .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        89 => .{ .name = "TreeView", .target_type = "TreeView", .prop_count = 19, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         90 => .{ .name = "VariableSizedWrapGrid", .target_type = "VariableSizedWrapGrid", .prop_count = 12, .children = .panel, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         91 => .{ .name = "Viewbox", .target_type = "Viewbox", .prop_count = 6, .children = .single_content, .child_slots = &.{ "child", }, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         92 => .{ .name = "WebView2", .target_type = "WebView2", .prop_count = 8, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
@@ -2968,7 +3020,7 @@ pub fn descriptor(index: usize) desc.Descriptor {
         94 => .{ .name = "XamlUICommand", .target_type = "XamlUICommand", .prop_count = 5, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         95 => .{ .name = "StandardUICommand", .target_type = "StandardUICommand", .prop_count = 5, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         96 => .{ .name = "AcrylicBrush", .target_type = "AcrylicBrush", .prop_count = 6, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = false, .stroke = false, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
-        97 => .{ .name = "GeometryGroup", .target_type = "GeometryGroup", .prop_count = 2, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = true, .stroke = true, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
+        97 => .{ .name = "GeometryGroup", .target_type = "GeometryGroup", .prop_count = 3, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = true, .stroke = true, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         98 => .{ .name = "Ellipse", .target_type = "Ellipse", .prop_count = 13, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = true, .stroke = true, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         99 => .{ .name = "Line", .target_type = "Line", .prop_count = 17, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = true, .stroke = true, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
         100 => .{ .name = "Path", .target_type = "Path", .prop_count = 14, .children = .none, .child_slots = &.{}, .items_prop_slot = null, .default_style_key = null, .style_dps = .{ .fill = true, .stroke = true, .foreground = true, .padding = true, .corner_radius = true, .border_thickness = true, .selection_highlight = false } },
@@ -3342,17 +3394,17 @@ pub fn setProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_DisplayMemberPath", hs.handle);
                 },
-                21 => {
+                22 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Tag", boxed);
                 },
-                22 => {
+                23 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_DataContext", boxed);
                 },
-                23 => {
+                24 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Language", hs.handle);
@@ -3629,32 +3681,32 @@ pub fn setProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_DisplayMemberPath", hs.handle);
                 },
-                18 => {
+                19 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValuePath", hs.handle);
                 },
-                19 => {
+                20 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValue", boxed);
                 },
-                20 => {
+                21 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedItem", boxed);
                 },
-                22 => {
+                23 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Tag", boxed);
                 },
-                23 => {
+                24 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_DataContext", boxed);
                 },
-                24 => {
+                25 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Language", hs.handle);
@@ -3942,32 +3994,32 @@ pub fn setProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_DisplayMemberPath", hs.handle);
                 },
-                9 => {
+                10 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValuePath", hs.handle);
                 },
-                10 => {
+                11 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValue", boxed);
                 },
-                11 => {
+                12 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedItem", boxed);
                 },
-                13 => {
+                14 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Tag", boxed);
                 },
-                14 => {
+                15 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_DataContext", boxed);
                 },
-                15 => {
+                16 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Language", hs.handle);
@@ -3997,17 +4049,17 @@ pub fn setProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot
                 },
                 1 => try putOn(obj, &gen.IID_IFontIcon, gen.IFontIcon_Vtbl, "put_FontSize", value.number),
                 2 => try putOn(obj, &gen.IID_IFontIcon, gen.IFontIcon_Vtbl, "put_MirroredWhenRightToLeft", value.flag != 0),
-                3 => {
+                4 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Tag", boxed);
                 },
-                4 => {
+                5 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_DataContext", boxed);
                 },
-                5 => {
+                6 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Language", hs.handle);
@@ -4092,47 +4144,47 @@ pub fn setProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_DisplayMemberPath", hs.handle);
                 },
-                12 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_DataFetchSize", value.number),
-                13 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingThreshold", value.number),
-                14 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingTrigger", value.flag),
-                15 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsMultiSelectCheckBoxEnabled", value.flag != 0),
-                16 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsSwipeEnabled", value.flag != 0),
-                17 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ReorderMode", value.flag),
-                18 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ShowsScrollingPlaceholders", value.flag != 0),
-                19 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_SingleSelectionFollowsFocus", value.flag != 0),
-                20 => {
+                13 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_DataFetchSize", value.number),
+                14 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingThreshold", value.number),
+                15 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingTrigger", value.flag),
+                16 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsMultiSelectCheckBoxEnabled", value.flag != 0),
+                17 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsSwipeEnabled", value.flag != 0),
+                18 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ReorderMode", value.flag),
+                19 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ShowsScrollingPlaceholders", value.flag != 0),
+                20 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_SingleSelectionFollowsFocus", value.flag != 0),
+                21 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_Footer", boxed);
                 },
-                25 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsActiveView", value.flag != 0),
-                26 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsZoomedInView", value.flag != 0),
-                27 => {
+                26 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsActiveView", value.flag != 0),
+                27 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsZoomedInView", value.flag != 0),
+                28 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValuePath", hs.handle);
                 },
-                28 => {
+                29 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValue", boxed);
                 },
-                29 => {
+                30 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedItem", boxed);
                 },
-                31 => {
+                32 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Tag", boxed);
                 },
-                32 => {
+                33 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_DataContext", boxed);
                 },
-                33 => {
+                34 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Language", hs.handle);
@@ -4150,48 +4202,48 @@ pub fn setProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_DisplayMemberPath", hs.handle);
                 },
-                13 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_DataFetchSize", value.number),
-                14 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingThreshold", value.number),
-                15 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingTrigger", value.flag),
-                16 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsMultiSelectCheckBoxEnabled", value.flag != 0),
-                17 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsSwipeEnabled", value.flag != 0),
-                18 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ReorderMode", value.flag),
-                19 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_SelectionMode", value.flag),
-                20 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ShowsScrollingPlaceholders", value.flag != 0),
-                21 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_SingleSelectionFollowsFocus", value.flag != 0),
-                22 => {
+                14 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_DataFetchSize", value.number),
+                15 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingThreshold", value.number),
+                16 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IncrementalLoadingTrigger", value.flag),
+                17 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsMultiSelectCheckBoxEnabled", value.flag != 0),
+                18 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_IsSwipeEnabled", value.flag != 0),
+                19 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ReorderMode", value.flag),
+                20 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_SelectionMode", value.flag),
+                21 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_ShowsScrollingPlaceholders", value.flag != 0),
+                22 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_SingleSelectionFollowsFocus", value.flag != 0),
+                23 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_Footer", boxed);
                 },
-                27 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsActiveView", value.flag != 0),
-                28 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsZoomedInView", value.flag != 0),
-                29 => {
+                28 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsActiveView", value.flag != 0),
+                29 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_IsZoomedInView", value.flag != 0),
+                30 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValuePath", hs.handle);
                 },
-                30 => {
+                31 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedValue", boxed);
                 },
-                31 => {
+                32 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_SelectedItem", boxed);
                 },
-                33 => {
+                34 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Tag", boxed);
                 },
-                34 => {
+                35 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_DataContext", boxed);
                 },
-                35 => {
+                36 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Language", hs.handle);
@@ -4924,34 +4976,34 @@ pub fn setProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_DisplayMemberPath", hs.handle);
                 },
-                23 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_HeaderFocusVisualPlacement", value.flag),
-                24 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_IsHeaderItemsCarouselEnabled", value.flag != 0),
-                25 => {
+                24 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_HeaderFocusVisualPlacement", value.flag),
+                25 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_IsHeaderItemsCarouselEnabled", value.flag != 0),
+                26 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_RightHeader", boxed);
                 },
-                26 => {
+                27 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_SelectedItem", boxed);
                 },
-                27 => {
+                28 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_LeftHeader", boxed);
                 },
-                32 => {
+                33 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Tag", boxed);
                 },
-                33 => {
+                34 => {
                     const boxed = try boxString(allocator, value.text);
                     defer releaseObject(boxed);
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_DataContext", boxed);
                 },
-                34 => {
+                35 => {
                     var hs = try hstring.HString.initUtf8(allocator, value.text);
                     defer hs.deinit();
                     try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Language", hs.handle);
@@ -6299,7 +6351,7 @@ pub fn setChild(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slo
             switch (slot) {
                 0 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_Content", child),
                 1 => try putOn(obj, &gen.IID_IButton, gen.IButton_Vtbl, "put_Flyout", child),
-                2 => try putOn(obj, &gen.IID_IAppBarButton, gen.IAppBarButton_Vtbl, "put_Icon", child),
+                2 => try putTypedChild(obj, &gen.IID_IAppBarButton, gen.IAppBarButton_Vtbl, "put_Icon", child, &gen.IID_IIconElement, gen.IIconElement_Vtbl),
                 else => return error.UnknownGeneratedChildSlot,
             }
         },
@@ -6317,7 +6369,7 @@ pub fn setChild(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slo
         },
         9 => {
             switch (slot) {
-                0 => try putOn(obj, &gen.IID_IBorder, gen.IBorder_Vtbl, "put_Child", child),
+                0 => try putTypedChild(obj, &gen.IID_IBorder, gen.IBorder_Vtbl, "put_Child", child, &gen.IID_IUIElement, gen.IUIElement_Vtbl),
                 else => return error.UnknownGeneratedChildSlot,
             }
         },
@@ -6405,7 +6457,7 @@ pub fn setChild(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slo
         },
         69 => {
             switch (slot) {
-                0 => try putOn(obj, &gen.IID_IScrollView, gen.IScrollView_Vtbl, "put_Content", child),
+                0 => try putTypedChild(obj, &gen.IID_IScrollView, gen.IScrollView_Vtbl, "put_Content", child, &gen.IID_IUIElement, gen.IUIElement_Vtbl),
                 else => return error.UnknownGeneratedChildSlot,
             }
         },
@@ -6608,6 +6660,10 @@ pub fn structSetter(index: usize, slot: usize) ?StructSpec {
             68 => .{ .kind = .font_weight, .setter = struct_set_12_68 },
             else => null,
         },
+        25 => switch (slot) {
+            3 => .{ .kind = .font_weight, .setter = struct_set_25_3 },
+            else => null,
+        },
         92 => switch (slot) {
             3 => .{ .kind = .color, .setter = struct_set_92_3 },
             else => null,
@@ -6653,6 +6709,9 @@ fn struct_set_12_67(obj: *anyopaque, value: Value) anyerror!void {
 fn struct_set_12_68(obj: *anyopaque, value: Value) anyerror!void {
     try putOn(obj, &gen.IID_ICalendarView, gen.ICalendarView_Vtbl, "put_TodayFontWeight", gen.FontWeight{ .Weight = @intCast(value.flag) });
 }
+fn struct_set_25_3(obj: *anyopaque, value: Value) anyerror!void {
+    try putOn(obj, &gen.IID_IFontIcon, gen.IFontIcon_Vtbl, "put_FontWeight", gen.FontWeight{ .Weight = @intCast(value.flag) });
+}
 fn struct_set_92_3(obj: *anyopaque, value: Value) anyerror!void {
     try putOn(obj, &gen.IID_IWebView2, gen.IWebView2_Vtbl, "put_DefaultBackgroundColor", gen.Color{ .A = @intCast((value.color >> 24) & 0xff), .R = @intCast((value.color >> 16) & 0xff), .G = @intCast((value.color >> 8) & 0xff), .B = @intCast(value.color & 0xff) });
 }
@@ -6662,9 +6721,9 @@ fn struct_set_96_5(obj: *anyopaque, value: Value) anyerror!void {
 pub fn putIrefBoolProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usize, slot: usize, value: Value) !bool {
     switch (index) {
         15 => switch (slot) {
-            21 => {
+            22 => {
                 const b: ?bool = switch (value) { .opt_bool => |v| v, .flag => |v| v != 0, else => null };
-                const boxed: ?*anyopaque = if (b) |v| try boxBool(allocator, v) else null;
+                const boxed: ?*anyopaque = if (b) |v| try boxBoolIref(allocator, v) else null;
                 defer if (boxed) |p| releaseObject(p);
                 try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_IsSynchronizedWithCurrentItem", boxed);
                 return true;
@@ -6672,9 +6731,9 @@ pub fn putIrefBoolProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usi
             else => {},
         },
         23 => switch (slot) {
-            12 => {
+            13 => {
                 const b: ?bool = switch (value) { .opt_bool => |v| v, .flag => |v| v != 0, else => null };
-                const boxed: ?*anyopaque = if (b) |v| try boxBool(allocator, v) else null;
+                const boxed: ?*anyopaque = if (b) |v| try boxBoolIref(allocator, v) else null;
                 defer if (boxed) |p| releaseObject(p);
                 try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_IsSynchronizedWithCurrentItem", boxed);
                 return true;
@@ -6682,9 +6741,9 @@ pub fn putIrefBoolProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usi
             else => {},
         },
         29 => switch (slot) {
-            30 => {
+            31 => {
                 const b: ?bool = switch (value) { .opt_bool => |v| v, .flag => |v| v != 0, else => null };
-                const boxed: ?*anyopaque = if (b) |v| try boxBool(allocator, v) else null;
+                const boxed: ?*anyopaque = if (b) |v| try boxBoolIref(allocator, v) else null;
                 defer if (boxed) |p| releaseObject(p);
                 try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_IsSynchronizedWithCurrentItem", boxed);
                 return true;
@@ -6692,9 +6751,9 @@ pub fn putIrefBoolProp(obj: *anyopaque, allocator: std.mem.Allocator, index: usi
             else => {},
         },
         30 => switch (slot) {
-            32 => {
+            33 => {
                 const b: ?bool = switch (value) { .opt_bool => |v| v, .flag => |v| v != 0, else => null };
-                const boxed: ?*anyopaque = if (b) |v| try boxBool(allocator, v) else null;
+                const boxed: ?*anyopaque = if (b) |v| try boxBoolIref(allocator, v) else null;
                 defer if (boxed) |p| releaseObject(p);
                 try putOn(obj, &gen.IID_ISelector, gen.ISelector_Vtbl, "put_IsSynchronizedWithCurrentItem", boxed);
                 return true;
@@ -6805,7 +6864,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             7 => "ContentTemplate",
             8 => "ContentTransitions",
             17 => "Resources",
-            20 => "Template",
+            21 => "Template",
             else => null,
         },
         3 => switch (slot) {
@@ -6817,22 +6876,23 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             3 => "ContentTemplate",
             4 => "ContentTransitions",
             14 => "Resources",
-            16 => "Template",
+            17 => "Template",
             else => null,
         },
         5 => switch (slot) {
             9 => "ContentTemplate",
             10 => "ContentTransitions",
             20 => "Resources",
-            23 => "Template",
+            24 => "Template",
             else => null,
         },
         6 => switch (slot) {
             18 => "ItemsPanel",
             19 => "ItemTemplate",
             20 => "ItemContainerTransitions",
-            24 => "Resources",
-            26 => "Template",
+            21 => "ItemContainerStyle",
+            25 => "Resources",
+            27 => "Template",
             else => null,
         },
         7 => switch (slot) {
@@ -6880,8 +6940,9 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             15 => "ItemsPanel",
             16 => "ItemTemplate",
             17 => "ItemContainerTransitions",
-            25 => "Resources",
-            27 => "Template",
+            18 => "ItemContainerStyle",
+            26 => "Resources",
+            28 => "Template",
             else => null,
         },
         16 => switch (slot) {
@@ -6889,7 +6950,11 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             9 => "ContentTemplate",
             10 => "ContentTransitions",
             17 => "Resources",
-            19 => "Template",
+            20 => "Template",
+            else => null,
+        },
+        17 => switch (slot) {
+            8 => "SystemBackdrop",
             else => null,
         },
         18 => switch (slot) {
@@ -6897,7 +6962,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             16 => "ContentTemplate",
             17 => "ContentTransitions",
             27 => "Resources",
-            29 => "Template",
+            30 => "Template",
             else => null,
         },
         19 => switch (slot) {
@@ -6914,7 +6979,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             1 => "ContentTemplate",
             2 => "ContentTransitions",
             11 => "Resources",
-            13 => "Template",
+            14 => "Template",
             else => null,
         },
         22 => switch (slot) {
@@ -6922,25 +6987,30 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             4 => "ContentTransitions",
             8 => "HeaderTemplate",
             12 => "Resources",
-            14 => "Template",
+            15 => "Template",
             else => null,
         },
         23 => switch (slot) {
             7 => "ItemsPanel",
             8 => "ItemContainerTransitions",
-            16 => "Resources",
-            18 => "Template",
+            9 => "ItemContainerStyle",
+            17 => "Resources",
+            19 => "Template",
+            else => null,
+        },
+        24 => switch (slot) {
+            10 => "SystemBackdrop",
             else => null,
         },
         25 => switch (slot) {
-            6 => "Resources",
+            7 => "Resources",
             else => null,
         },
         27 => switch (slot) {
             4 => "ContentTemplate",
             5 => "ContentTransitions",
             12 => "Resources",
-            14 => "Template",
+            15 => "Template",
             else => null,
         },
         28 => switch (slot) {
@@ -6952,31 +7022,33 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
         29 => switch (slot) {
             10 => "ItemsPanel",
             11 => "ItemContainerTransitions",
-            21 => "FooterTemplate",
-            22 => "HeaderTemplate",
-            23 => "HeaderTransitions",
-            24 => "FooterTransitions",
-            34 => "Resources",
-            36 => "Template",
+            12 => "ItemContainerStyle",
+            22 => "FooterTemplate",
+            23 => "HeaderTemplate",
+            24 => "HeaderTransitions",
+            25 => "FooterTransitions",
+            35 => "Resources",
+            37 => "Template",
             else => null,
         },
         30 => switch (slot) {
             10 => "ItemsPanel",
             11 => "ItemTemplate",
             12 => "ItemContainerTransitions",
-            23 => "FooterTemplate",
-            24 => "HeaderTemplate",
-            25 => "HeaderTransitions",
-            26 => "FooterTransitions",
-            36 => "Resources",
-            38 => "Template",
+            13 => "ItemContainerStyle",
+            24 => "FooterTemplate",
+            25 => "HeaderTemplate",
+            26 => "HeaderTransitions",
+            27 => "FooterTransitions",
+            37 => "Resources",
+            39 => "Template",
             else => null,
         },
         31 => switch (slot) {
             2 => "ContentTemplate",
             3 => "ContentTransitions",
             12 => "Resources",
-            14 => "Template",
+            15 => "Template",
             else => null,
         },
         32 => switch (slot) {
@@ -7026,6 +7098,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
         },
         44 => switch (slot) {
             0 => "MenuFlyoutPresenterStyle",
+            6 => "SystemBackdrop",
             else => null,
         },
         45 => switch (slot) {
@@ -7051,21 +7124,21 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             26 => "MenuItemContainerStyle",
             27 => "PaneToggleButtonStyle",
             34 => "Resources",
-            36 => "Template",
+            37 => "Template",
             else => null,
         },
         49 => switch (slot) {
             8 => "ContentTemplate",
             9 => "ContentTransitions",
             17 => "Resources",
-            19 => "Template",
+            20 => "Template",
             else => null,
         },
         50 => switch (slot) {
             1 => "ContentTemplate",
             2 => "ContentTransitions",
             10 => "Resources",
-            12 => "Template",
+            13 => "Template",
             else => null,
         },
         51 => switch (slot) {
@@ -7098,12 +7171,13 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             20 => "ItemsPanel",
             21 => "ItemTemplate",
             22 => "ItemContainerTransitions",
-            28 => "HeaderTemplate",
-            29 => "LeftHeaderTemplate",
-            30 => "RightHeaderTemplate",
-            31 => "TitleTemplate",
-            35 => "Resources",
-            37 => "Template",
+            23 => "ItemContainerStyle",
+            29 => "HeaderTemplate",
+            30 => "LeftHeaderTemplate",
+            31 => "RightHeaderTemplate",
+            32 => "TitleTemplate",
+            36 => "Resources",
+            38 => "Template",
             else => null,
         },
         57 => switch (slot) {
@@ -7115,7 +7189,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             3 => "ContentTemplate",
             4 => "ContentTransitions",
             13 => "Resources",
-            15 => "Template",
+            16 => "Template",
             else => null,
         },
         59 => switch (slot) {
@@ -7194,7 +7268,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             4 => "ContentTemplate",
             5 => "ContentTransitions",
             12 => "Resources",
-            14 => "Template",
+            15 => "Template",
             else => null,
         },
         74 => switch (slot) {
@@ -7217,7 +7291,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             5 => "ContentTemplate",
             6 => "ContentTransitions",
             13 => "Resources",
-            15 => "Template",
+            16 => "Template",
             else => null,
         },
         80 => switch (slot) {
@@ -7240,7 +7314,7 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             20 => "ContentTemplate",
             21 => "ContentTransitions",
             28 => "Resources",
-            30 => "Template",
+            31 => "Template",
             else => null,
         },
         84 => switch (slot) {
@@ -7263,14 +7337,14 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
             2 => "ContentTemplate",
             3 => "ContentTransitions",
             11 => "Resources",
-            13 => "Template",
+            14 => "Template",
             else => null,
         },
         88 => switch (slot) {
             5 => "ContentTemplate",
             6 => "ContentTransitions",
             14 => "Resources",
-            16 => "Template",
+            17 => "Template",
             else => null,
         },
         89 => switch (slot) {
@@ -7292,6 +7366,10 @@ pub fn templateSetter(index: usize, slot: usize) ?[]const u8 {
         },
         92 => switch (slot) {
             7 => "Resources",
+            else => null,
+        },
+        97 => switch (slot) {
+            2 => "Transform",
             else => null,
         },
         98 => switch (slot) {
@@ -7344,7 +7422,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             7 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             8 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             17 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            20 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            21 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         3 => switch (slot) {
@@ -7356,22 +7434,23 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             3 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             4 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             14 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            16 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            17 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         5 => switch (slot) {
             9 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             10 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             20 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            23 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            24 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         6 => switch (slot) {
             18 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemsPanel", tmpl),
             19 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplate", tmpl),
             20 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerTransitions", tmpl),
-            24 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            26 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            21 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerStyle", tmpl),
+            25 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            27 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         7 => switch (slot) {
@@ -7419,8 +7498,9 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             15 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemsPanel", tmpl),
             16 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplate", tmpl),
             17 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerTransitions", tmpl),
-            25 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            27 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            18 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerStyle", tmpl),
+            26 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            28 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         16 => switch (slot) {
@@ -7428,7 +7508,11 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             9 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             10 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             17 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            19 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            20 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            else => {},
+        },
+        17 => switch (slot) {
+            8 => try putOn(obj, &gen.IID_IFlyoutBase2, gen.IFlyoutBase2_Vtbl, "put_SystemBackdrop", tmpl),
             else => {},
         },
         18 => switch (slot) {
@@ -7436,7 +7520,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             16 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             17 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             27 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            29 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            30 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         19 => switch (slot) {
@@ -7453,7 +7537,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             1 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             2 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             11 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         22 => switch (slot) {
@@ -7461,25 +7545,31 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             4 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             8 => try putOn(obj, &gen.IID_IExpander, gen.IExpander_Vtbl, "put_HeaderTemplate", tmpl),
             12 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         23 => switch (slot) {
+            2 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplate", tmpl),
             7 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemsPanel", tmpl),
             8 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerTransitions", tmpl),
-            16 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            18 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            9 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerStyle", tmpl),
+            17 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            19 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            else => {},
+        },
+        24 => switch (slot) {
+            10 => try putOn(obj, &gen.IID_IFlyoutBase2, gen.IFlyoutBase2_Vtbl, "put_SystemBackdrop", tmpl),
             else => {},
         },
         25 => switch (slot) {
-            6 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            7 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
             else => {},
         },
         27 => switch (slot) {
             4 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             5 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             12 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         28 => switch (slot) {
@@ -7489,33 +7579,36 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             else => {},
         },
         29 => switch (slot) {
+            2 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplate", tmpl),
             10 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemsPanel", tmpl),
             11 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerTransitions", tmpl),
-            21 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTemplate", tmpl),
-            22 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTemplate", tmpl),
-            23 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTransitions", tmpl),
-            24 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTransitions", tmpl),
-            34 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            36 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            12 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerStyle", tmpl),
+            22 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTemplate", tmpl),
+            23 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTemplate", tmpl),
+            24 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTransitions", tmpl),
+            25 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTransitions", tmpl),
+            35 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            37 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         30 => switch (slot) {
             10 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemsPanel", tmpl),
             11 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplate", tmpl),
             12 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerTransitions", tmpl),
-            23 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTemplate", tmpl),
-            24 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTemplate", tmpl),
-            25 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTransitions", tmpl),
-            26 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTransitions", tmpl),
-            36 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            38 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            13 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerStyle", tmpl),
+            24 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTemplate", tmpl),
+            25 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTemplate", tmpl),
+            26 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_HeaderTransitions", tmpl),
+            27 => try putOn(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl, "put_FooterTransitions", tmpl),
+            37 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            39 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         31 => switch (slot) {
             2 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             3 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             12 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         32 => switch (slot) {
@@ -7565,6 +7658,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
         },
         44 => switch (slot) {
             0 => try putOn(obj, &gen.IID_IMenuFlyout, gen.IMenuFlyout_Vtbl, "put_MenuFlyoutPresenterStyle", tmpl),
+            6 => try putOn(obj, &gen.IID_IFlyoutBase2, gen.IFlyoutBase2_Vtbl, "put_SystemBackdrop", tmpl),
             else => {},
         },
         45 => switch (slot) {
@@ -7590,21 +7684,21 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             26 => try putOn(obj, &gen.IID_INavigationView, gen.INavigationView_Vtbl, "put_MenuItemContainerStyle", tmpl),
             27 => try putOn(obj, &gen.IID_INavigationView, gen.INavigationView_Vtbl, "put_PaneToggleButtonStyle", tmpl),
             34 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            36 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            37 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         49 => switch (slot) {
             8 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             9 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             17 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            19 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            20 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         50 => switch (slot) {
             1 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             2 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             10 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            12 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         51 => switch (slot) {
@@ -7637,12 +7731,13 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             20 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemsPanel", tmpl),
             21 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplate", tmpl),
             22 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerTransitions", tmpl),
-            28 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_HeaderTemplate", tmpl),
-            29 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_LeftHeaderTemplate", tmpl),
-            30 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_RightHeaderTemplate", tmpl),
-            31 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_TitleTemplate", tmpl),
-            35 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            37 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            23 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemContainerStyle", tmpl),
+            29 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_HeaderTemplate", tmpl),
+            30 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_LeftHeaderTemplate", tmpl),
+            31 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_RightHeaderTemplate", tmpl),
+            32 => try putOn(obj, &gen.IID_IPivot, gen.IPivot_Vtbl, "put_TitleTemplate", tmpl),
+            36 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            38 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         57 => switch (slot) {
@@ -7654,7 +7749,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             3 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             4 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             13 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            16 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         59 => switch (slot) {
@@ -7733,7 +7828,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             4 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             5 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             12 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         74 => switch (slot) {
@@ -7756,7 +7851,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             5 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             6 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             13 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            16 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         80 => switch (slot) {
@@ -7779,7 +7874,7 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             20 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             21 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             28 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            30 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            31 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         84 => switch (slot) {
@@ -7802,14 +7897,14 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
             2 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             3 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             11 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         88 => switch (slot) {
             5 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplate", tmpl),
             6 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTransitions", tmpl),
             14 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
-            16 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
+            17 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_Template", tmpl),
             else => {},
         },
         89 => switch (slot) {
@@ -7831,6 +7926,10 @@ pub fn putTemplate(obj: *anyopaque, index: usize, slot: usize, tmpl: *anyopaque)
         },
         92 => switch (slot) {
             7 => try putOn(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl, "put_Resources", tmpl),
+            else => {},
+        },
+        97 => switch (slot) {
+            2 => try putOn(obj, &gen.IID_IGeometry, gen.IGeometry_Vtbl, "put_Transform", tmpl),
             else => {},
         },
         98 => switch (slot) {
@@ -7874,7 +7973,7 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         2 => switch (slot) {
-            19 => "DefaultStyleResourceUri",
+            20 => "DefaultStyleResourceUri",
             else => null,
         },
         3 => switch (slot) {
@@ -7882,15 +7981,15 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         4 => switch (slot) {
-            15 => "DefaultStyleResourceUri",
+            16 => "DefaultStyleResourceUri",
             else => null,
         },
         5 => switch (slot) {
-            22 => "DefaultStyleResourceUri",
+            23 => "DefaultStyleResourceUri",
             else => null,
         },
         6 => switch (slot) {
-            25 => "DefaultStyleResourceUri",
+            26 => "DefaultStyleResourceUri",
             else => null,
         },
         10 => switch (slot) {
@@ -7910,15 +8009,15 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         15 => switch (slot) {
-            26 => "DefaultStyleResourceUri",
+            27 => "DefaultStyleResourceUri",
             else => null,
         },
         16 => switch (slot) {
-            18 => "DefaultStyleResourceUri",
+            19 => "DefaultStyleResourceUri",
             else => null,
         },
         18 => switch (slot) {
-            28 => "DefaultStyleResourceUri",
+            29 => "DefaultStyleResourceUri",
             else => null,
         },
         20 => switch (slot) {
@@ -7926,31 +8025,31 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         21 => switch (slot) {
-            12 => "DefaultStyleResourceUri",
+            13 => "DefaultStyleResourceUri",
             else => null,
         },
         22 => switch (slot) {
-            13 => "DefaultStyleResourceUri",
+            14 => "DefaultStyleResourceUri",
             else => null,
         },
         23 => switch (slot) {
-            17 => "DefaultStyleResourceUri",
+            18 => "DefaultStyleResourceUri",
             else => null,
         },
         27 => switch (slot) {
-            13 => "DefaultStyleResourceUri",
+            14 => "DefaultStyleResourceUri",
             else => null,
         },
         29 => switch (slot) {
-            35 => "DefaultStyleResourceUri",
+            36 => "DefaultStyleResourceUri",
             else => null,
         },
         30 => switch (slot) {
-            37 => "DefaultStyleResourceUri",
+            38 => "DefaultStyleResourceUri",
             else => null,
         },
         31 => switch (slot) {
-            13 => "DefaultStyleResourceUri",
+            14 => "DefaultStyleResourceUri",
             else => null,
         },
         34 => switch (slot) {
@@ -7994,15 +8093,15 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         48 => switch (slot) {
-            35 => "DefaultStyleResourceUri",
+            36 => "DefaultStyleResourceUri",
             else => null,
         },
         49 => switch (slot) {
-            18 => "DefaultStyleResourceUri",
+            19 => "DefaultStyleResourceUri",
             else => null,
         },
         50 => switch (slot) {
-            11 => "DefaultStyleResourceUri",
+            12 => "DefaultStyleResourceUri",
             else => null,
         },
         51 => switch (slot) {
@@ -8022,11 +8121,11 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         56 => switch (slot) {
-            36 => "DefaultStyleResourceUri",
+            37 => "DefaultStyleResourceUri",
             else => null,
         },
         58 => switch (slot) {
-            14 => "DefaultStyleResourceUri",
+            15 => "DefaultStyleResourceUri",
             else => null,
         },
         59 => switch (slot) {
@@ -8074,7 +8173,7 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         73 => switch (slot) {
-            13 => "DefaultStyleResourceUri",
+            14 => "DefaultStyleResourceUri",
             else => null,
         },
         74 => switch (slot) {
@@ -8086,7 +8185,7 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         77 => switch (slot) {
-            14 => "DefaultStyleResourceUri",
+            15 => "DefaultStyleResourceUri",
             else => null,
         },
         82 => switch (slot) {
@@ -8094,7 +8193,7 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         83 => switch (slot) {
-            29 => "DefaultStyleResourceUri",
+            30 => "DefaultStyleResourceUri",
             else => null,
         },
         84 => switch (slot) {
@@ -8110,11 +8209,11 @@ pub fn uriSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         87 => switch (slot) {
-            12 => "DefaultStyleResourceUri",
+            13 => "DefaultStyleResourceUri",
             else => null,
         },
         88 => switch (slot) {
-            15 => "DefaultStyleResourceUri",
+            16 => "DefaultStyleResourceUri",
             else => null,
         },
         89 => switch (slot) {
@@ -8132,7 +8231,7 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         2 => switch (slot) {
-            19 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            20 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         3 => switch (slot) {
@@ -8140,15 +8239,15 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         4 => switch (slot) {
-            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            16 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         5 => switch (slot) {
-            22 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            23 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         6 => switch (slot) {
-            25 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            26 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         10 => switch (slot) {
@@ -8168,15 +8267,15 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         15 => switch (slot) {
-            26 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            27 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         16 => switch (slot) {
-            18 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            19 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         18 => switch (slot) {
-            28 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            29 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         20 => switch (slot) {
@@ -8184,31 +8283,31 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         21 => switch (slot) {
-            12 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         22 => switch (slot) {
-            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         23 => switch (slot) {
-            17 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            18 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         27 => switch (slot) {
-            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         29 => switch (slot) {
-            35 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            36 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         30 => switch (slot) {
-            37 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            38 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         31 => switch (slot) {
-            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         34 => switch (slot) {
@@ -8252,15 +8351,15 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         48 => switch (slot) {
-            35 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            36 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         49 => switch (slot) {
-            18 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            19 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         50 => switch (slot) {
-            11 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            12 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         51 => switch (slot) {
@@ -8280,11 +8379,11 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         56 => switch (slot) {
-            36 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            37 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         58 => switch (slot) {
-            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         59 => switch (slot) {
@@ -8332,7 +8431,7 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         73 => switch (slot) {
-            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         74 => switch (slot) {
@@ -8344,7 +8443,7 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         77 => switch (slot) {
-            14 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         82 => switch (slot) {
@@ -8352,7 +8451,7 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         83 => switch (slot) {
-            29 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            30 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         84 => switch (slot) {
@@ -8368,11 +8467,11 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
             else => {},
         },
         87 => switch (slot) {
-            12 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            13 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         88 => switch (slot) {
-            15 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
+            16 => try putOn(obj, &gen.IID_IControl, gen.IControl_Vtbl, "put_DefaultStyleResourceUri", uri),
             else => {},
         },
         89 => switch (slot) {
@@ -8386,23 +8485,23 @@ pub fn putUri(obj: *anyopaque, index: usize, slot: usize, uri: ?*anyopaque) !voi
 pub fn commandSetter(index: usize, slot: usize) ?[]const u8 {
     return switch (index) {
         2 => switch (slot) {
-            21 => "Command",
+            22 => "Command",
             else => null,
         },
         4 => switch (slot) {
-            17 => "Command",
+            18 => "Command",
             else => null,
         },
         5 => switch (slot) {
-            24 => "Command",
+            25 => "Command",
             else => null,
         },
         21 => switch (slot) {
-            14 => "Command",
+            15 => "Command",
             else => null,
         },
         31 => switch (slot) {
-            15 => "Command",
+            16 => "Command",
             else => null,
         },
         35 => switch (slot) {
@@ -8414,11 +8513,15 @@ pub fn commandSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         58 => switch (slot) {
-            16 => "Command",
+            17 => "Command",
             else => null,
         },
         63 => switch (slot) {
             14 => "Command",
+            else => null,
+        },
+        73 => switch (slot) {
+            1 => "Command",
             else => null,
         },
         74 => switch (slot) {
@@ -8434,7 +8537,11 @@ pub fn commandSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         87 => switch (slot) {
-            14 => "Command",
+            15 => "Command",
+            else => null,
+        },
+        94 => switch (slot) {
+            4 => "Command",
             else => null,
         },
         95 => switch (slot) {
@@ -8454,6 +8561,10 @@ pub fn fontFamilySetter(index: usize, slot: usize) ?[]const u8 {
             80 => "MonthYearItemFontFamily",
             else => null,
         },
+        25 => switch (slot) {
+            8 => "FontFamily",
+            else => null,
+        },
         else => null,
     };
 }
@@ -8465,6 +8576,10 @@ pub fn putFontFamily(obj: *anyopaque, index: usize, slot: usize, ff: *anyopaque)
             78 => try putOn(obj, &gen.IID_ICalendarView, gen.ICalendarView_Vtbl, "put_FirstOfMonthLabelFontFamily", ff),
             79 => try putOn(obj, &gen.IID_ICalendarView, gen.ICalendarView_Vtbl, "put_FirstOfYearDecadeLabelFontFamily", ff),
             80 => try putOn(obj, &gen.IID_ICalendarView, gen.ICalendarView_Vtbl, "put_MonthYearItemFontFamily", ff),
+            else => {},
+        },
+        25 => switch (slot) {
+            8 => try putOn(obj, &gen.IID_IFontIcon, gen.IFontIcon_Vtbl, "put_FontFamily", ff),
             else => {},
         },
         else => {},
@@ -8549,8 +8664,16 @@ pub fn iconSourceSetter(index: usize, slot: usize) ?[]const u8 {
             20 => "IconSource",
             else => null,
         },
+        83 => switch (slot) {
+            18 => "IconSource",
+            else => null,
+        },
         85 => switch (slot) {
             15 => "IconSource",
+            else => null,
+        },
+        94 => switch (slot) {
+            3 => "IconSource",
             else => null,
         },
         95 => switch (slot) {
@@ -8571,8 +8694,16 @@ pub fn putIconSource(obj: *anyopaque, index: usize, slot: usize, icon_source: *a
             20 => try putOn(obj, &gen.IID_IInfoBar, gen.IInfoBar_Vtbl, "put_IconSource", icon_source),
             else => {},
         },
+        83 => switch (slot) {
+            18 => try putOn(obj, &gen.IID_ITeachingTip, gen.ITeachingTip_Vtbl, "put_IconSource", icon_source),
+            else => {},
+        },
         85 => switch (slot) {
             15 => try putOn(obj, &gen.IID_ITitleBar, gen.ITitleBar_Vtbl, "put_IconSource", icon_source),
+            else => {},
+        },
+        94 => switch (slot) {
+            3 => try putOn(obj, &gen.IID_IXamlUICommand, gen.IXamlUICommand_Vtbl, "put_IconSource", icon_source),
             else => {},
         },
         95 => switch (slot) {
@@ -8586,21 +8717,21 @@ pub fn putIconSource(obj: *anyopaque, index: usize, slot: usize, icon_source: *a
 pub fn elementRefSetter(index: usize, slot: usize) ?[]const u8 {
     return switch (index) {
         17 => switch (slot) {
-            8 => "XamlRoot",
-            9 => "OverlayInputPassThroughElement",
+            9 => "XamlRoot",
+            10 => "OverlayInputPassThroughElement",
             else => null,
         },
         24 => switch (slot) {
-            10 => "XamlRoot",
-            11 => "OverlayInputPassThroughElement",
+            11 => "XamlRoot",
+            12 => "OverlayInputPassThroughElement",
             else => null,
         },
         29 => switch (slot) {
-            37 => "SemanticZoomOwner",
+            39 => "SemanticZoomOwner",
             else => null,
         },
         30 => switch (slot) {
-            39 => "SemanticZoomOwner",
+            41 => "SemanticZoomOwner",
             else => null,
         },
         36 => switch (slot) {
@@ -8618,8 +8749,8 @@ pub fn elementRefSetter(index: usize, slot: usize) ?[]const u8 {
             else => null,
         },
         44 => switch (slot) {
-            6 => "XamlRoot",
-            7 => "OverlayInputPassThroughElement",
+            7 => "XamlRoot",
+            8 => "OverlayInputPassThroughElement",
             else => null,
         },
         64 => switch (slot) {
@@ -8635,8 +8766,12 @@ pub fn elementRefSetter(index: usize, slot: usize) ?[]const u8 {
             11 => "Child",
             else => null,
         },
+        83 => switch (slot) {
+            3 => "Target",
+            else => null,
+        },
         88 => switch (slot) {
-            17 => "PlacementTarget",
+            18 => "PlacementTarget",
             else => null,
         },
         else => null,
@@ -8646,21 +8781,21 @@ pub fn elementRefSetter(index: usize, slot: usize) ?[]const u8 {
 pub fn putElementRef(obj: *anyopaque, index: usize, slot: usize, target: ?*anyopaque) !void {
     switch (index) {
         17 => switch (slot) {
-            8 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_XamlRoot", target),
-            9 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_OverlayInputPassThroughElement", target),
+            9 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_XamlRoot", target),
+            10 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_OverlayInputPassThroughElement", target),
             else => {},
         },
         24 => switch (slot) {
-            10 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_XamlRoot", target),
-            11 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_OverlayInputPassThroughElement", target),
+            11 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_XamlRoot", target),
+            12 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_OverlayInputPassThroughElement", target),
             else => {},
         },
         29 => switch (slot) {
-            37 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_SemanticZoomOwner", target),
+            39 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_SemanticZoomOwner", target),
             else => {},
         },
         30 => switch (slot) {
-            39 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_SemanticZoomOwner", target),
+            41 => try putOn(obj, &gen.IID_ISemanticZoomInformation, gen.ISemanticZoomInformation_Vtbl, "put_SemanticZoomOwner", target),
             else => {},
         },
         36 => switch (slot) {
@@ -8678,8 +8813,8 @@ pub fn putElementRef(obj: *anyopaque, index: usize, slot: usize, target: ?*anyop
             else => {},
         },
         44 => switch (slot) {
-            6 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_XamlRoot", target),
-            7 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_OverlayInputPassThroughElement", target),
+            7 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_XamlRoot", target),
+            8 => try putOn(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl, "put_OverlayInputPassThroughElement", target),
             else => {},
         },
         64 => switch (slot) {
@@ -8695,8 +8830,244 @@ pub fn putElementRef(obj: *anyopaque, index: usize, slot: usize, target: ?*anyop
             11 => try putOn(obj, &gen.IID_IItemContainer, gen.IItemContainer_Vtbl, "put_Child", target),
             else => {},
         },
+        83 => switch (slot) {
+            3 => try putOn(obj, &gen.IID_ITeachingTip, gen.ITeachingTip_Vtbl, "put_Target", target),
+            else => {},
+        },
         88 => switch (slot) {
-            17 => try putOn(obj, &gen.IID_IToolTip, gen.IToolTip_Vtbl, "put_PlacementTarget", target),
+            18 => try putOn(obj, &gen.IID_IToolTip, gen.IToolTip_Vtbl, "put_PlacementTarget", target),
+            else => {},
+        },
+        else => {},
+    }
+}
+
+pub fn selectorSetter(index: usize, slot: usize) ?[]const u8 {
+    return switch (index) {
+        2 => switch (slot) {
+            19 => "ContentTemplateSelector",
+            else => null,
+        },
+        4 => switch (slot) {
+            15 => "ContentTemplateSelector",
+            else => null,
+        },
+        5 => switch (slot) {
+            22 => "ContentTemplateSelector",
+            else => null,
+        },
+        6 => switch (slot) {
+            28 => "ItemTemplateSelector",
+            else => null,
+        },
+        15 => switch (slot) {
+            29 => "ItemTemplateSelector",
+            else => null,
+        },
+        16 => switch (slot) {
+            18 => "ContentTemplateSelector",
+            else => null,
+        },
+        18 => switch (slot) {
+            28 => "ContentTemplateSelector",
+            else => null,
+        },
+        19 => switch (slot) {
+            18 => "ContentTemplateSelector",
+            else => null,
+        },
+        21 => switch (slot) {
+            12 => "ContentTemplateSelector",
+            else => null,
+        },
+        22 => switch (slot) {
+            13 => "ContentTemplateSelector",
+            16 => "HeaderTemplateSelector",
+            else => null,
+        },
+        23 => switch (slot) {
+            20 => "ItemTemplateSelector",
+            else => null,
+        },
+        27 => switch (slot) {
+            13 => "ContentTemplateSelector",
+            else => null,
+        },
+        29 => switch (slot) {
+            38 => "ItemTemplateSelector",
+            else => null,
+        },
+        30 => switch (slot) {
+            40 => "ItemTemplateSelector",
+            else => null,
+        },
+        31 => switch (slot) {
+            13 => "ContentTemplateSelector",
+            else => null,
+        },
+        48 => switch (slot) {
+            35 => "ContentTemplateSelector",
+            38 => "MenuItemTemplateSelector",
+            else => null,
+        },
+        49 => switch (slot) {
+            18 => "ContentTemplateSelector",
+            else => null,
+        },
+        50 => switch (slot) {
+            11 => "ContentTemplateSelector",
+            else => null,
+        },
+        56 => switch (slot) {
+            39 => "ItemTemplateSelector",
+            else => null,
+        },
+        58 => switch (slot) {
+            14 => "ContentTemplateSelector",
+            else => null,
+        },
+        73 => switch (slot) {
+            13 => "ContentTemplateSelector",
+            else => null,
+        },
+        77 => switch (slot) {
+            14 => "ContentTemplateSelector",
+            else => null,
+        },
+        82 => switch (slot) {
+            27 => "TabItemTemplateSelector",
+            else => null,
+        },
+        83 => switch (slot) {
+            29 => "ContentTemplateSelector",
+            else => null,
+        },
+        87 => switch (slot) {
+            12 => "ContentTemplateSelector",
+            else => null,
+        },
+        88 => switch (slot) {
+            15 => "ContentTemplateSelector",
+            else => null,
+        },
+        89 => switch (slot) {
+            18 => "ItemTemplateSelector",
+            else => null,
+        },
+        else => null,
+    };
+}
+
+pub fn putSelector(obj: *anyopaque, index: usize, slot: usize, selector: *anyopaque) !void {
+    switch (index) {
+        2 => switch (slot) {
+            19 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        4 => switch (slot) {
+            15 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        5 => switch (slot) {
+            22 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        6 => switch (slot) {
+            28 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplateSelector", selector),
+            else => {},
+        },
+        15 => switch (slot) {
+            29 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplateSelector", selector),
+            else => {},
+        },
+        16 => switch (slot) {
+            18 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        18 => switch (slot) {
+            28 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        19 => switch (slot) {
+            18 => try putOn(obj, &gen.IID_IContentPresenter, gen.IContentPresenter_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        21 => switch (slot) {
+            12 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        22 => switch (slot) {
+            13 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            16 => try putOn(obj, &gen.IID_IExpander, gen.IExpander_Vtbl, "put_HeaderTemplateSelector", selector),
+            else => {},
+        },
+        23 => switch (slot) {
+            20 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplateSelector", selector),
+            else => {},
+        },
+        27 => switch (slot) {
+            13 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        29 => switch (slot) {
+            38 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplateSelector", selector),
+            else => {},
+        },
+        30 => switch (slot) {
+            40 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplateSelector", selector),
+            else => {},
+        },
+        31 => switch (slot) {
+            13 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        48 => switch (slot) {
+            35 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            38 => try putOn(obj, &gen.IID_INavigationView, gen.INavigationView_Vtbl, "put_MenuItemTemplateSelector", selector),
+            else => {},
+        },
+        49 => switch (slot) {
+            18 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        50 => switch (slot) {
+            11 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        56 => switch (slot) {
+            39 => try putOn(obj, &gen.IID_IItemsControl, gen.IItemsControl_Vtbl, "put_ItemTemplateSelector", selector),
+            else => {},
+        },
+        58 => switch (slot) {
+            14 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        73 => switch (slot) {
+            13 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        77 => switch (slot) {
+            14 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        82 => switch (slot) {
+            27 => try putOn(obj, &gen.IID_ITabView, gen.ITabView_Vtbl, "put_TabItemTemplateSelector", selector),
+            else => {},
+        },
+        83 => switch (slot) {
+            29 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        87 => switch (slot) {
+            12 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        88 => switch (slot) {
+            15 => try putOn(obj, &gen.IID_IContentControl, gen.IContentControl_Vtbl, "put_ContentTemplateSelector", selector),
+            else => {},
+        },
+        89 => switch (slot) {
+            18 => try putOn(obj, &gen.IID_ITreeView2, gen.ITreeView2_Vtbl, "put_ItemTemplateSelector", selector),
             else => {},
         },
         else => {},
@@ -8849,6 +9220,16 @@ fn putOn(obj: *anyopaque, iid: *const abi.Guid, comptime Vtbl: type, comptime na
     try abi.check(f(iface.ptr, arg));
 }
 
+fn putTypedChild(obj: *anyopaque, iid: *const abi.Guid, comptime Vtbl: type, comptime name: []const u8, child: ?*anyopaque, child_iid: *const abi.Guid, comptime ChildVtbl: type) !void {
+    if (child) |c| {
+        var iface = try queryInterface(c, child_iid, ChildVtbl);
+        defer iface.deinit();
+        try putOn(obj, iid, Vtbl, name, iface.ptr);
+    } else {
+        try putOn(obj, iid, Vtbl, name, null);
+    }
+}
+
 fn releaseObject(ptr: *anyopaque) void {
     const slot: *const *const abi.IUnknown_Vtbl = @ptrCast(@alignCast(ptr));
     const unknown: *const abi.IUnknown_Vtbl = @ptrCast(slot.*);
@@ -8895,4 +9276,13 @@ fn boxBool(allocator: std.mem.Allocator, v: bool) !*anyopaque {
     var out: ?*anyopaque = null;
     try abi.check(f.vtbl.CreateBoolean(f.ptr, v, &out));
     return out.?;
+}
+
+fn boxBoolIref(allocator: std.mem.Allocator, v: bool) !*anyopaque {
+    const boxed = try boxBool(allocator, v);
+    defer releaseObject(boxed);
+    var base = abi.ComPtr(abi.IInspectable_Vtbl).init(boxed, abi.currentThreadId());
+    var out: *anyopaque = undefined;
+    try abi.check(base.vtbl.base.QueryInterface(base.ptr, &iref.IID_IReference_Boolean, &out));
+    return out;
 }

@@ -6,7 +6,7 @@ const cm = @import("controls_main.zig");
 const facts = @import("property_facts.zig");
 const spec = @import("shape_spec.zig");
 
-const Error = cm.Error || error{WriteFailed};
+const Error = cm.Error || error{ WriteFailed, ManualValueSlotCollision };
 
 fn resolveEnumTypesFromGraph(a: std.mem.Allocator, g: gir.Graph, controls: []cm.ControlDecl) !void {
     const idx = try gir.byFull(a, g);
@@ -59,6 +59,7 @@ fn fieldType(a: std.mem.Allocator, p: *const cm.PropDecl) !struct { text: []cons
         .font_family => .{ .text = "?[]const u8", .backing = false },
         .icon, .icon_source => .{ .text = "?vm.NavIconSpec", .backing = false },
         .element_ref => .{ .text = "?[]const u8", .backing = false },
+        .selector => .{ .text = "?vm.SelectorSpec", .backing = false },
     };
 }
 
@@ -78,6 +79,7 @@ fn valueExpr(shape: cm.ValueShape) []const u8 {
         .struct_ => ".{ .four = v }",
         .iref_bool => ".{ .opt_bool = v }",
         .items_source => ".{ .items = v }",
+        .selector => ".{ .selector = vm.toIRSelector(ctx.aa(), v) }",
     };
 }
 
@@ -101,9 +103,11 @@ fn wireType(a: std.mem.Allocator, wire: cm.WireKind, enum_short: []const u8) ![]
         .items_source => "?[]const []const u8",
         .template, .uri => "?[]const u8",
         .command => "?vm.CommandSpec",
+        .accelerators => "?[]const ir.KeyboardAcceleratorData",
         .font_family => "?[]const u8",
         .icon, .icon_source => "?vm.NavIconSpec",
         .element_ref => "?[]const u8",
+        .selector => "?vm.SelectorSpec",
     };
 }
 
@@ -128,9 +132,11 @@ fn wireExpr(wire: cm.WireKind) []const u8 {
         .items_source => ".{ .items = v }",
         .template, .uri => ".{ .text = v }",
         .command => ".{ .command_object = vm.toIRCommand(ctx.aa(), v) }",
+        .accelerators => ".{ .command_accelerators = v }",
         .font_family => ".{ .text = v }",
         .icon, .icon_source => ".{ .icon_element = v }",
         .element_ref => ".{ .text = v }",
+        .selector => ".{ .selector = vm.toIRSelector(ctx.aa(), v) }",
     };
 }
 
@@ -221,7 +227,7 @@ fn zeroForShape(a: std.mem.Allocator, p: *const cm.PropDecl, explicit: ?[]const 
         .number => "0",
         .flag => "0",
         .text, .content => "\"\"",
-        .brush, .struct_, .iref_bool, .items_source, .template, .uri, .command, .font_family, .icon, .icon_source, .element_ref => "null",
+        .brush, .struct_, .iref_bool, .items_source, .template, .uri, .command, .font_family, .icon, .icon_source, .element_ref, .selector => "null",
         .enum_ => if (p.enum_full) |full|
             try std.fmt.allocPrint(a, "@as(gen_ctrl.{s}, @enumFromInt(0))", .{
                 if (std.mem.lastIndexOfScalar(u8, full, '.')) |d| full[d + 1 ..] else full,
@@ -245,7 +251,7 @@ fn zeroForWire(a: std.mem.Allocator, wire: cm.WireKind, enum_short: []const u8) 
         .enum_ => try std.fmt.allocPrint(a, "@as(gen_ctrl.{s}, @enumFromInt(0))", .{enum_short}),
         .container_margin => "null",
         .pip_style => "null",
-        .brush, .items_source, .template, .uri, .command, .font_family, .icon, .icon_source, .element_ref => "null",
+        .brush, .items_source, .template, .uri, .command, .accelerators, .font_family, .icon, .icon_source, .element_ref, .selector => "null",
         .four => ".{ 0, 0, 0, 0 }",
         .font_weight => "0",
     };
@@ -304,6 +310,10 @@ fn buildCuratedEntries(a: std.mem.Allocator, c: cm.ControlDecl) !std.ArrayListUn
     for (c.manual_values.items) |mv| {
         var found = false;
         for (c.props.items) |*p| if (p.slot == mv.slot) {
+            if (!p.manual) {
+                std.debug.print("viewctx: {s}.{s} manual-value slot {d} collides with non-manual prop {s}\n", .{ c.zig_short, mv.cfg_field, mv.slot, p.name });
+                return error.ManualValueSlotCollision;
+            }
             found = true;
             break;
         };
@@ -331,6 +341,20 @@ fn buildCuratedEntries(a: std.mem.Allocator, c: cm.ControlDecl) !std.ArrayListUn
             .selector_field = pl.selector_field,
             .zero = if (pl.kind == .cell_builder or pl.kind == .text) null else if (isRequired(c, pl.cfg_field)) (requiredZero(c, pl.cfg_field) orelse "") else null,
         });
+    }
+    if (c.payloads.items.len > 0) {
+        var deduped: std.ArrayListUnmanaged(PropEntry) = .empty;
+        for (entries.items) |e| {
+            var shadowed = false;
+            if (!e.is_payload) {
+                for (c.payloads.items) |pl| if (pl.slot == e.slot_num and std.mem.eql(u8, pl.cfg_field, e.field)) {
+                    shadowed = true;
+                    break;
+                };
+            }
+            if (!shadowed) try deduped.append(a, e);
+        }
+        entries = deduped;
     }
     if (c.order) |ord| {
         var ordered: std.ArrayListUnmanaged(PropEntry) = .empty;
@@ -475,9 +499,9 @@ fn emit(w: *std.Io.Writer, a: std.mem.Allocator, controls: []const cm.ControlDec
             .panel => try w.writeAll("    const kids: []const vm.GeneratedChild = &.{.{ .slot = 0, .views = ctx.asChildren(children) }};\n"),
             .named_slots => {
                 try w.print("    var kids_buf: [{d}]vm.GeneratedChild = undefined;\n    var kn: usize = 0;\n", .{c.child_slots.items.len});
-                for (c.child_slots.items, 0..) |cs, i| {
+                for (c.child_slots.items) |cs| {
                     const field = try childParamName(a, cs.name, &reserved);
-                    try w.print("    kids_buf[kn] = .{{ .slot = {d}, .view = ctx.child({s}) }}; kn += 1;\n", .{ i, field });
+                    try w.print("    kids_buf[kn] = .{{ .slot = {d}, .view = ctx.child({s}) }}; kn += 1;\n", .{ cs.slot, field });
                 }
                 try w.writeAll("    const kids = kids_buf[0..kn];\n");
             },
@@ -1174,6 +1198,9 @@ fn curatedFieldType(variant: []const u8, name: []const u8) ?CuratedField {
         .{ .n = "scroll_horizontal_bar", .f = .{ .ty = "?vm.ScrollBarVisibility", .default = "null", .style = true } },
         .{ .n = "scroll_vertical_bar", .f = .{ .ty = "?vm.ScrollBarVisibility", .default = "null", .style = true } },
         .{ .n = "is_vertical_scroll_chaining_enabled", .f = .{ .ty = "?bool", .default = "null", .style = true } },
+        .{ .n = "scroll_horizontal_mode", .f = .{ .ty = "?vm.ScrollMode", .default = "null", .style = true } },
+        .{ .n = "scroll_vertical_mode", .f = .{ .ty = "?vm.ScrollMode", .default = "null", .style = true } },
+        .{ .n = "zoom_mode", .f = .{ .ty = "?vm.ZoomMode", .default = "null", .style = true } },
         .{ .n = "image_source", .f = .{ .ty = "?[]const u8", .default = "null", .style = true } },
         .{ .n = "image_stretch", .f = .{ .ty = "?vm.ImageStretch", .default = "null", .style = true } },
         .{ .n = "nine_grid", .f = .{ .ty = "?vm.Four", .default = "null", .style = true } },

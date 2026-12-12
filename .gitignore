@@ -80,3 +80,13 @@ AGENTS.md
 
 # switch-deps.ps1 本地基线（按需生成，不入库）
 build.zig.zon.git
+
+# winui-bisect 差分夹具的本地产物（C++ 投影头约 80 MB）
+/tests/winui-bisect/generated/
+/tests/winui-bisect/zigdll/.zig-cache/
+/tests/winui-bisect/zigdll/zig-pkg/
+/tests/winui-bisect/zigdll/zig-out/
+/tests/winui-bisect/variants/
+/tests/winui-bisect/build-*.txt
+/tests/winui-bisect/result-*.txt
+/tests/winui-bisect/log-*.txt

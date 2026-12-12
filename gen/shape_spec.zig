@@ -14,6 +14,7 @@ pub const Kind = enum(u8) {
     icon_source,
     element_ref,
     root_template,
+    selector,
 };
 
 pub const Bridge = enum {
@@ -28,6 +29,7 @@ pub const Bridge = enum {
     icon,
     icon_source,
     element_ref,
+    selector,
 };
 
 pub const Spec = struct {
@@ -108,6 +110,12 @@ pub const defs = [_]Spec{
         .name = "template", .token = "template", .directive = "root-template-prop-inherit", .kind = .root_template,
         .config_type = "", .value_expr = "", .bridge = .template, .wire = "", .sentinel = true,
     },
+    .{
+        .name = "selector", .token = "selector", .directive = "selector-prop-inherit", .kind = .selector,
+        .config_type = "?vm.SelectorSpec", .value_expr = ".{ .selector = vm.toIRSelector(ctx.aa(), v) }",
+        .bridge = .selector, .wire = "selector", .sentinel = true,
+        .setter_fn = "selectorSetter", .put_fn = "putSelector", .put_arg = "selector",
+    },
 };
 
 pub fn fromDirective(directive: []const u8) ?Spec {
@@ -135,7 +143,7 @@ test "shape_spec covers every DSL inherit directive" {
         "brush-prop-inherit", "struct-prop-inherit", "iref-bool-prop-inherit",
         "items-source-prop-inherit", "template-prop-inherit", "uri-prop-inherit",
         "command-prop-inherit", "font-family-prop-inherit", "icon-prop-inherit",
-        "icon-source-prop-inherit", "element-ref-prop-inherit", "root-template-prop-inherit",
+        "icon-source-prop-inherit", "element-ref-prop-inherit", "root-template-prop-inherit", "selector-prop-inherit",
     };
     for (directives) |d| try std.testing.expect(fromDirective(d) != null);
     try std.testing.expect(fromDirective("prop-order-inherit") == null);

@@ -64,11 +64,7 @@ const IInlineUIContainer_Vtbl = extern struct {
 };
 const IID_IImageSource = abi.Guid.initString("6c2038f6-d6d5-55e9-9b9e-082f12dbff60");
 
-pub const InlineImageSpec = struct {
-    uri: []const u8,
-    width: f64 = 0,
-    height: f64 = 0,
-};
+pub const InlineImageSpec = ir.RichInlineImageSpec;
 
 fn makeInlineImage(spec: InlineImageSpec) !*anyopaque {
     var bitmap = try activate(gen.class_id_BitmapImage, &gen.IID_IBitmapImage, gen.IBitmapImage_Vtbl);
@@ -97,22 +93,8 @@ fn makeInlineImage(spec: InlineImageSpec) !*anyopaque {
     return container.ptr;
 }
 
-pub const LinkSpec = struct {
-    uri: []const u8,
-    underline_style: i32 = gen.UnderlineStyle.Single,
-    click: ?ir.HandlerRef = null,
-};
-
-pub const RunSpec = struct {
-    text: []const u8,
-    bold: bool = false,
-    semi_bold: bool = false,
-    italic: bool = false,
-    underline: bool = false,
-    font_family: ?[]const u8 = null,
-    link: ?LinkSpec = null,
-    image: ?InlineImageSpec = null,
-};
+pub const LinkSpec = ir.RichLinkSpec;
+pub const RunSpec = ir.RichRunSpec;
 
 const normal_weight = gen.FontWeight{ .Weight = 400 };
 const semi_bold_weight = gen.FontWeight{ .Weight = 600 };
@@ -244,15 +226,29 @@ pub fn setTextSelectionEnabled(richtextblock: *anyopaque, enabled: bool) bool {
     }
 }
 
-pub const ParagraphSpec = struct {
-    runs: []const RunSpec,
-};
+pub const ParagraphSpec = ir.RichParagraphSpec;
 
 fn appendParagraph(blocks: *collections.IVector, spec: ParagraphSpec) void {
     var para = activate(gen.class_id_Paragraph, &gen.IID_IParagraph, gen.IParagraph_Vtbl) catch |e| {
         log.err("rich_text_inline: activate Paragraph failed: {s}\n", .{@errorName(e)});
         return;
     };
+    if (spec.margin) |m| {
+        if (queryInterface(para.ptr, &gen.IID_IBlock, gen.IBlock_Vtbl)) |block_unwrapped| {
+            var block = block_unwrapped;
+            defer block.deinit();
+            abi.check(block.vtbl.put_Margin(block.ptr, gen.Thickness{
+                .Left = m[0],
+                .Top = m[1],
+                .Right = m[2],
+                .Bottom = m[3],
+            })) catch |e| {
+                log.err("rich_text_inline: put_Margin failed: {s}\n", .{@errorName(e)});
+            };
+        } else |e| {
+            log.err("rich_text_inline: Paragraph QI IBlock failed: {s}\n", .{@errorName(e)});
+        }
+    }
     var inlines_raw: ?*anyopaque = null;
     abi.check(para.vtbl.get_Inlines(para.ptr, &inlines_raw)) catch |e| {
         log.err("rich_text_inline: Paragraph.get_Inlines failed: {s}\n", .{@errorName(e)});
@@ -335,7 +331,10 @@ test "RunSpec / LinkSpec / ParagraphSpec keep the gallery-facing field shapes" {
     try std.testing.expectEqualStrings("Consolas", run.font_family.?);
     const link = LinkSpec{ .uri = "https://example.com" };
     try std.testing.expect(link.click == null);
-    try std.testing.expectEqual(@as(usize, 0), @sizeOf(ParagraphSpec) - @sizeOf([]const RunSpec));
+    const plain = ParagraphSpec{ .runs = &.{} };
+    try std.testing.expect(plain.margin == null);
+    const spaced = ParagraphSpec{ .runs = &.{}, .margin = .{ 0, 0, 0, 4 } };
+    try std.testing.expectEqual(@as(f32, 4), spaced.margin.?[3]);
 }
 
 test "InlineUIContainer hand-written vtable has the right slot layout" {

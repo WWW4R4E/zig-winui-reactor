@@ -11,8 +11,11 @@ const core = w.api_ms_win.core_winrt;
 
 const resources_mod = @import("../runtime/resources.zig");
 const element_factory = @import("../winrt/element_factory.zig");
+const selector_bridge = @import("../winrt/selector_bridge.zig");
 const collections = @import("../winrt/gen_collections.zig");
+const iref = @import("../winrt/iref.zig");
 const activity_feed_layout = @import("activity_feed_layout.zig");
+const rich_text_inline = @import("rich_text_inline.zig");
 const animated_icon = @import("animated_icon.zig");
 const annotated_label_box = @import("annotated_label_box.zig");
 const cell_host_mod = @import("cell_host.zig");
@@ -322,6 +325,16 @@ pub const IID_TreeViewExpandingEventHandler = piid.fromSignature(
 );
 const TreeViewItemInvokedHandler = EventHandler(EventCtx, IID_TreeViewItemInvokedEventHandler, onInvoke);
 const TreeViewExpandingHandler = EventHandler(EventCtx, IID_TreeViewExpandingEventHandler, onInvoke);
+pub const IID_TreeViewDragItemsStartingEventHandler = piid.fromSignature(
+    "pinterface({9de1c534-6ae1-11e0-84e1-18a905bcc53f};rc(Microsoft.UI.Xaml.Controls.TreeView;{1bef9af4-712c-50ef-9bb4-881b975232ab});rc(Microsoft.UI.Xaml.Controls.TreeViewDragItemsStartingEventArgs;{1b6c4ffc-cd32-5e06-b782-df9f077546c7}))",
+);
+const TreeViewDragItemsStartingHandler = EventHandler(EventCtx, IID_TreeViewDragItemsStartingEventHandler, onInvoke);
+comptime {
+    if (!std.mem.eql(u8, std.mem.asBytes(&IID_TreeViewDragItemsStartingEventHandler), &[_]u8{
+        0x17, 0x68, 0x57, 0xb9, 0xed, 0x00, 0x19, 0x55,
+        0xac, 0xff, 0x6b, 0x99, 0xe6, 0x81, 0x32, 0xa1,
+    })) @compileError("TreeViewDragItemsStarting delegate IID derivation mismatch");
+}
 
 pub const IID_PivotSelectionChangedEventHandler = piid.fromSignature(
     "pinterface({9de1c534-6ae1-11e0-84e1-18a905bcc53f};rc(Microsoft.UI.Xaml.Controls.Pivot;{1c6438e5-ecac-5fb6-8e8e-00de7e922303});rc(Microsoft.UI.Xaml.Controls.SelectionChangedEventArgs;{b6c18076-4b76-5416-ad29-e2dc20c46246}))",
@@ -364,6 +377,10 @@ pub const IID_RatingValueChangedEventHandler = piid.fromSignature(
 pub const IID_XamlUiCommandExecuteEventHandler = piid.fromSignature(
     "pinterface({9de1c534-6ae1-11e0-84e1-18a905bcc53f};rc(Microsoft.UI.Xaml.Input.XamlUICommand;{a457f2cb-51e0-541c-9c42-dd1dcbdf58fb});rc(Microsoft.UI.Xaml.Input.ExecuteRequestedEventArgs;{e1a9fd0c-34d0-5ae2-8f5d-377e7a8a2708}))",
 );
+pub const IID_TeachingTipClosedEventHandler = piid.fromSignature(
+    "pinterface({9de1c534-6ae1-11e0-84e1-18a905bcc53f};rc(Microsoft.UI.Xaml.Controls.TeachingTip;{daebd5f7-3b47-5b12-b804-f4e1442b2113});rc(Microsoft.UI.Xaml.Controls.TeachingTipClosedEventArgs;{2536f506-4038-59db-9e35-a9252fb5adb2}))",
+);
+const TeachingTipClosedHandler = EventHandler(EventCtx, IID_TeachingTipClosedEventHandler, onInvoke);
 const RatingValueChangedHandler = EventHandler(EventCtx, IID_RatingValueChangedEventHandler, onInvoke);
 const XamlUiCommandExecuteHandler = EventHandler(EventCtx, IID_XamlUiCommandExecuteEventHandler, commandExecuteInvoke);
 
@@ -874,8 +891,11 @@ const EventKey = struct {
 const RelativeRegistry = struct {
     pub const Kind = enum {
         right_of,
+        left_of,
         below,
         align_horizontal_center_with,
+        align_left_with,
+        align_vertical_center_with,
     };
 
     pub const Record = struct {
@@ -1339,6 +1359,121 @@ fn onCommandReady(c: *CommandReadyCtx, _: ?*anyopaque, _: ?*anyopaque) void {
 }
 const CommandReadyHandler = EventHandler(CommandReadyCtx, IID_RoutedEventHandler, onCommandReady);
 const CommandOpeningHandler = EventHandler(CommandReadyCtx, IID_FlyoutOpeningEventHandler, onCommandReady);
+const FlyoutOpeningHandler = EventHandler(EventCtx, IID_FlyoutOpeningEventHandler, onInvoke);
+
+const ShareMenuState = struct {
+    adapter: *WinUiAdapter,
+    which: []const u8 = "?",
+    added: bool = false,
+};
+
+const ShareHookState = struct {
+    adapter: *WinUiAdapter,
+    obj: *anyopaque,
+    alive: bool = true,
+    registered: bool = false,
+    token: ?gen.EventRegistrationToken = null,
+};
+
+fn onShareLoaded(st: *ShareHookState, _: ?*anyopaque, _: ?*anyopaque) void {
+    if (!st.alive) return;
+    st.adapter.attachRichEditShareMenu(st.obj) catch |e| {
+        log.err("rich-edit-share: attach on Loaded failed: {s}\n", .{@errorName(e)});
+    };
+    if (st.registered) {
+        if (WinUiAdapter.queryInterface(st.obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl)) |got| {
+            var fe = got;
+            defer fe.deinit();
+            _ = fe.vtbl.remove_Loaded(fe.ptr, st.token.?);
+        } else |_| {}
+        st.registered = false;
+        st.token = null;
+    }
+}
+
+const ShareLoadedHandler = EventHandler(ShareHookState, IID_RoutedEventHandler, onShareLoaded);
+
+fn createShareAppBarItem(self: *WinUiAdapter) !*anyopaque {
+    var cid = try hstring.HString.initUtf8(self.allocator, gen.class_id_StandardUICommand);
+    defer cid.deinit();
+    var fac_raw: *anyopaque = undefined;
+    const hr_fac = core.RoGetActivationFactory(cid.handle, &gen.IID_IStandardUICommandFactory, &fac_raw);
+    try abi.check(hr_fac);
+    var fac = abi.ComPtr(gen.IStandardUICommandFactory_Vtbl).init(fac_raw, abi.currentThreadId());
+    defer fac.deinit();
+    var inner: ?*anyopaque = null;
+    var cmd_raw: ?*anyopaque = null;
+    const hr_inst = fac.vtbl.CreateInstanceWithKind(fac.ptr, gen.StandardUICommandKind.Share, null, @ptrCast(&inner), &cmd_raw);
+    try abi.check(hr_inst);
+    const cmd = cmd_raw orelse return error.StandardShareCommandMissing;
+    defer {
+        var unk = abi.ComPtr(abi.IUnknown_Vtbl).init(cmd, abi.currentThreadId());
+        _ = unk.vtbl.Release(cmd);
+    }
+    var ic = WinUiAdapter.queryInterface(cmd, &gen.IID_ICommand, gen.ICommand_Vtbl) catch |e| {
+        log.err("rich-edit-share: QI ICommand failed: {s}\n", .{@errorName(e)});
+        return e;
+    };
+    defer ic.deinit();
+
+    const item = try generated.create(self.allocator, generated.Desc.app_bar_button);
+    errdefer {
+        var unk = abi.ComPtr(abi.IUnknown_Vtbl).init(item, abi.currentThreadId());
+        _ = unk.vtbl.Release(item);
+    }
+    var bb = WinUiAdapter.queryInterface(item, &gen.IID_IButtonBase, gen.IButtonBase_Vtbl) catch |e| {
+        log.err("rich-edit-share: QI IButtonBase failed: {s}\n", .{@errorName(e)});
+        return e;
+    };
+    defer bb.deinit();
+    try abi.check(bb.vtbl.put_Command(bb.ptr, ic.ptr));
+    return item;
+}
+
+fn onBuiltInFlyoutOpening(s: *ShareMenuState, sender: ?*anyopaque, _: ?*anyopaque) void {
+    const raw = sender orelse return;
+    var base = abi.ComPtr(abi.IInspectable_Vtbl).init(raw, abi.currentThreadId());
+    var fly_raw: *anyopaque = undefined;
+    abi.check(base.vtbl.base.QueryInterface(base.ptr, &gen.IID_ICommandBarFlyout, &fly_raw)) catch return;
+    var fly = abi.ComPtr(gen.ICommandBarFlyout_Vtbl).init(fly_raw, abi.currentThreadId());
+    defer fly.deinit();
+    if (s.added) return;
+    var prim_raw: ?*anyopaque = null;
+    abi.check(fly.vtbl.get_PrimaryCommands(fly.ptr, &prim_raw)) catch return;
+    const prim = prim_raw orelse return;
+
+    // PrimaryCommands is IObservableVector<ICommandBarElement>. Its raw pointer
+    // carries the observable vector's vtable, where slot 13 is NOT Append.
+    // QI to the concrete IVector<ICommandBarElement> identity first (same as
+    // C++/WinRT's require_one<IObservableVector, IVector>). Use the generated
+    // named IID — never hand-write a PIID signature string (interface args are
+    // bare {guid}; a stray rc() yields a valid-looking but wrong IID).
+    var vec = WinUiAdapter.requireInterface(
+        prim,
+        &gen.IID_IVector_Microsoft_UI_Xaml_Controls_ICommandBarElement,
+        collections.IVector_Vtbl,
+        "IVector<ICommandBarElement> (PrimaryCommands)",
+    ) catch return;
+    defer vec.deinit();
+
+    const item = createShareAppBarItem(s.adapter) catch |e| {
+        log.err("rich-edit-share: createShareAppBarItem failed: {s}\n", .{@errorName(e)});
+        return;
+    };
+    defer {
+        var unk = abi.ComPtr(abi.IUnknown_Vtbl).init(item, abi.currentThreadId());
+        _ = unk.vtbl.Release(item);
+    }
+    var elem = WinUiAdapter.queryInterface(item, &gen.IID_ICommandBarElement, gen.ICommandBarElement_Vtbl) catch return;
+    defer elem.deinit();
+    abi.check(vec.vtbl.Append(vec.ptr, elem.ptr)) catch |e| {
+        log.err("rich-edit-share: Append failed: {s}\n", .{@errorName(e)});
+        return;
+    };
+    s.added = true;
+}
+
+const BuiltInFlyoutOpeningHandler = EventHandler(ShareMenuState, IID_FlyoutOpeningEventHandler, onBuiltInFlyoutOpening);
 
 const DeferredOpenState = struct {
     adapter: *WinUiAdapter,
@@ -1357,8 +1492,19 @@ fn onDeferredOpenLoaded(st: *DeferredOpenState, sender: ?*anyopaque, _: ?*anyopa
     const current = st.adapter.deferred_opens.get(st.id) orelse return;
     if (current != st) return;
     st.loaded = true;
-    if (!st.wanted) return;
-    st.adapter.writeTeachingTipOpen(sender orelse st.obj, true);
+    const want = st.wanted;
+    // One-shot: unsubscribe so a later Loaded (re-key/reload) can't re-arm a stale open.
+    if (st.registered) {
+        if (WinUiAdapter.queryInterface(st.obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl)) |got| {
+            var fe = got;
+            defer fe.deinit();
+            if (st.token) |tok| _ = fe.vtbl.remove_Loaded(fe.ptr, tok);
+        } else |_| {}
+        st.registered = false;
+        st.token = null;
+    }
+    _ = st.adapter.deferred_opens.fetchRemove(st.id);
+    if (want) st.adapter.writeTeachingTipOpen(sender orelse st.obj, true);
 }
 
 const DeferredOpenHandler = EventHandler(DeferredOpenState, IID_RoutedEventHandler, onDeferredOpenLoaded);
@@ -1565,14 +1711,54 @@ test "#85 VirtualRowState + rowLookup resolve a cached key to its live index" {
     try std.testing.expectEqualStrings("A", row.text);
 }
 
-fn virtualKeys(aa: std.mem.Allocator, count: usize, keys: ?ir.KeyedItems) ![]const []const u8 {
-    const out = try aa.alloc([]const u8, count);
-    if (keys) |k| {
-        for (k.keys, 0..) |key, i| out[i] = key;
-    } else {
-        for (out, 0..) |*slot, i| slot.* = try std.fmt.allocPrint(aa, "{d}", .{i});
+fn contentKeys(aa: std.mem.Allocator, items: []const []const u8) ![]const []const u8 {
+    const out = try aa.alloc([]const u8, items.len);
+    var seen: std.StringHashMapUnmanaged(usize) = .empty;
+    for (items, 0..) |item, i| {
+        const gop = try seen.getOrPut(aa, item);
+        if (!gop.found_existing) gop.value_ptr.* = 0;
+        const n = gop.value_ptr.*;
+        gop.value_ptr.* = n + 1;
+        out[i] = try std.fmt.allocPrint(aa, "{s}\x1f{d}", .{ item, n });
     }
     return out;
+}
+
+fn virtualKeys(aa: std.mem.Allocator, items: []const []const u8, keys: ?ir.KeyedItems) ![]const []const u8 {
+    if (keys) |k| return k.keys;
+    return contentKeys(aa, items);
+}
+
+test "content keys keep row identity across a middle deletion" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const aa = arena.allocator();
+    const old = [_][]const u8{ "one", "two", "three" };
+    const new = [_][]const u8{ "one", "three" };
+    const old_keys = try contentKeys(aa, &old);
+    const new_keys = try contentKeys(aa, &new);
+    const result = try keyed_diff.diff(std.testing.allocator, old_keys, new_keys);
+    switch (result) {
+        .edits => |edits| {
+            defer std.testing.allocator.free(edits);
+            try std.testing.expectEqual(@as(usize, 1), edits.len);
+            switch (edits[0]) {
+                .remove_at => |idx| try std.testing.expectEqual(@as(usize, 1), idx),
+                else => return error.UnexpectedEdit,
+            }
+        },
+        .reset => return error.UnexpectedReset,
+    }
+}
+
+test "content keys disambiguate duplicate rows" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const items = [_][]const u8{ "a", "a", "b" };
+    const keys = try contentKeys(arena.allocator(), &items);
+    try std.testing.expectEqualStrings("a\x1f0", keys[0]);
+    try std.testing.expectEqualStrings("a\x1f1", keys[1]);
+    try std.testing.expectEqualStrings("b\x1f0", keys[2]);
 }
 
 pub const WinUiAdapter = struct {
@@ -1594,6 +1780,7 @@ pub const WinUiAdapter = struct {
     item_sources: std.AutoHashMap(ObjectId, *string_vector.StringVector),
     observable_sources: std.AutoHashMap(ObjectId, *observable_vector.ObservableVector),
     commands: std.ArrayListUnmanaged(*anyopaque) = .empty,
+    drag_region_changed: std.ArrayListUnmanaged(ObjectId) = .empty,
     command_objects: std.AutoHashMap(ObjectId, command_object.Command),
     retired_item_sources: std.ArrayListUnmanaged(*string_vector.StringVector) = .empty,
     retired_observable_sources: std.ArrayListUnmanaged(*observable_vector.ObservableVector) = .empty,
@@ -1610,6 +1797,9 @@ pub const WinUiAdapter = struct {
     nav_content_hosts: std.AutoHashMap(u64, nav_item_host.NavItemHostSet),
     nav_child_hosts: std.AutoHashMap(u64, nav_item_host.NavItemHostSet),
     menu_item_states: std.AutoHashMap(ObjectId, menu_items.MenuItemsState),
+    share_menu_states: std.ArrayListUnmanaged(*ShareMenuState) = .empty,
+    share_hook_states: std.ArrayListUnmanaged(*ShareHookState) = .empty,
+    share_hooked_flyouts: std.AutoHashMap(usize, void) = undefined,
     command_item_states: std.AutoHashMap(ObjectId, *CommandItemState),
     retired_command_states: std.ArrayList(*CommandItemState),
     declarative_commands: std.AutoHashMap(ObjectId, void),
@@ -1682,6 +1872,7 @@ pub const WinUiAdapter = struct {
             .nav_child_hosts = std.AutoHashMap(u64, nav_item_host.NavItemHostSet).init(allocator),
             .menu_item_states = std.AutoHashMap(ObjectId, menu_items.MenuItemsState).init(allocator),
             .command_item_states = std.AutoHashMap(ObjectId, *CommandItemState).init(allocator),
+            .share_hooked_flyouts = std.AutoHashMap(usize, void).init(allocator),
             .retired_command_states = std.ArrayList(*CommandItemState).empty,
             .declarative_commands = std.AutoHashMap(ObjectId, void).init(allocator),
             .command_objects = std.AutoHashMap(ObjectId, command_object.Command).init(allocator),
@@ -1732,6 +1923,21 @@ pub const WinUiAdapter = struct {
             self.webview2_inits.deinit();
         }
         self.deferred_opens.deinit();
+        for (self.share_hook_states.items) |st| {
+            st.alive = false;
+            if (st.registered) {
+                if (WinUiAdapter.queryInterface(st.obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl)) |got| {
+                    var fe = got;
+                    defer fe.deinit();
+                    _ = fe.vtbl.remove_Loaded(fe.ptr, st.token.?);
+                } else |_| {}
+            }
+            self.allocator.destroy(st);
+        }
+        self.share_hook_states.deinit(self.allocator);
+        for (self.share_menu_states.items) |st| self.allocator.destroy(st);
+        self.share_menu_states.deinit(self.allocator);
+        self.share_hooked_flyouts.deinit();
         self.accel_events.deinit();
         self.kinds.deinit();
         self.generated_desc.deinit();
@@ -1825,6 +2031,7 @@ pub const WinUiAdapter = struct {
             for (self.retired_command_states.items) |st| self.destroyCommandState(st);
             self.retired_command_states.deinit(self.allocator);
             self.declarative_commands.deinit();
+            self.drag_region_changed.deinit(self.allocator);
         }
         {
             var it3 = self.command_objects.iterator();
@@ -2001,6 +2208,7 @@ pub const WinUiAdapter = struct {
         self.flushScrollControllerLinks();
         self.flushOverflowLinks();
         self.flushSemanticZoomLinks();
+        self.flushTitleBarDragRegions();
         return err;
     }
 
@@ -2274,6 +2482,39 @@ pub const WinUiAdapter = struct {
             if (std.mem.eql(u8, prop_name, "Template")) self.warnControlTemplateOnce();
         }
         try generated.putTemplate(obj, desc_index, slot, tmpl);
+    }
+
+    fn setSelectorSlotProp(self: *WinUiAdapter, id: ObjectId, obj: *anyopaque, desc_index: usize, slot: usize, value: Value) !void {
+        if (value != .selector) return self.skipUnsupportedOn(id, .generated, "selector DP expects .selector value");
+        const spec = value.selector;
+        var rules: []selector_bridge.RuleInput = &.{};
+        if (spec.rules.len != 0) {
+            rules = self.allocator.alloc(selector_bridge.RuleInput, spec.rules.len) catch {
+                return self.skipUnsupportedOn(id, .generated, "selector rule allocation failed");
+            };
+        }
+        defer if (rules.len != 0) self.allocator.free(rules);
+        var loaded: usize = 0;
+        for (spec.rules) |r| {
+            const tmpl = self.cachedStyle(r.template) catch {
+                self.warnStyleKey(r.template, "selector template failed to load; skipping rule");
+                continue;
+            };
+            rules[loaded] = .{ .token = r.token, .template = tmpl };
+            loaded += 1;
+        }
+        const default_template: ?*anyopaque = if (spec.default_template) |dx|
+            self.cachedStyle(dx) catch blk: {
+                self.warnStyleKey(dx, "selector default template failed to load; skipping");
+                break :blk null;
+            }
+        else
+            null;
+        const created = selector_bridge.createSelector(self.allocator, rules[0..loaded], default_template) catch |e| {
+            return self.skipUnsupportedOn(id, .generated, @errorName(e));
+        };
+        defer selector_bridge.releaseInstance(created.selector);
+        try generated.putSelector(obj, desc_index, slot, created.selector);
     }
 
     fn setUriSlotProp(self: *WinUiAdapter, id: ObjectId, obj: *anyopaque, desc_index: usize, slot: usize, value: Value) !void {
@@ -2977,7 +3218,7 @@ pub const WinUiAdapter = struct {
             .clip => try self.applyClip(obj, value.clip_rect),
 
             .is_checked => {
-                const boxed: ?*anyopaque = if (value.opt_bool) |b| try self.boxBool(b) else null;
+                const boxed: ?*anyopaque = if (value.opt_bool) |b| try self.boxBoolIref(b) else null;
                 defer if (boxed) |p| comRelease(p);
                 if (!try tryPut(obj, &gen.IID_IToggleButton, gen.IToggleButton_Vtbl, "put_IsChecked", boxed))
                     return skipUnsupported(.is_checked, "no toggle-button surface");
@@ -3096,6 +3337,7 @@ pub const WinUiAdapter = struct {
             .canvas_z_index => try self.canvasStaticI32(obj, value.flag, "get_ZIndexProperty"),
             .element_name => try self.setElementName(id, obj, value.str),
             .relative_right_of => try self.recordRelativeRelation(id, .right_of, value.str),
+            .relative_left_of => try self.recordRelativeRelation(id, .left_of, value.str),
             .relative_below => try self.recordRelativeRelation(id, .below, value.str),
             .relative_align_right_with_panel => try self.setRelativePanelFlag(obj, "get_AlignRightWithPanelProperty", value.flag != 0),
             .relative_align_left_with_panel => {
@@ -3107,6 +3349,8 @@ pub const WinUiAdapter = struct {
                 try self.setRelativePanelFlag(obj, "get_AlignTopWithPanelProperty", value.flag != 0);
             },
             .relative_align_horizontal_center_with => try self.recordRelativeRelation(id, .align_horizontal_center_with, value.str),
+            .relative_align_left_with => try self.recordRelativeRelation(id, .align_left_with, value.str),
+            .relative_align_vertical_center_with => try self.recordRelativeRelation(id, .align_vertical_center_with, value.str),
             .wrap_grid_row_span => {
                 if (value != .flag) return skipUnsupported(.wrap_grid_row_span, "expects Value.flag");
                 try self.wrapGridSpan(.wrap_grid_row_span, obj, "get_RowSpanProperty", value.flag);
@@ -3167,13 +3411,21 @@ pub const WinUiAdapter = struct {
                 if (value != .tool_tip) return skipUnsupported(.tool_tip_object, "expects Value.tool_tip from ctx.toolTipAttach");
                 try self.setToolTipObject(obj, value.tool_tip);
             },
+            .rich_inline => {
+                if (value != .rich_inline) return skipUnsupported(.rich_inline, "expects Value.rich_inline from ctx.richInlineAttach");
+                self.setRichInline(obj, value.rich_inline);
+            },
             .shadow => {
                 if (value != .shadow) return skipUnsupported(.shadow, "expects Value.shadow from ctx.themeShadowAttach");
                 try self.setThemeShadow(obj, value.shadow);
             },
             .context_flyout => {
-                if (value != .menu_items) return skipUnsupported(.context_flyout, "expects Value.menu_items from ctx.contextFlyoutAttach");
+                if (value != .menu_items) return skipUnsupported(.context_flyout, "expects Value.menu_items from ctx.contextFlyoutAttach / View.withContextFlyout");
                 try self.setContextFlyout(obj, value.menu_items);
+            },
+            .share_menu => {
+                if (value.flag == 0) return;
+                try self.enlistRichEditShareMenu(obj);
             },
             .full_description => try self.setFullDescription(obj, value.str),
             .automation_name => try self.setAutomationName(obj, value.str),
@@ -3200,7 +3452,11 @@ pub const WinUiAdapter = struct {
             .accessibility_view => try self.setAutomationInt(.accessibility_view, obj, "SetAccessibilityView", value.flag),
             .position_in_set => try self.setAutomationInt(.position_in_set, obj, "SetPositionInSet", value.flag),
             .size_of_set => try self.setAutomationInt(.size_of_set, obj, "SetSizeOfSet", value.flag),
-            .automation_control_type => try self.setAutomationControlTypeUnsupported(value.flag),
+            .automation_control_type => try self.setAutomationControlType(obj, value.flag),
+            .drag_region => {
+                try self.setTitleBarDragRegion(id, obj, value.flag);
+                self.drag_region_changed.append(self.allocator, id) catch {};
+            },
             .localized_control_type => try self.setLocalizedControlType(obj, value.str),
             .live_setting => try self.setAutomationInt(.live_setting, obj, "SetLiveSetting", value.flag),
             .items => {
@@ -3321,6 +3577,14 @@ pub const WinUiAdapter = struct {
                 const desc_index = self.generated_desc.get(id) orelse return error.GeneratedDescriptorMissing;
                 const prop_slot = gen_slot orelse return error.GeneratedGenSlotMissing;
                 const d = generated.descriptor(desc_index);
+                if (std.mem.eql(u8, d.name, "XamlUICommand") and prop_slot == 4) {
+                    if (value != .command_object) return self.skipUnsupportedOn(id, .generated, "XamlUICommand command expects .command_object value");
+                    return self.setXamlUICommandObjectCommand(id, obj, value.command_object);
+                }
+                if (std.mem.eql(u8, d.name, "XamlUICommand") and prop_slot == 5) {
+                    if (value != .command_accelerators) return self.skipUnsupportedOn(id, .generated, "XamlUICommand keyboard_accelerators expects .command_accelerators value");
+                    return self.setCommandAccelerators(obj, value.command_accelerators);
+                }
                 if (generated.brushSetter(desc_index, prop_slot) != null) {
                     return self.setBrushSlotProp(id, prop_slot, value);
                 }
@@ -3330,6 +3594,9 @@ pub const WinUiAdapter = struct {
                 if (try generated.putIrefBoolProp(obj, a, desc_index, prop_slot, value)) return;
                 if (generated.itemsSourceSetter(desc_index, prop_slot) != null) {
                     return self.setItemsSourceSlotProp(id, obj, desc_index, prop_slot, value);
+                }
+                if (generated.selectorSetter(desc_index, prop_slot) != null) {
+                    return self.setSelectorSlotProp(id, obj, desc_index, prop_slot, value);
                 }
                 if (generated.templateSetter(desc_index, prop_slot) != null) {
                     return self.setTemplateSlotProp(id, obj, desc_index, prop_slot, value);
@@ -3492,7 +3759,7 @@ pub const WinUiAdapter = struct {
                 }
                 if (std.mem.eql(u8, d.name, "ToolTip") and prop_slot == 3) {
                     if (value == .rect) {
-                        const boxed = try self.boxRect(value.rect);
+                        const boxed = try self.boxRectIref(value.rect);
                         defer comRelease(boxed);
                         var tip = try queryInterface(obj, &gen.IID_IToolTip, gen.IToolTip_Vtbl);
                         defer tip.deinit();
@@ -3932,41 +4199,47 @@ pub const WinUiAdapter = struct {
                     }
                     return;
                 }
-                if (std.mem.eql(u8, d.name, "RichEditBox") and prop_slot >= 21 and prop_slot <= 26) {
+                if (std.mem.eql(u8, d.name, "RichEditBox")) {
+                    const mo = generated.ManualOp.rich_edit_box;
                     switch (prop_slot) {
-                        21 => {
+                        mo.document_text => {
                             if (value != .text) return error.InvalidRichEditDocumentText;
                             try self.setRichEditDocumentText(obj, value.text);
+                            return;
                         },
-                        22 => {
+                        mo.selection_text => {
                             if (value != .text) return error.InvalidRichEditSelectionText;
                             self.setRichEditSelectionText(obj, value.text) catch |e| {
                                 try self.skipUnsupportedOn(id, prop, @errorName(e));
                             };
+                            return;
                         },
-                        23 => {
+                        mo.selection_foreground_color => {
                             if (value != .color) return error.InvalidRichEditSelectionColor;
                             self.setRichEditSelectionColor(obj, value.color) catch |e| {
                                 try self.skipUnsupportedOn(id, prop, @errorName(e));
                             };
+                            return;
                         },
-                        24 => {
+                        mo.paragraph_list_type => {
                             if (value != .flag) return error.InvalidRichEditListType;
                             self.setRichEditListType(obj, value.flag) catch |e| {
                                 try self.skipUnsupportedOn(id, prop, @errorName(e));
                             };
+                            return;
                         },
-                        25 => {
+                        mo.math_mode => {
                             if (value != .flag) return error.InvalidRichEditMathMode;
                             try self.setRichEditMathMode(obj, value.flag);
+                            return;
                         },
-                        26 => {
+                        mo.math => {
                             if (value != .text) return error.InvalidRichEditMath;
                             try self.setRichEditMath(obj, value.text);
+                            return;
                         },
-                        else => unreachable,
+                        else => {},
                     }
-                    return;
                 }
                 if (std.mem.eql(u8, d.name, "PipsPager") and prop_slot >= 7 and prop_slot <= 10) {
                     if (value != .pip_style) {
@@ -4547,7 +4820,25 @@ pub const WinUiAdapter = struct {
         } else |_| {}
     }
 
+    fn teachingTipIsLoaded(obj: *anyopaque) bool {
+        var fe = queryInterface(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl) catch return false;
+        defer fe.deinit();
+        var loaded: bool = false;
+        abi.check(fe.vtbl.get_IsLoaded(fe.ptr, &loaded)) catch return false;
+        return loaded;
+    }
+
     fn setTeachingTipOpen(self: *WinUiAdapter, id: ObjectId, obj: *anyopaque, want: bool) !void {
+        // Mirrors C# Reactor's MountOpenDeferral.Write (issue #949/#940):
+        // a loaded tip takes the write synchronously; only an unparented
+        // tip defers the open to Loaded. Closing is never deferred.
+        const loaded = teachingTipIsLoaded(obj);
+        if (!want or loaded) {
+            _ = self.deferred_opens.fetchRemove(id);
+            self.writeTeachingTipOpen(obj, want);
+            return;
+        }
+
         const gop = try self.deferred_opens.getOrPut(id);
         var st: *DeferredOpenState = undefined;
         if (!gop.found_existing) {
@@ -4575,13 +4866,7 @@ pub const WinUiAdapter = struct {
         } else st = gop.value_ptr.*;
 
         st.obj = obj;
-        if (st.wanted == want) return;
         st.wanted = want;
-        if (want) {
-            if (st.loaded) self.writeTeachingTipOpen(obj, true);
-        } else {
-            self.writeTeachingTipOpen(obj, false);
-        }
     }
 
     fn cancelDeferredOpen(self: *WinUiAdapter, id: ObjectId) void {
@@ -4676,42 +4961,51 @@ pub const WinUiAdapter = struct {
         st.ready_token = null;
     }
 
-    fn flushCommandItems(self: *WinUiAdapter, st: *CommandItemState, sender: ?*anyopaque) !void {
-        if (st.written) return;
-        const obj = sender orelse st.obj;
-        var primary: collections.IVector = undefined;
-        var secondary: collections.IVector = undefined;
-        if (st.is_flyout) {
+    const CommandVectors = struct {
+        primary: collections.IVector,
+        secondary: collections.IVector,
+
+        fn deinit(self: *CommandVectors) void {
+            self.primary.deinit();
+            self.secondary.deinit();
+        }
+    };
+
+    fn commandVectors(obj: *anyopaque, is_flyout: bool) !CommandVectors {
+        var p: ?*anyopaque = null;
+        var s: ?*anyopaque = null;
+        if (is_flyout) {
             var fly = try queryInterface(obj, &gen.IID_ICommandBarFlyout, gen.ICommandBarFlyout_Vtbl);
             defer fly.deinit();
-            var p: ?*anyopaque = null;
-            var s: ?*anyopaque = null;
             try abi.check(fly.vtbl.get_PrimaryCommands(fly.ptr, &p));
             try abi.check(fly.vtbl.get_SecondaryCommands(fly.ptr, &s));
-            primary = collections.IVector.init(p orelse return error.PrimaryCommandsMissing, abi.currentThreadId());
-            secondary = collections.IVector.init(s orelse return error.SecondaryCommandsMissing, abi.currentThreadId());
         } else {
             var cb = try queryInterface(obj, &gen.IID_ICommandBar, gen.ICommandBar_Vtbl);
             defer cb.deinit();
-            var p: ?*anyopaque = null;
-            var s: ?*anyopaque = null;
             try abi.check(cb.vtbl.get_PrimaryCommands(cb.ptr, &p));
             try abi.check(cb.vtbl.get_SecondaryCommands(cb.ptr, &s));
-            primary = collections.IVector.init(p orelse return error.PrimaryCommandsMissing, abi.currentThreadId());
-            secondary = collections.IVector.init(s orelse return error.SecondaryCommandsMissing, abi.currentThreadId());
         }
-        defer primary.deinit();
-        defer secondary.deinit();
+        return .{
+            .primary = collections.IVector.init(p orelse return error.PrimaryCommandsMissing, abi.currentThreadId()),
+            .secondary = collections.IVector.init(s orelse return error.SecondaryCommandsMissing, abi.currentThreadId()),
+        };
+    }
+
+    fn flushCommandItems(self: *WinUiAdapter, st: *CommandItemState, sender: ?*anyopaque) !void {
+        if (st.written) return;
+        const obj = sender orelse st.obj;
+        var vecs = try commandVectors(obj, st.is_flyout);
+        defer vecs.deinit();
         var p_size: u32 = 0;
         var s_size: u32 = 0;
-        const p_probe = primary.vtbl.get_Size(primary.ptr, &p_size);
-        const s_probe = secondary.vtbl.get_Size(secondary.ptr, &s_size);
+        const p_probe = vecs.primary.vtbl.get_Size(vecs.primary.ptr, &p_size);
+        const s_probe = vecs.secondary.vtbl.get_Size(vecs.secondary.ptr, &s_size);
         if (abi.hrBits(p_probe) != abi.S_OK or abi.hrBits(s_probe) != abi.S_OK)
             return error.CommandVectorUnavailable;
-        while (p_size > 0) : (p_size -= 1) try abi.check(primary.vtbl.RemoveAtEnd(primary.ptr));
-        while (s_size > 0) : (s_size -= 1) try abi.check(secondary.vtbl.RemoveAtEnd(secondary.ptr));
-        try self.writeAppBarVector(primary, st.specs, false);
-        try self.writeAppBarVector(secondary, st.specs, true);
+        while (p_size > 0) : (p_size -= 1) try abi.check(vecs.primary.vtbl.RemoveAtEnd(vecs.primary.ptr));
+        while (s_size > 0) : (s_size -= 1) try abi.check(vecs.secondary.vtbl.RemoveAtEnd(vecs.secondary.ptr));
+        try self.writeAppBarVector(vecs.primary, st.specs, false);
+        try self.writeAppBarVector(vecs.secondary, st.specs, true);
         st.written = true;
     }
 
@@ -4778,7 +5072,7 @@ pub const WinUiAdapter = struct {
             try abi.check(at.vtbl.put_Icon(at.ptr, icon));
             var tb = try queryInterface(item, &gen.IID_IToggleButton, gen.IToggleButton_Vtbl);
             defer tb.deinit();
-            const checked = try self.boxBool(spec.is_checked);
+            const checked = try self.boxBoolIref(spec.is_checked);
             defer comRelease(checked);
             try abi.check(tb.vtbl.put_IsChecked(tb.ptr, checked));
         } else {
@@ -4796,45 +5090,44 @@ pub const WinUiAdapter = struct {
             var token: gen.EventRegistrationToken = undefined;
             try abi.check(bb.vtbl.add_Click(bb.ptr, @ptrCast(h), &token));
         }
+        if (spec.accelerators.len != 0) self.attachItemAccelerators(item, spec.accelerators) catch {};
         self.applyItemStyle(item, if (is_toggle) "AppBarToggleButton" else "AppBarButton", spec.apply_style);
         return item;
     }
 
-    fn wireCommandClicks(self: *WinUiAdapter, obj: *anyopaque, specs: []const ir.MenuItemSpec, is_flyout: bool) !void {
-        _ = is_flyout;
-        const fe_c = queryInterface(obj, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl) catch return;
-        var fe = fe_c;
-        defer fe.deinit();
+    const WireCommandCtx = struct {
+        adapter: *WinUiAdapter,
+        vec: collections.IVector,
+        index: u32 = 0,
+    };
 
-        var name_idx: usize = 0;
-        for ([_]bool{ false, true }) |secondary| {
-            for (specs) |s| {
-                if (s.is_secondary != secondary) continue;
-                var nbuf: [32]u8 = undefined;
-                const name = std.fmt.bufPrint(&nbuf, "cmd{d}", .{name_idx}) catch {
-                    name_idx += 1;
-                    continue;
-                };
-                var hn = hstring.HString.initUtf8(self.allocator, name) catch {
-                    name_idx += 1;
-                    continue;
-                };
-                defer hn.deinit();
-                var found: ?*anyopaque = null;
-                if (abi.hrBits(fe.vtbl.FindName(fe.ptr, hn.handle, &found)) == abi.S_OK) {
-                    if (found) |item| {
-                        const target: []const u8 = if (command_bar_items.plan(s)) |kind| switch (kind) {
-                            .button => "AppBarButton",
-                            .toggle => "AppBarToggleButton",
-                            .separator => "AppBarSeparator",
-                        } else "AppBarSeparator";
-                        self.applyItemStyle(item, target, s.apply_style);
-                        if (s.click) |handler| self.attachDeclarativeClick(item, handler) catch {};
-                    }
-                }
-                name_idx += 1;
-            }
-        }
+    fn wireCommandItem(ctx: *anyopaque, spec: ir.MenuItemSpec) anyerror!void {
+        const c: *WireCommandCtx = @ptrCast(@alignCast(ctx));
+        const idx = c.index;
+        c.index += 1;
+        var raw: ?*anyopaque = null;
+        try abi.check(c.vec.vtbl.GetAt(c.vec.ptr, idx, &raw));
+        const item = raw orelse return;
+        defer comRelease(item);
+        const kind = command_bar_items.plan(spec) orelse command_bar_items.AppBarKind.separator;
+        const target: []const u8 = switch (kind) {
+            .button => "AppBarButton",
+            .toggle => "AppBarToggleButton",
+            .separator => "AppBarSeparator",
+        };
+        c.adapter.applyItemStyle(item, target, spec.apply_style);
+        if (spec.click) |handler| c.adapter.attachDeclarativeClick(item, handler) catch {};
+        if (kind != .separator and spec.accelerators.len != 0)
+            c.adapter.attachItemAccelerators(item, spec.accelerators) catch {};
+    }
+
+    fn wireCommandClicks(self: *WinUiAdapter, obj: *anyopaque, specs: []const ir.MenuItemSpec, is_flyout: bool) !void {
+        var vecs = try commandVectors(obj, is_flyout);
+        defer vecs.deinit();
+        var pctx = WireCommandCtx{ .adapter = self, .vec = vecs.primary };
+        try command_bar_items.forEachVector(specs, false, &pctx, wireCommandItem);
+        var sctx = WireCommandCtx{ .adapter = self, .vec = vecs.secondary };
+        try command_bar_items.forEachVector(specs, true, &sctx, wireCommandItem);
     }
 
     fn attachDeclarativeClick(self: *WinUiAdapter, item: *anyopaque, handler: ir.HandlerRef) !void {
@@ -4894,6 +5187,53 @@ pub const WinUiAdapter = struct {
         generated.setChild(obj, self.allocator, desc, 2, null) catch |e| {
             std.debug.print("adapter: AppBarButton.Icon clear soft-skip ({s})\n", .{@errorName(e)});
         };
+    }
+
+    fn setXamlUICommandObjectCommand(self: *WinUiAdapter, id: ObjectId, obj: *anyopaque, spec: ir.CommandSpec) !void {
+        ir.validateCommandSpec(spec) catch {
+            try skipUnsupported(.generated, "invalid command spec (empty label)");
+            return;
+        };
+        var cmd = try queryInterface(obj, &gen.IID_IXamlUICommand, gen.IXamlUICommand_Vtbl);
+        defer cmd.deinit();
+        var handler_ptr: ?*anyopaque = null;
+        if (spec.on_execute) |hr| {
+            const ctx = try self.allocator.create(EventCtx);
+            ctx.* = .{ .ref = hr };
+            handler_ptr = @ptrCast(try XamlUiCommandExecuteHandler.create(self.allocator, ctx));
+        }
+        var created = command_object.create(self.allocator, spec, handler_ptr) catch |e| {
+            if (handler_ptr) |h| comRelease(h);
+            return e;
+        };
+        var owned = true;
+        defer if (owned) created.deinit(self.allocator);
+        var ic = try queryInterface(created.command, &gen.IID_ICommand, gen.ICommand_Vtbl);
+        defer ic.deinit();
+        try abi.check(cmd.vtbl.put_Command(cmd.ptr, ic.ptr));
+        if (try self.command_objects.fetchPut(id, created)) |old| {
+            var old_cmd = old.value;
+            old_cmd.deinit(self.allocator);
+        }
+        owned = false;
+    }
+
+    fn setCommandAccelerators(self: *WinUiAdapter, obj: *anyopaque, specs: []const ir.KeyboardAcceleratorData) !void {
+        var cmd = try queryInterface(obj, &gen.IID_IXamlUICommand, gen.IXamlUICommand_Vtbl);
+        defer cmd.deinit();
+        var coll_raw: ?*anyopaque = null;
+        try abi.check(cmd.vtbl.get_KeyboardAccelerators(cmd.ptr, &coll_raw));
+        const coll_obj = coll_raw orelse return skipUnsupported(.generated, "XamlUICommand keyboard accelerators collection unavailable");
+        var vec = abi.ComPtr(collections.IVector_Vtbl).init(coll_obj, abi.currentThreadId());
+        defer vec.deinit();
+        var size: u32 = 0;
+        try abi.check(vec.vtbl.get_Size(vec.ptr, &size));
+        if (size != 0) try abi.check(vec.vtbl.Clear(vec.ptr));
+        for (specs) |spec| {
+            const accel = try command_object.createAccelerator(self.allocator, spec);
+            defer comRelease(accel);
+            try abi.check(vec.vtbl.Append(vec.ptr, accel));
+        }
     }
 
     fn setCommandObject(self: *WinUiAdapter, id: ObjectId, obj: *anyopaque, spec: ir.CommandSpec) !void {
@@ -5493,7 +5833,7 @@ pub const WinUiAdapter = struct {
             try abi.check(tooltip.vtbl.put_Placement(tooltip.ptr, p));
         }
         if (spec.placement_rect) |r| {
-            const boxed = try self.boxRect(r);
+            const boxed = try self.boxRectIref(r);
             defer comRelease(boxed);
             try abi.check(tooltip.vtbl.put_PlacementRect(tooltip.ptr, boxed));
         }
@@ -5512,6 +5852,11 @@ pub const WinUiAdapter = struct {
         try abi.check(svc.vtbl.SetToolTip(svc.ptr, dep.ptr, tip));
     }
 
+    fn setRichInline(self: *WinUiAdapter, obj: *anyopaque, spec: ir.RichInlineSpec) void {
+        _ = self;
+        rich_text_inline.fillParagraphs(obj, spec.paragraphs);
+    }
+
     fn setThemeShadow(self: *WinUiAdapter, element: *anyopaque, spec: ir.ShadowAttach) !void {
         _ = self;
         const shadow = try theme_shadow.activateShadow();
@@ -5521,6 +5866,56 @@ pub const WinUiAdapter = struct {
         defer ui.deinit();
         try abi.check(ui.vtbl.put_Shadow(ui.ptr, shadow));
         try abi.check(ui.vtbl.put_Translation(ui.ptr, .{ .X = 0, .Y = 0, .Z = @floatCast(spec.translation) }));
+    }
+
+    pub fn enlistRichEditShareMenu(self: *WinUiAdapter, editor: *anyopaque) !void {
+        for (self.share_hook_states.items) |st| if (st.obj == editor) return;
+        const st = try self.allocator.create(ShareHookState);
+        st.* = .{ .adapter = self, .obj = editor };
+        try self.share_hook_states.append(self.allocator, st);
+        var fe = try queryInterface(editor, &gen.IID_IFrameworkElement, gen.IFrameworkElement_Vtbl);
+        defer fe.deinit();
+        const h = try ShareLoadedHandler.create(self.allocator, st);
+        var token: gen.EventRegistrationToken = undefined;
+        try abi.check(fe.vtbl.add_Loaded(fe.ptr, @ptrCast(h), &token));
+        st.registered = true;
+        st.token = token;
+        self.attachRichEditShareMenu(editor) catch |e| {
+            log.err("rich-edit-share: immediate attach failed: {s}\n", .{@errorName(e)});
+        };
+    }
+
+    pub fn attachRichEditShareMenu(self: *WinUiAdapter, editor: *anyopaque) !void {
+        var reb = queryInterface(editor, &gen.IID_IRichEditBox, gen.IRichEditBox_Vtbl) catch |e| {
+            log.err("rich-edit-share: QI IRichEditBox failed: {s}\n", .{@errorName(e)});
+            return e;
+        };
+        defer reb.deinit();
+        var selection_raw: ?*anyopaque = null;
+        try abi.check(reb.vtbl.get_SelectionFlyout(reb.ptr, &selection_raw));
+        if (selection_raw) |flyout| try self.hookBuiltInFlyout(flyout, "selection");
+        var ui = try queryInterface(editor, &gen.IID_IUIElement, gen.IUIElement_Vtbl);
+        defer ui.deinit();
+        var context_raw: ?*anyopaque = null;
+        try abi.check(ui.vtbl.get_ContextFlyout(ui.ptr, &context_raw));
+        if (context_raw) |flyout| try self.hookBuiltInFlyout(flyout, "context");
+    }
+
+    fn hookBuiltInFlyout(self: *WinUiAdapter, obj: *anyopaque, which: []const u8) !void {
+        const key = @intFromPtr(obj);
+        if (self.share_hooked_flyouts.contains(key)) return;
+        try self.share_hooked_flyouts.put(key, {});
+        var fly = queryInterface(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl) catch |e| {
+            log.err("rich-edit-share: {s}: QI IFlyoutBase failed: {s}\n", .{ which, @errorName(e) });
+            return e;
+        };
+        defer fly.deinit();
+        const state = try self.allocator.create(ShareMenuState);
+        state.* = .{ .adapter = self, .which = which };
+        try self.share_menu_states.append(self.allocator, state);
+        const h = try BuiltInFlyoutOpeningHandler.create(self.allocator, state);
+        var token: gen.EventRegistrationToken = undefined;
+        try abi.check(fly.vtbl.add_Opening(fly.ptr, @ptrCast(h), &token));
     }
 
     fn setContextFlyout(self: *WinUiAdapter, element: *anyopaque, specs: []const ir.MenuItemSpec) !void {
@@ -5759,10 +6154,55 @@ pub const WinUiAdapter = struct {
         try abi.check(@field(statics.vtbl, setter)(statics.ptr, dep.ptr, value));
     }
 
-    fn setAutomationControlTypeUnsupported(self: *WinUiAdapter, value: i32) !void {
-        _ = self;
-        _ = value;
-        return skipUnsupported(.automation_control_type, "no SetAutomationControlType in pinned WinMD 2.6.5 (UIA role is peer-provided); use localized_control_type or a custom AutomationPeer");
+    fn setAutomationControlType(self: *WinUiAdapter, element: *anyopaque, value: i32) !void {
+        var ui = queryInterface(element, &gen.IID_IUIElement, gen.IUIElement_Vtbl) catch
+            return skipUnsupported(.automation_control_type, "target is not a UIElement");
+        defer ui.deinit();
+        var cid = try hstring.HString.initUtf8(self.allocator, "Microsoft.UI.Xaml.Automation.AutomationProperties");
+        defer cid.deinit();
+        var raw: *anyopaque = undefined;
+        abi.check(core.RoGetActivationFactory(cid.handle, &gen.IID_IAutomationPropertiesStatics2, &raw)) catch
+            return skipUnsupported(.automation_control_type, "IAutomationPropertiesStatics2 unavailable");
+        var statics = abi.ComPtr(gen.IAutomationPropertiesStatics2_Vtbl).init(raw, abi.currentThreadId());
+        defer statics.deinit();
+        try abi.check(statics.vtbl.SetAutomationControlType(statics.ptr, ui.ptr, value));
+    }
+
+    fn setTitleBarDragRegion(self: *WinUiAdapter, id: ObjectId, element: *anyopaque, mode: i32) !void {
+        var dep = queryInterface(element, &gen.IID_IDependencyObject, gen.IDependencyObject_Vtbl) catch
+            return self.skipUnsupportedOn(id, .drag_region, "target is not a DependencyObject");
+        defer dep.deinit();
+        var cid = try hstring.HString.initUtf8(self.allocator, "Microsoft.UI.Xaml.Controls.TitleBar");
+        defer cid.deinit();
+        var raw: *anyopaque = undefined;
+        abi.check(core.RoGetActivationFactory(cid.handle, &gen.IID_ITitleBarStatics2, &raw)) catch
+            return self.skipUnsupportedOn(id, .drag_region, "ITitleBarStatics2 unavailable");
+        var statics = abi.ComPtr(gen.ITitleBarStatics2_Vtbl).init(raw, abi.currentThreadId());
+        defer statics.deinit();
+        if (mode == 0) {
+            var dp: ?*anyopaque = null;
+            try abi.check(statics.vtbl.get_IsDragRegionProperty(statics.ptr, &dp));
+            try abi.check(dep.vtbl.ClearValue(dep.ptr, dp));
+        } else {
+            const boxed = try self.boxBool(mode == 1);
+            defer comRelease(boxed);
+            try abi.check(statics.vtbl.SetIsDragRegion(statics.ptr, dep.ptr, boxed));
+        }
+    }
+
+    fn flushTitleBarDragRegions(self: *WinUiAdapter) void {
+        if (self.drag_region_changed.items.len == 0) return;
+        self.drag_region_changed.clearRetainingCapacity();
+        var it = self.objects.iterator();
+        while (it.next()) |kv| {
+            const desc_index = self.generated_desc.get(kv.key_ptr.*) orelse continue;
+            if (!std.mem.eql(u8, generated.descriptor(desc_index).name, "TitleBar")) continue;
+            var tb = queryInterface(kv.value_ptr.*, &gen.IID_ITitleBar2, gen.ITitleBar2_Vtbl) catch continue;
+            defer tb.deinit();
+            abi.check(tb.vtbl.RecomputeDragRegions(tb.ptr)) catch |e| {
+                log.err("adapter: RecomputeDragRegions failed: {s}\n", .{@errorName(e)});
+            };
+        }
     }
 
     fn setHelpText(self: *WinUiAdapter, element: *anyopaque, text: []const u8) !void {
@@ -5946,8 +6386,11 @@ pub const WinUiAdapter = struct {
             };
             const applied = switch (rec.kind) {
                 .right_of => self.relativeAttached(element, "get_RightOfProperty", target),
+                .left_of => self.relativeAttached(element, "get_LeftOfProperty", target),
                 .below => self.relativeAttached(element, "get_BelowProperty", target),
                 .align_horizontal_center_with => self.relativeAttached(element, "get_AlignHorizontalCenterWithProperty", target),
+                .align_left_with => self.relativeAttached(element, "get_AlignLeftWithProperty", target),
+                .align_vertical_center_with => self.relativeAttached(element, "get_AlignVerticalCenterWithProperty", target),
             };
             if (applied) |_| {
                 rec.applied = target_id;
@@ -6378,7 +6821,7 @@ pub const WinUiAdapter = struct {
                 10 => abi.check(dp.vtbl.put_MinYear(dp.ptr, dt)) catch break :blk false,
                 11 => abi.check(dp.vtbl.put_MaxYear(dp.ptr, dt)) catch break :blk false,
                 14 => {
-                    const boxed = self.boxDateTime(ticks) catch break :blk false;
+                    const boxed = self.boxDateTimeIref(ticks) catch break :blk false;
                     defer comRelease(boxed);
                     abi.check(dp.vtbl.put_SelectedDate(dp.ptr, boxed)) catch break :blk false;
                 },
@@ -6397,7 +6840,7 @@ pub const WinUiAdapter = struct {
             switch (slot) {
                 4 => abi.check(tp.vtbl.put_Time(tp.ptr, ts)) catch break :blk false,
                 6 => {
-                    const boxed = self.boxTimeSpan(ticks) catch break :blk false;
+                    const boxed = self.boxTimeSpanIref(ticks) catch break :blk false;
                     defer comRelease(boxed);
                     abi.check(tp.vtbl.put_SelectedTime(tp.ptr, boxed)) catch break :blk false;
                 },
@@ -6406,6 +6849,37 @@ pub const WinUiAdapter = struct {
             break :blk true;
         };
         if (!ok) try skipUnsupported(.generated, "TimePicker time slot: QI/box/put failed");
+    }
+
+    fn boxedRef(_: *WinUiAdapter, iid: *const abi.Guid, boxed: *anyopaque) !*anyopaque {
+        var base = abi.ComPtr(abi.IInspectable_Vtbl).init(boxed, abi.currentThreadId());
+        var out: *anyopaque = undefined;
+        try abi.check(base.vtbl.base.QueryInterface(base.ptr, iid, &out));
+        return out;
+    }
+
+    fn boxBoolIref(self: *WinUiAdapter, v: bool) !*anyopaque {
+        const boxed = try self.boxBool(v);
+        defer comRelease(boxed);
+        return self.boxedRef(&iref.IID_IReference_Boolean, boxed);
+    }
+
+    fn boxRectIref(self: *WinUiAdapter, v: [4]f64) !*anyopaque {
+        const boxed = try self.boxRect(v);
+        defer comRelease(boxed);
+        return self.boxedRef(&iref.IID_IReference_Rect, boxed);
+    }
+
+    fn boxDateTimeIref(self: *WinUiAdapter, ticks: i64) !*anyopaque {
+        const boxed = try self.boxDateTime(ticks);
+        defer comRelease(boxed);
+        return self.boxedRef(&iref.IID_IReference_DateTime, boxed);
+    }
+
+    fn boxTimeSpanIref(self: *WinUiAdapter, ticks: i64) !*anyopaque {
+        const boxed = try self.boxTimeSpan(ticks);
+        defer comRelease(boxed);
+        return self.boxedRef(&iref.IID_IReference_TimeSpan, boxed);
     }
 
     fn boxBool(self: *WinUiAdapter, v: bool) !*anyopaque {
@@ -6662,7 +7136,7 @@ pub const WinUiAdapter = struct {
         var arena = std.heap.ArenaAllocator.init(self.allocator);
         defer arena.deinit();
         const aa = arena.allocator();
-        const keys = try virtualKeys(aa, items.len, null);
+        const keys = try virtualKeys(aa, items, null);
 
         if (self.observable_sources.get(id) == null) {
             const vec = try observable_vector.ObservableVector.create(self.allocator);
@@ -6990,7 +7464,7 @@ pub const WinUiAdapter = struct {
 
         var arena = std.heap.ArenaAllocator.init(self.allocator);
         defer arena.deinit();
-        const eff_keys = try virtualKeys(arena.allocator(), items.len, keys);
+        const eff_keys = try virtualKeys(arena.allocator(), items, keys);
 
         const want_root: cell_host_mod.RootKind = switch (spec.root_kind) {
             .border => .border,
@@ -7064,7 +7538,7 @@ pub const WinUiAdapter = struct {
 
         var arena = std.heap.ArenaAllocator.init(self.allocator);
         defer arena.deinit();
-        const eff_keys = try virtualKeys(arena.allocator(), items.len, keys);
+        const eff_keys = try virtualKeys(arena.allocator(), items, keys);
 
         const want_root: cell_host_mod.RootKind = switch (spec.root_kind) {
             .border => .border,
@@ -8277,33 +8751,33 @@ pub const WinUiAdapter = struct {
         try abi.check(fmt.vtbl.put_ListType(fmt.ptr, list_type));
     }
 
-    fn richEditDocument4(self: *WinUiAdapter, obj: *anyopaque) !abi.ComPtr(gen.ITextDocument4_Vtbl) {
+    fn richEditDocument2(self: *WinUiAdapter, obj: *anyopaque) !abi.ComPtr(gen.ITextDocument2_Vtbl) {
         var doc = try self.richEditDocument(obj);
         errdefer doc.deinit();
-        return try queryInterface(doc.ptr, &gen.IID_ITextDocument4, gen.ITextDocument4_Vtbl);
+        return try queryInterface(doc.ptr, &gen.IID_ITextDocument2, gen.ITextDocument2_Vtbl);
     }
 
     fn setRichEditMathMode(self: *WinUiAdapter, obj: *anyopaque, mode: i32) !void {
-        var d4 = self.richEditDocument4(obj) catch {
-            std.debug.print("adapter: ITextDocument4 unavailable — math_mode skipped\n", .{});
+        var d2 = self.richEditDocument2(obj) catch {
+            std.debug.print("adapter: ITextDocument2 unavailable — math_mode skipped\n", .{});
             return;
         };
-        defer d4.deinit();
-        abi.check(d4.vtbl.SetMathMode(d4.ptr, mode)) catch {
+        defer d2.deinit();
+        abi.check(d2.vtbl.SetMathMode(d2.ptr, mode)) catch {
             std.debug.print("adapter: SetMathMode({d}) failed — math_mode skipped\n", .{mode});
         };
     }
 
     fn setRichEditMath(self: *WinUiAdapter, obj: *anyopaque, mathml: []const u8) !void {
-        var d4 = self.richEditDocument4(obj) catch {
-            std.debug.print("adapter: ITextDocument4 unavailable — math skipped\n", .{});
+        var d2 = self.richEditDocument2(obj) catch {
+            std.debug.print("adapter: ITextDocument2 unavailable — math skipped\n", .{});
             return;
         };
-        defer d4.deinit();
+        defer d2.deinit();
         var hs = try hstring.HString.initUtf8(self.allocator, mathml);
         defer hs.deinit();
-        abi.check(d4.vtbl.SetMath(d4.ptr, hs.handle)) catch {
-            std.debug.print("adapter: SetMath failed — math skipped\n", .{});
+        abi.check(d2.vtbl.SetMathML(d2.ptr, hs.handle)) catch {
+            std.debug.print("adapter: SetMathML failed — math skipped\n", .{});
         };
     }
 
@@ -8316,7 +8790,7 @@ pub const WinUiAdapter = struct {
     }
 
     fn setToggleIsChecked(self: *WinUiAdapter, obj: *anyopaque, tri: ?bool) !void {
-        const boxed: ?*anyopaque = if (tri) |b| try self.boxBool(b) else null;
+        const boxed: ?*anyopaque = if (tri) |b| try self.boxBoolIref(b) else null;
         defer if (boxed) |p| comRelease(p);
         try putOn(obj, &gen.IID_IToggleButton, gen.IToggleButton_Vtbl, "put_IsChecked", boxed);
     }
@@ -8515,7 +8989,9 @@ pub const WinUiAdapter = struct {
                 return error.HeaderSurfaceUnavailable;
             },
             .flyout => {
-                try putOn(obj, &gen.IID_IButton, gen.IButton_Vtbl, "put_Flyout", child_ptr);
+                if (tryPut(obj, &gen.IID_IButton, gen.IButton_Vtbl, "put_Flyout", child_ptr) catch false) return;
+                if (tryPut(obj, &gen.IID_ISplitButton, gen.ISplitButton_Vtbl, "put_Flyout", child_ptr) catch false) return;
+                return error.FlyoutSurfaceUnavailable;
             },
             .generated => {
                 const desc_index = self.generated_desc.get(id) orelse return error.GeneratedDescriptorMissing;
@@ -8560,14 +9036,27 @@ pub const WinUiAdapter = struct {
         return std.mem.eql(u8, generated.descriptor(di).name, "KeyboardAccelerator");
     }
 
-    fn keyboardAcceleratorVector(self: *WinUiAdapter, parent: ObjectId) !collections.IVector {
-        const p = try self.get(parent);
-        var ui = try queryInterface(p, &gen.IID_IUIElement, gen.IUIElement_Vtbl);
+    fn acceleratorVectorOf(obj: *anyopaque) !collections.IVector {
+        var ui = try queryInterface(obj, &gen.IID_IUIElement, gen.IUIElement_Vtbl);
         defer ui.deinit();
         var raw: ?*anyopaque = null;
         try abi.check(ui.vtbl.get_KeyboardAccelerators(ui.ptr, &raw));
         const coll = raw orelse return error.NoAcceleratorCollection;
         return collections.IVector.init(coll, abi.currentThreadId());
+    }
+
+    fn keyboardAcceleratorVector(self: *WinUiAdapter, parent: ObjectId) !collections.IVector {
+        return acceleratorVectorOf(try self.get(parent));
+    }
+
+    fn attachItemAccelerators(self: *WinUiAdapter, item: *anyopaque, specs: []const ir.KeyboardAcceleratorData) !void {
+        var vec = try acceleratorVectorOf(item);
+        defer vec.deinit();
+        for (specs) |spec| {
+            const accel = try command_object.createAccelerator(self.allocator, spec);
+            defer comRelease(accel);
+            try abi.check(vec.vtbl.Append(vec.ptr, accel));
+        }
     }
 
     fn insertChild(self: *WinUiAdapter, parent: ObjectId, index: usize, child: ObjectId) !void {
@@ -8909,6 +9398,15 @@ pub const WinUiAdapter = struct {
                 handler_ptr = @ptrCast(h);
                 hr = iface.vtbl.add_Closed(iface.ptr, handler_ptr, &token);
             },
+            .teaching_tip_closed => {
+                var iface = try queryInterface(obj, &gen.IID_ITeachingTip, gen.ITeachingTip_Vtbl);
+                defer iface.deinit();
+                const ctx = try self.allocator.create(EventCtx);
+                ctx.* = .{ .ref = handler };
+                const h = try TeachingTipClosedHandler.create(self.allocator, ctx);
+                handler_ptr = @ptrCast(h);
+                hr = iface.vtbl.add_Closed(iface.ptr, handler_ptr, &token);
+            },
             .popup_closed => {
                 var iface = try queryInterface(obj, &gen.IID_IPopup, gen.IPopup_Vtbl);
                 defer iface.deinit();
@@ -9244,6 +9742,24 @@ pub const WinUiAdapter = struct {
                 handler_ptr = @ptrCast(h);
                 hr = iface.vtbl.add_ItemClicked(iface.ptr, handler_ptr, &token);
             },
+            .flyout_opening => {
+                var iface = try queryInterface(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl);
+                defer iface.deinit();
+                const ctx = try self.allocator.create(EventCtx);
+                ctx.* = .{ .ref = handler };
+                const h = try FlyoutOpeningHandler.create(self.allocator, ctx);
+                handler_ptr = @ptrCast(h);
+                hr = iface.vtbl.add_Opening(iface.ptr, handler_ptr, &token);
+            },
+            .tree_view_item_drag_starting => {
+                var iface = try queryInterface(obj, &gen.IID_ITreeView2, gen.ITreeView2_Vtbl);
+                defer iface.deinit();
+                const ctx = try self.allocator.create(EventCtx);
+                ctx.* = .{ .ref = handler };
+                const h = try TreeViewDragItemsStartingHandler.create(self.allocator, ctx);
+                handler_ptr = @ptrCast(h);
+                hr = iface.vtbl.add_DragItemsStarting(iface.ptr, handler_ptr, &token);
+            },
             .tab_view_add_tab_button_click => {
                 var iface = try queryInterface(obj, &gen.IID_ITabView, gen.ITabView_Vtbl);
                 defer iface.deinit();
@@ -9317,6 +9833,15 @@ pub const WinUiAdapter = struct {
                 }
                 try self.accel_events.put(.{ .id = id, .event = event }, reg);
                 return;
+            },
+            .xaml_ui_command_execute => {
+                var iface = try queryInterface(obj, &gen.IID_IXamlUICommand, gen.IXamlUICommand_Vtbl);
+                defer iface.deinit();
+                const ctx = try self.allocator.create(EventCtx);
+                ctx.* = .{ .ref = handler };
+                const h = try XamlUiCommandExecuteHandler.create(self.allocator, ctx);
+                handler_ptr = @ptrCast(h);
+                hr = iface.vtbl.add_ExecuteRequested(iface.ptr, handler_ptr, &token);
             },
             .container_content_changing => {
                 var iface = try queryInterface(obj, &gen.IID_IListViewBase, gen.IListViewBase_Vtbl);
@@ -9530,6 +10055,13 @@ pub const WinUiAdapter = struct {
                 defer iface.deinit();
                 try abi.check(iface.vtbl.remove_Closed(iface.ptr, reg.token));
             },
+            .teaching_tip_closed => {
+                if (tryQuery(obj, &gen.IID_ITeachingTip, gen.ITeachingTip_Vtbl)) |got| {
+                    var iface = got;
+                    defer iface.deinit();
+                    try abi.check(iface.vtbl.remove_Closed(iface.ptr, reg.token));
+                }
+            },
             .popup_closed => {
                 var iface = try queryInterface(obj, &gen.IID_IPopup, gen.IPopup_Vtbl);
                 defer iface.deinit();
@@ -9720,6 +10252,16 @@ pub const WinUiAdapter = struct {
                 defer iface.deinit();
                 try abi.check(iface.vtbl.remove_ItemClicked(iface.ptr, reg.token));
             },
+            .flyout_opening => {
+                var iface = try queryInterface(obj, &gen.IID_IFlyoutBase, gen.IFlyoutBase_Vtbl);
+                defer iface.deinit();
+                try abi.check(iface.vtbl.remove_Opening(iface.ptr, reg.token));
+            },
+            .tree_view_item_drag_starting => {
+                var iface = try queryInterface(obj, &gen.IID_ITreeView2, gen.ITreeView2_Vtbl);
+                defer iface.deinit();
+                try abi.check(iface.vtbl.remove_DragItemsStarting(iface.ptr, reg.token));
+            },
             .tab_view_add_tab_button_click => {
                 var iface = try queryInterface(obj, &gen.IID_ITabView, gen.ITabView_Vtbl);
                 defer iface.deinit();
@@ -9757,11 +10299,18 @@ pub const WinUiAdapter = struct {
             },
             .swipe_item_invoked => unreachable,
             .keyboard_accelerator_invoked => unreachable,
+            .xaml_ui_command_execute => {
+                if (tryQuery(obj, &gen.IID_IXamlUICommand, gen.IXamlUICommand_Vtbl)) |got| {
+                    var iface = got;
+                    defer iface.deinit();
+                    try abi.check(iface.vtbl.remove_ExecuteRequested(iface.ptr, reg.token));
+                }
+            },
         }
         _ = self.events.remove(key);
     }
 
-    const all_events = [_]EventId{ .click, .checked, .unchecked, .toggled, .indeterminate, .text_changed, .rich_edit_text_changed, .number_box_value_changed, .value_changed, .selection_changed, .item_invoked, .selector_bar_selection_changed, .pivot_selection_changed, .tab_view_selection_changed, .rating_value_changed, .radio_buttons_selection_changed, .tsb_is_checked_changed, .color_picker_color_changed, .date_changed, .items_view_selection_changed, .items_view_item_invoked, .got_focus, .lost_focus, .key_down, .key_up, .nav_back_requested, .title_back_requested, .info_bar_closing, .info_bar_closed, .item_click, .loaded, .text_submitted, .is_text_trimmed_changed, .tree_view_item_invoked, .tree_view_expanding, .grid_view_selection_changed, .drag_items_starting, .drag_enter, .drag_over, .drop, .popup_closed, .element_prepared, .element_clearing, .password_changed, .asb_suggestion_chosen, .asb_query_submitted, .annotated_scroll_bar_detail_label_requested, .pips_pager_selected_index_changed, .scroll_animation_starting, .scroll_viewer_view_changed, .manipulation_completed, .pointer_entered, .pointer_exited, .semantic_zoom_view_change_started, .semantic_zoom_view_change_completed, .breadcrumb_bar_item_clicked, .tab_view_add_tab_button_click, .tab_view_tab_close_requested, .navigation_view_selection_changed, .bring_into_view_requested, .keyboard_accelerator_invoked, .tab_view_tab_tear_out_requested, .tab_view_tab_tear_out_window_requested, .tab_view_external_torn_out_tabs_dropping, .tab_view_external_torn_out_tabs_dropped, .tab_view_tab_dropped_outside, .context_requested, .swipe_item_invoked, .container_content_changing, .access_key_invoked, .access_key_display_requested, .title_pane_toggle_requested, .items_repeater_size_changed, .scroll_viewer_view_changed_intermediate };
+    const all_events = [_]EventId{ .click, .checked, .unchecked, .toggled, .indeterminate, .text_changed, .rich_edit_text_changed, .number_box_value_changed, .value_changed, .selection_changed, .item_invoked, .selector_bar_selection_changed, .pivot_selection_changed, .tab_view_selection_changed, .rating_value_changed, .radio_buttons_selection_changed, .tsb_is_checked_changed, .color_picker_color_changed, .date_changed, .items_view_selection_changed, .items_view_item_invoked, .got_focus, .lost_focus, .key_down, .key_up, .nav_back_requested, .title_back_requested, .info_bar_closing, .info_bar_closed, .item_click, .loaded, .text_submitted, .is_text_trimmed_changed, .tree_view_item_invoked, .tree_view_expanding, .grid_view_selection_changed, .drag_items_starting, .drag_enter, .drag_over, .drop, .popup_closed, .element_prepared, .element_clearing, .password_changed, .asb_suggestion_chosen, .asb_query_submitted, .annotated_scroll_bar_detail_label_requested, .pips_pager_selected_index_changed, .scroll_animation_starting, .scroll_viewer_view_changed, .manipulation_completed, .pointer_entered, .pointer_exited, .semantic_zoom_view_change_started, .semantic_zoom_view_change_completed, .breadcrumb_bar_item_clicked, .tab_view_add_tab_button_click, .tab_view_tab_close_requested, .navigation_view_selection_changed, .bring_into_view_requested, .keyboard_accelerator_invoked, .xaml_ui_command_execute, .teaching_tip_closed, .tab_view_tab_tear_out_requested, .tab_view_tab_tear_out_window_requested, .tab_view_external_torn_out_tabs_dropping, .tab_view_external_torn_out_tabs_dropped, .tab_view_tab_dropped_outside, .context_requested, .swipe_item_invoked, .container_content_changing, .access_key_invoked, .access_key_display_requested, .title_pane_toggle_requested, .items_repeater_size_changed, .scroll_viewer_view_changed_intermediate, .flyout_opening, .tree_view_item_drag_starting };
 
     comptime {
         @setEvalBranchQuota(24000);
@@ -9919,6 +10468,24 @@ pub const WinUiAdapter = struct {
         var out: *anyopaque = undefined;
         try abi.check(base.vtbl.base.QueryInterface(base.ptr, iid, &out));
         return abi.ComPtr(Vtbl).init(out, abi.currentThreadId());
+    }
+
+    /// QI to a required interface identity. Unlike a bare `catch` at the call
+    /// site, this makes it impossible to silently keep using the original
+    /// pointer when the object does not implement the requested interface —
+    /// the caller gets only the new pointer or an error that must propagate.
+    /// Use for parameterized-collection properties whose raw pointer carries a
+    /// derived interface identity (e.g. IObservableVector<T> -> IVector<T>).
+    fn requireInterface(
+        obj: *anyopaque,
+        iid: *const abi.Guid,
+        comptime Vtbl: type,
+        what: []const u8,
+    ) !abi.ComPtr(Vtbl) {
+        return queryInterface(obj, iid, Vtbl) catch |e| {
+            log.err("adapter: required QI {s} failed: {s}\n", .{ what, @errorName(e) });
+            return e;
+        };
     }
 };
 
@@ -10353,6 +10920,63 @@ test "scroll/zoom mode props soft-fail on a non-ScrollViewer target (negative)" 
     try WinUiAdapter.skipUnsupported(.scroll_horizontal_mode, "negative test");
     try WinUiAdapter.skipUnsupported(.scroll_vertical_mode, "negative test");
     try WinUiAdapter.skipUnsupported(.zoom_mode, "negative test");
+}
+
+test "automation_control_type soft-fails on a non-UIElement target (negative)" {
+    const Fake = struct {
+        vtbl: *const abi.IUnknown_Vtbl,
+        fn qi(_: *anyopaque, _: *const abi.Guid, out: **anyopaque) callconv(.winapi) abi.HRESULT {
+            @as(*?*anyopaque, @ptrCast(out)).* = null;
+            return abi.hrFromBits(abi.E_NOINTERFACE);
+        }
+        fn addRef(_: *anyopaque) callconv(.winapi) u32 {
+            return 2;
+        }
+        fn release(_: *anyopaque) callconv(.winapi) u32 {
+            return 1;
+        }
+        const value = abi.IUnknown_Vtbl{ .QueryInterface = qi, .AddRef = addRef, .Release = release };
+    };
+    var fake = Fake{ .vtbl = &Fake.value };
+    const obj: *anyopaque = @ptrCast(&fake);
+    const gpa = std.testing.allocator;
+    var adapter = WinUiAdapter.init(gpa);
+    defer adapter.deinit();
+    try adapter.setAutomationControlType(obj, @backingInt(view.AutomationControlType.button));
+    try adapter.adoptRootObject(7, .text_block, obj, null);
+    try adapter.apply(&.{.{ .set_prop = .{
+        .id = 7,
+        .prop = .automation_control_type,
+        .value = .{ .flag = @backingInt(view.AutomationControlType.button) },
+    } }});
+}
+
+test "drag_region soft-fails on a non-DependencyObject target (negative)" {
+    const Fake = struct {
+        vtbl: *const abi.IUnknown_Vtbl,
+        fn qi(_: *anyopaque, _: *const abi.Guid, out: **anyopaque) callconv(.winapi) abi.HRESULT {
+            @as(*?*anyopaque, @ptrCast(out)).* = null;
+            return abi.hrFromBits(abi.E_NOINTERFACE);
+        }
+        fn addRef(_: *anyopaque) callconv(.winapi) u32 {
+            return 2;
+        }
+        fn release(_: *anyopaque) callconv(.winapi) u32 {
+            return 1;
+        }
+        const value = abi.IUnknown_Vtbl{ .QueryInterface = qi, .AddRef = addRef, .Release = release };
+    };
+    var fake = Fake{ .vtbl = &Fake.value };
+    const obj: *anyopaque = @ptrCast(&fake);
+    const gpa = std.testing.allocator;
+    var adapter = WinUiAdapter.init(gpa);
+    defer adapter.deinit();
+    try adapter.adoptRootObject(7, .text_block, obj, null);
+    try adapter.apply(&.{.{ .set_prop = .{
+        .id = 7,
+        .prop = .drag_region,
+        .value = .{ .flag = 1 },
+    } }});
 }
 
 test "item_template wrong shape soft-fails without aborting" {
@@ -11140,7 +11764,7 @@ test "richeditbox document bridge rejects a wrong value shape before COM" {
     defer adapter.deinit();
     var fake: u8 = 0;
     try adapter.adoptRootObject(1, .generated, &fake, @import("generated_controls.zig").Desc.rich_edit_box);
-    try std.testing.expectError(error.InvalidRichEditDocumentText, adapter.setProp(1, .generated, .{ .flag = 1 }, 21));
+    try std.testing.expectError(error.InvalidRichEditDocumentText, adapter.setProp(1, .generated, .{ .flag = 1 }, @import("generated_controls.zig").ManualOp.rich_edit_box.document_text));
 }
 
 const FakeListObj = extern struct {
@@ -11268,7 +11892,7 @@ test "paragraph_list_type reaches put_ListType via projected ITextSelection" {
     var fake: FakeListCtx = undefined;
     initFakeListRoot(&fake, &probe);
     try adapter.adoptRootObject(1, .generated, @ptrCast(&fake.root), @import("generated_controls.zig").Desc.rich_edit_box);
-    try adapter.setProp(1, .generated, .{ .flag = 2 }, 24);
+    try adapter.setProp(1, .generated, .{ .flag = 2 }, @import("generated_controls.zig").ManualOp.rich_edit_box.paragraph_list_type);
     try std.testing.expectEqual(@as(usize, 1), probe.list_type_calls);
     try std.testing.expectEqual(@as(i32, 2), probe.last_list_type);
     try std.testing.expectEqual(@as(usize, 1), probe.get_selection_calls);
@@ -11489,9 +12113,58 @@ test "generated uri / command / expanded template DP tables resolve" {
     try std.testing.expect(g.templateSetter(g.Desc.number_box, g.Prop.number_box.header_template) != null);
     try std.testing.expect(g.templateSetter(g.Desc.grid_view, g.Prop.grid_view.item_template) == null);
     try std.testing.expect(g.templateSetter(g.Desc.tab_view, g.Prop.tab_view.resources) != null);
+    try std.testing.expectEqualStrings("ItemContainerStyle", g.templateSetter(g.Desc.pivot, g.Prop.pivot.item_container_style).?);
+    try std.testing.expectEqualStrings("SystemBackdrop", g.templateSetter(g.Desc.flyout, g.Prop.flyout.system_backdrop).?);
+    try std.testing.expectEqualStrings("Transform", g.templateSetter(g.Desc.geometry_group, g.Prop.geometry_group.transform).?);
 
     var fake: u8 = 0;
     try adapter.setUriSlotProp(1, &fake, g.Desc.app_bar_button, g.Prop.app_bar_button.default_style_resource_uri, .{ .flag = 1 });
+    try adapter.setTemplateSlotProp(1, &fake, g.Desc.flyout, g.Prop.flyout.system_backdrop, .{ .flag = 1 });
+}
+
+test "generated selector DP table resolves and rejects wrong Value tag" {
+    const gpa = std.testing.allocator;
+    var adapter = WinUiAdapter.init(gpa);
+    defer adapter.deinit();
+    const g = @import("generated_controls.zig");
+
+    try std.testing.expectEqualStrings(
+        "ContentTemplateSelector",
+        g.selectorSetter(g.Desc.content_presenter, g.Prop.content_presenter.content_template_selector).?,
+    );
+    try std.testing.expectEqualStrings(
+        "TabItemTemplateSelector",
+        g.selectorSetter(g.Desc.tab_view, g.Prop.tab_view.tab_item_template_selector).?,
+    );
+    try std.testing.expectEqualStrings(
+        "ItemTemplateSelector",
+        g.selectorSetter(g.Desc.tree_view, g.Prop.tree_view.item_template_selector).?,
+    );
+    try std.testing.expect(g.selectorSetter(g.Desc.content_presenter, g.Prop.content_presenter.content) == null);
+
+    var fake: u8 = 0;
+    try adapter.setSelectorSlotProp(1, &fake, g.Desc.content_presenter, g.Prop.content_presenter.content_template_selector, .{ .flag = 1 });
+}
+
+test "TeachingTip Target/IconSource resolve to element_ref and icon_source setters" {
+    const gpa = std.testing.allocator;
+    var adapter = WinUiAdapter.init(gpa);
+    defer adapter.deinit();
+    const g = @import("generated_controls.zig");
+    try std.testing.expectEqualStrings(
+        "Target",
+        g.elementRefSetter(g.Desc.teaching_tip, g.Prop.teaching_tip.target).?,
+    );
+    try std.testing.expectEqualStrings(
+        "IconSource",
+        g.iconSourceSetter(g.Desc.teaching_tip, g.Prop.teaching_tip.icon_source).?,
+    );
+    try std.testing.expect(g.elementRefSetter(g.Desc.teaching_tip, g.Prop.teaching_tip.title) == null);
+    try std.testing.expect(g.iconSourceSetter(g.Desc.teaching_tip, g.Prop.teaching_tip.title) == null);
+
+    var fake: u8 = 0;
+    try adapter.setElementRefSlotProp(1, g.Desc.teaching_tip, g.Prop.teaching_tip.target, .{ .flag = 1 });
+    try adapter.setIconSlotProp(1, &fake, g.Desc.teaching_tip, g.Prop.teaching_tip.icon_source, .{ .flag = 1 }, true);
 }
 
 test "#237: RichTextBlock.SelectionHighlightColor style setter gate" {
@@ -11711,6 +12384,20 @@ test "object-attached tool_tip soft-fails on wrong Value shape (no COM)" {
         .id = 1,
         .prop = .tool_tip_object,
         .value = .{ .text = "not a tool_tip payload" },
+    } };
+    try adapter.apply(&.{m});
+}
+
+test "declarative rich_inline soft-fails on wrong Value shape (no COM)" {
+    const gpa = std.testing.allocator;
+    var adapter = WinUiAdapter.init(gpa);
+    defer adapter.deinit();
+    var fake: u8 = 0;
+    try adapter.adoptRootObject(1, .text_block, &fake, null);
+    const m: ir.Mutation = .{ .set_prop = .{
+        .id = 1,
+        .prop = .rich_inline,
+        .value = .{ .text = "not a rich_inline payload" },
     } };
     try adapter.apply(&.{m});
 }
@@ -11982,11 +12669,19 @@ test "#187 relative registry: relation recorded before the name mounts, resolved
     defer reg.deinit(gpa);
 
     try reg.upsert(gpa, 10, .right_of, "Rectangle1");
+    try reg.upsert(gpa, 11, .left_of, "italicButton");
+    try reg.upsert(gpa, 12, .align_left_with, "editor");
     try std.testing.expectEqual(@as(?ObjectId, null), reg.resolve("Rectangle1"));
     try reg.setName(gpa, 20, "Rectangle1");
+    try reg.setName(gpa, 21, "italicButton");
+    try reg.setName(gpa, 22, "editor");
     try std.testing.expectEqual(@as(?ObjectId, 20), reg.resolve("Rectangle1"));
+    try std.testing.expectEqual(@as(?ObjectId, 21), reg.resolve("italicButton"));
+    try std.testing.expectEqual(@as(?ObjectId, 22), reg.resolve("editor"));
     try std.testing.expectEqual(@as(?ObjectId, 10), reg.records.items[0].id);
     try std.testing.expectEqual(RelativeRegistry.Kind.right_of, reg.records.items[0].kind);
+    try std.testing.expectEqual(RelativeRegistry.Kind.left_of, reg.records.items[1].kind);
+    try std.testing.expectEqual(RelativeRegistry.Kind.align_left_with, reg.records.items[2].kind);
 }
 
 test "#187 relative registry: unknown and empty names soft-fail; re-record rebinds" {

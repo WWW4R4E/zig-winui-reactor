@@ -29,7 +29,6 @@ children AutoSuggestBox items_host
 items AutoSuggestBox 12
 default_style AutoSuggestBox
 manual-value AutoSuggestBox 9 text query_icon_glyph
-manual-value AutoSuggestBox 13 flag keyboard_accelerator_placement_mode
 payload AutoSuggestBox 12 items_str suggestions
 required AutoSuggestBox text
 order AutoSuggestBox text placeholder_text header is_suggestion_list_open update_text_on_select text_member_path max_suggestion_list_height auto_maximize_suggestion_area light_dismiss_overlay_mode query_icon_glyph description suggestions keyboard_accelerator_placement_mode
@@ -78,6 +77,7 @@ payload CommandBar 3 menu_items items
 children CommandBarFlyout native_items
 items CommandBarFlyout 1
 payload CommandBarFlyout 1 menu_items items
+event CommandBarFlyout on_opening flyout_opening action
 
 children ContentDialog single_content
 slot ContentDialog 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
@@ -104,7 +104,7 @@ slot Expander 1 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
 
 children FlipView items_host
 items FlipView 1
-manual-value FlipView 3 text items_panel
+manual-value FlipView 7 text items_panel
 payload FlipView 1 items_str items
 payload FlipView 2 cell_builder item_template
 order FlipView use_touch_animations_for_all_navigation item_template items items_panel
@@ -129,7 +129,7 @@ manual-value GridView 0 enum selection_mode
 manual-value GridView 3 opt_bool is_item_click_enabled
 manual-value GridView 4 opt_bool can_drag_items
 manual-value GridView 5 opt_bool can_reorder_items
-manual-value GridView 6 container_margin item_container_style
+manual-value GridView 12 container_margin item_container_style
 payload GridView 2 cell_builder item_template
 payload GridView 1 items_str items
 required GridView selection_mode
@@ -146,7 +146,7 @@ manual-value GridViewPanel 0 flag maximum_rows_or_columns
 manual-value GridViewPanel 3 opt_bool is_item_click_enabled
 manual-value GridViewPanel 4 opt_bool can_drag_items
 manual-value GridViewPanel 5 opt_bool can_reorder_items
-manual-value GridViewPanel 6 container_margin item_container_style
+manual-value GridViewPanel 13 container_margin item_container_style
 manual-value GridViewPanel 1 text items_panel
 order GridViewPanel maximum_rows_or_columns is_item_click_enabled items_panel on_selection_changed can_drag_items can_reorder_items item_container_style on_drag_items_starting on_drag_enter on_drag_over on_drop
 event GridViewPanel on_item_click item_click action
@@ -325,12 +325,12 @@ children RelativePanel panel
 
 children RichEditBox none
 default_style RichEditBox
-manual-value RichEditBox 21 text document_text
-manual-value RichEditBox 22 text selection_text
-manual-value RichEditBox 23 color selection_foreground_color
-manual-value RichEditBox 24 flag paragraph_list_type
-manual-value RichEditBox 25 flag math_mode
-manual-value RichEditBox 26 text math
+manual-op RichEditBox document_text text
+manual-op RichEditBox selection_text text
+manual-op RichEditBox selection_foreground_color color
+manual-op RichEditBox paragraph_list_type flag
+manual-op RichEditBox math_mode flag
+manual-op RichEditBox math text
 field-alias RichEditBox prevent_keyboard_display_on_programmatic_focus prevent_keyboard_on_focus
 order RichEditBox document_text selection_text selection_foreground_color paragraph_list_type is_read_only accepts_return text_alignment text_wrapping is_spell_check_enabled is_text_prediction_enabled header placeholder_text prevent_keyboard_on_focus is_color_font_enabled max_length horizontal_text_alignment character_casing disabled_formatting_accelerators description text_reading_order
 event RichEditBox on_text_changed rich_edit_text_changed click
@@ -396,7 +396,7 @@ manual-value SystemBackdropElement 1 text corner_radius
 children TabView native_items
 items TabView 7
 default_style TabView
-manual-value TabView 10 text resources
+manual-value TabView 23 text resources
 payload TabView 7 items_str items
 event TabView on_change tab_view_selection_changed action
 event TabView on_add_tab_button_click tab_view_add_tab_button_click action
@@ -411,6 +411,7 @@ children TeachingTip named_slots
 slot TeachingTip 0 content Microsoft.UI.Xaml.Controls.IContentControl:put_Content
 slot TeachingTip 1 hero_content Microsoft.UI.Xaml.Controls.ITeachingTip:put_HeroContent
 event TeachingTip open_on_loaded loaded action
+event TeachingTip on_closed teaching_tip_closed action
 
 children TimePicker none
 manual-value TimePicker 4 timespan time
@@ -444,6 +445,7 @@ payload TreeView 7 text selected_key
 order TreeView selection_mode can_drag_items can_reorder_items item_template nodes selected_key items
 event TreeView on_item_invoked tree_view_item_invoked action
 event TreeView on_expanding tree_view_expanding action
+event TreeView on_item_drag_starting tree_view_item_drag_starting action
 
 children VariableSizedWrapGrid panel
 
@@ -456,6 +458,8 @@ manual-value WebView2 0 text source
 children KeyboardAccelerator none
 
 children XamlUICommand none
+manual-value XamlUICommand 5 accelerators keyboard_accelerators
+event XamlUICommand on_execute xaml_ui_command_execute action
 
 children StandardUICommand none
 
@@ -503,7 +507,7 @@ style Rectangle shape
 # full-key RadioButton key
 # full-fields Slider key on_value_changed value minimum maximum tick_frequency step_frequency small_change snaps_to slider_orientation tick_placement font_size margin h_align is_enabled is_direction_reversed header
 # full-key Slider key
-# full-fields ScrollViewer key scroll_horizontal_bar scroll_vertical_bar is_vertical_scroll_chaining_enabled background border_brush padding margin h_align v_align opacity
+# full-fields ScrollViewer key scroll_horizontal_bar scroll_vertical_bar is_vertical_scroll_chaining_enabled scroll_horizontal_mode scroll_vertical_mode zoom_mode background border_brush padding margin h_align v_align opacity
 # full-child ScrollViewer child
 # full-key ScrollViewer key
 # full-fields Image key source image_source image_stretch width height margin padding opacity h_align v_align nine_grid decode_pixel_height auto_play

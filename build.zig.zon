@@ -5,12 +5,11 @@
     .minimum_zig_version = "0.17.0",
     .dependencies = .{
         .zig_winui = .{
-            .url = "git+https://github.com/WWW4R4E/zig-winui?ref=master#871a68c7b0e353f7f30376b1ae7383f9a3c2ceed",
-            .hash = "zig_winui-0.0.0-F9699nxgRQBc8XgdlA1wbgKPstXc5V3xPpbBytb7dKUv",
+            .path = "../zig-winui",
         },
         .zig_winrt = .{
-            .url = "git+https://github.com/WWW4R4E/zig-winrt?ref=master#3d197447b17996d3db27e69122850d81002e2047",
-            .hash = "zig_winrt-0.0.0-gbLJf1UGBAB9M49kgB527l5Una-DRTZ1644UeUonUMqS",
+            .url = "git+https://github.com/WWW4R4E/zig-winrt?ref=master#f29ee7ced8145bce8d2b3be7c19b7159ffbc648f",
+            .hash = "zig_winrt-0.0.0-gbLJf7kSBACvKivQu7-v0_x2AopzcIBIkW9NGPT8U_NK",
         },
         .win32 = .{
             .url = "git+https://github.com/marlersoft/zigwin32?ref=main#fb2645891520f3e99931db17a7eba04057e87e89",

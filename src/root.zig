@@ -19,6 +19,7 @@ pub const HString = hstring.HString;
 
 pub const devtools = @import("devtools/mod.zig");
 pub const element_factory = @import("winrt/element_factory.zig");
+pub const selector_bridge = @import("winrt/selector_bridge.zig");
 pub const collections = @import("winrt/gen_collections.zig");
 
 pub const runtime = struct {
@@ -32,6 +33,7 @@ pub const runtime = struct {
     pub const persistence = @import("runtime/persistence.zig");
     pub const host = @import("runtime/host.zig");
     pub const window_app = @import("runtime/window_app.zig");
+    pub const window_component = @import("runtime/window_component.zig");
     pub const dpi = @import("runtime/dpi.zig");
 };
 
@@ -75,6 +77,7 @@ pub const ui = struct {
 
 pub const host = runtime.host;
 pub const window_app = runtime.window_app;
+pub const window_component = runtime.window_component;
 
 pub const WINAPPSDK_VERSION = if (@hasDecl(zigwinui_reactor, "WINAPPSDK_VERSION"))
     zigwinui_reactor.WINAPPSDK_VERSION
@@ -121,10 +124,12 @@ test {
     _ = @import("runtime/host.zig");
     _ = @import("runtime/dispatcher.zig");
     _ = @import("winrt/xaml_converter_test.zig");
+    _ = @import("winrt/selector_bridge.zig");
     _ = @import("runtime/window.zig");
     _ = @import("runtime/window_size.zig");
     _ = @import("runtime/persistence.zig");
     _ = @import("runtime/window_app.zig");
+    _ = @import("runtime/window_component.zig");
     _ = @import("runtime/dpi.zig");
     _ = @import("devtools/mcp.zig");
 }

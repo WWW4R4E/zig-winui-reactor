@@ -344,6 +344,7 @@ pub fn generate(
         if (ov.prop_orders.get(short)) |list| try effective.appendSlice(a, list.items);
 
         var kind_tokens: std.StringHashMapUnmanaged(InheritKind) = .empty;
+        var merged_kinds: std.StringHashMapUnmanaged(InheritKind) = .empty;
         var struct_tags: std.StringHashMapUnmanaged([]const u8) = .empty;
         var seen_slots: std.AutoHashMapUnmanaged(usize, void) = .empty;
         var seen_tokens: std.StringHashMapUnmanaged(void) = .empty;
@@ -360,7 +361,20 @@ pub fn generate(
             matched[ii] = true;
             for (inh.props.items) |p| {
                 const token = try std.fmt.allocPrint(a, "{s}.{s}", .{ inh.iface, p });
-                if (seen_tokens.contains(token)) continue;
+                if (seen_tokens.contains(token)) {
+                    if (inh.kind == .plain) continue;
+                    const pkey = try pairKey(a, short, token);
+                    if (ov.shape_overrides.contains(pkey) or ov.manual_props.contains(pkey)) continue;
+                    if (merged_kinds.contains(pkey)) continue;
+                    try merged_kinds.put(a, pkey, inh.kind);
+                    if (inh.kind == .struct_) {
+                        const inode = index.get(inh.iface) orelse return error.BadOverrides;
+                        const pf = gir.propertyOn(inode, inh.iface, p) orelse return error.BadOverrides;
+                        const tag = facts.structTag(pf.typeRef) orelse return error.UnsupportedStructType;
+                        try struct_tags.put(a, pkey, tag);
+                    }
+                    continue;
+                }
                 const slot = next_slot;
                 next_slot += 1;
                 try effective.append(a, .{ .slot = slot, .token = token });
@@ -380,7 +394,7 @@ pub fn generate(
         for (effective.items) |ps| {
             const d = try derive(index, node, ps.token);
             const pkey = try pairKey(a, short, ps.token);
-            const ik = kind_tokens.get(pkey) orelse .plain;
+            const ik = kind_tokens.get(pkey) orelse merged_kinds.get(pkey) orelse .plain;
             var shape_name: []const u8 = undefined;
             var line_has_tag = false;
             var struct_tag: []const u8 = "";
@@ -398,7 +412,8 @@ pub fn generate(
             } else {
                 try w.print("prop {s} {d} {s} {s}\n", .{ short, ps.slot, ps.token, shape_name });
             }
-            if (ik != .plain or d.graph_manual or ov.manual_props.contains(pkey)) {
+            const manual_ik = kind_tokens.get(pkey) orelse .plain;
+            if (manual_ik != .plain or d.graph_manual or ov.manual_props.contains(pkey)) {
                 try w.print("manual {s} {d}\n", .{ short, ps.slot });
             }
         }
@@ -621,7 +636,8 @@ fn inheritFixtureGraph(a: std.mem.Allocator) !gir.Graph {
         \\{"version":"2.6.5.0","types":[
         \\{"full":"Demo.IBase","kind":"interface","extends":"","properties":[
         \\  {"name":"Flag","iface":"Demo.IBase","get":"g","put":"p","returnElem":2},
-        \\  {"name":"Text","iface":"Demo.IBase","get":"g","put":"p","returnElem":14}]},
+        \\  {"name":"Text","iface":"Demo.IBase","get":"g","put":"p","returnElem":14},
+        \\  {"name":"Obj","iface":"Demo.IBase","get":"g","put":"p","returnElem":28}]},
         \\{"full":"Demo.IChild","kind":"interface","extends":"","properties":[
         \\  {"name":"Mode","iface":"Demo.IChild","get":"g","put":"p","returnElem":17,"typeRef":"Demo.Mode"}]},
         \\{"full":"Demo.Mode","kind":"enum_type","extends":"","properties":[],"enumMembers":[{"name":"A","value":0}]},
@@ -681,6 +697,49 @@ test "prop-order-inherit skips tokens already declared explicitly" {
     const text = w.written();
     try std.testing.expectEqual(@as(usize, 1), std.mem.count(u8, text, "Demo.IBase.Flag"));
     try std.testing.expect(std.mem.indexOf(u8, text, "prop Child 2 Demo.IBase.Text text") != null);
+}
+
+test "inherit shape merges into an explicitly declared token without renumbering" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    const g = try inheritFixtureGraph(a);
+    const index = try gir.byFull(a, g);
+
+    const overrides =
+        \\class-map Child Demo.Child Child
+        \\prop-order Child 0:Demo.IBase.Obj
+        \\element-ref-prop-inherit Demo.IBase Obj
+        \\
+    ;
+    var w = std.Io.Writer.Allocating.init(a);
+    defer w.deinit();
+    _ = try generate(a, &w.writer, &index, inherit_projection, "children Child none\n", overrides, "Child\n");
+    const text = w.written();
+    try std.testing.expect(std.mem.indexOf(u8, text, "prop Child 0 Demo.IBase.Obj element_ref") != null);
+    try std.testing.expectEqual(@as(usize, 1), std.mem.count(u8, text, "Demo.IBase.Obj"));
+    try std.testing.expect(std.mem.indexOf(u8, text, "manual Child 0") == null);
+}
+
+test "explicit shape override wins over inherit shape" {
+    var arena = std.heap.ArenaAllocator.init(std.testing.allocator);
+    defer arena.deinit();
+    const a = arena.allocator();
+    const g = try inheritFixtureGraph(a);
+    const index = try gir.byFull(a, g);
+
+    const overrides =
+        \\class-map Child Demo.Child Child
+        \\prop-order Child 0:Demo.IBase.Obj
+        \\shape-override Child Demo.IBase.Obj text
+        \\element-ref-prop-inherit Demo.IBase Obj
+        \\
+    ;
+    var w = std.Io.Writer.Allocating.init(a);
+    defer w.deinit();
+    _ = try generate(a, &w.writer, &index, inherit_projection, "children Child none\n", overrides, "Child\n");
+    const text = w.written();
+    try std.testing.expect(std.mem.indexOf(u8, text, "prop Child 0 Demo.IBase.Obj text") != null);
 }
 
 test "prop-order-inherit rejects a property absent from the interface" {

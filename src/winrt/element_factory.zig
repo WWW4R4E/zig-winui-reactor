@@ -33,7 +33,7 @@ pub const CellHost = struct {
     free: *const fn (ctx: *anyopaque) void,
 };
 
-const IPropertyValue_Vtbl = extern struct {
+pub const IPropertyValue_Vtbl = extern struct {
     base: abi.IInspectable_Vtbl,
     get_Type: *const fn (*anyopaque, *i32) callconv(.winapi) HRESULT,
     get_IsNumericScalar: *const fn (*anyopaque, *bool) callconv(.winapi) HRESULT,
